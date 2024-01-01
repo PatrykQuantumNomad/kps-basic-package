@@ -17,7 +17,7 @@ resource "helm_release" "replicator" {
   # helm values
   set {
     name = "resources"
-    value = yamlencode(var.resources)
+    value = jsonencode(var.resources)
   }
 
   set_list {
