@@ -15,10 +15,9 @@ resource "helm_release" "replicator" {
   namespace        = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
 
   # helm values
-  set {
-    name = "resources"
-    value = jsonencode(var.resources)
-  }
+  values = [
+    yamlencode({resources=var.resources})
+  ]
 
   set_list {
     name = "args"
