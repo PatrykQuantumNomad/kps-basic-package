@@ -7,7 +7,7 @@
 
 # Deploy replicator chart
 resource "helm_release" "replicator" {
-  repository       = "https://helm.mittwald.de/mittwald"
+  repository       = "https://helm.mittwald.de/"
   chart            = "kubernetes-replicator"
 
   name             = var.chart_release_name
