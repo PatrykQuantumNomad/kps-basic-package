@@ -1,0 +1,50 @@
+server:
+  enabled: true
+  replicaCount: 2
+  config: |
+    disable_mlock = true
+    ui = true
+    listener "tcp" {
+      tls_disable = 1
+      address = "[::]:{{ .Values.server.containerPorts.http }}"
+      cluster_address = "[::]:{{ .Values.server.containerPorts.internal }}"
+      {{- if .Values.server.metrics.enabled }}
+      # Enable unauthenticated metrics access (necessary for Prometheus Operator)
+      telemetry {
+        unauthenticated_metrics_access = "true"
+      }
+      {{- end }}
+    }
+    storage "raft" {
+      path = "{{ .Values.server.persistence.mountPath }}"
+    }
+
+    service_registration "kubernetes" {}
+  persistence:
+    enabled: true
+    mountPath: /bitnami/vault/data
+    ## @param server.persistence.storageClass Persistent Volume storage class
+    ## If defined, storageClassName: <storageClass>
+    ## If set to "-", storageClassName: "", which disables dynamic provisioning
+    ## If undefined (the default) or set to null, no storageClassName spec is set, choosing the default provisioner
+    ##
+    storageClass: ""
+    accessModes:
+      - ReadWriteOnce
+    size: 10Gi
+    dataSource: {}
+    annotations: {}
+    selector: {}
+    existingClaim: ""
+  metrics:
+    enabled: false
+
+csiProvider:
+  enabled: false
+injector:
+  enabled: true
+  replicaCount: 2
+  resources:
+    limits: {}
+    requests: {}
+  topologySpreadConstraints: []
