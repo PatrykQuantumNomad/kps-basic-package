@@ -20,12 +20,12 @@ resource "helm_release" "replicator" {
     value = yamlencode(var.resources)
   }
 
-  set {
+  set_list {
     name = "args"
-    value = yamlencode([
+    value = [
       "-resync-period=30m",
       "-allow-all=false",
       "-log-format=json"
-    ])
+    ]
   }
 }
