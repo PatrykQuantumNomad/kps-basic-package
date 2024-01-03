@@ -103,7 +103,7 @@ resource "kubernetes_secret" "sa" {
 }
 
 # Deploy Vault chart
-data "helm_template" "vault" {
+resource "helm_template" "vault" {
   repository       = "https://helm.releases.hashicorp.com"
   chart            = "vault"
 
@@ -166,12 +166,4 @@ data "helm_template" "vault" {
     value = var.vault_injector_cert_secret_name
   }
 
-}
-
-
-resource "local_file" "vault_manifests" {
-  for_each = data.helm_template.vault.manifests
-
-  filename = "./${each.key}"
-  content  = each.value
 }
