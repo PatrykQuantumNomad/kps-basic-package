@@ -55,17 +55,17 @@ server:
               crypto_key  = "${local.key_name}"
           }
   volumes:
-    - name: certs
+    - name: "certs"
       secret:
         secretName: "${var.vault_server_cert_secret_name}"
-    - name: kms
+    - name: "kms"
       secret:
         secretName: "${local.sa_secret_name}"
   volumeMounts:
-    - name: certs
+    - name: "certs"
       readOnly: true
       mounthPath: "/vault/certs"
-    - name kms
+    - name: "kms"
       readOnly: true
       mounthPath: "/vault/kms"
   extraEnvironmentVars:
@@ -103,14 +103,13 @@ resource "kubernetes_secret" "sa" {
 }
 
 # Deploy Vault chart
-resource "helm_release" "vault" {
+data "helm_template" "vault" {
   repository       = "https://helm.releases.hashicorp.com"
   chart            = "vault"
 
   name             = var.chart_release_name
   version          = var.chart_version
   namespace        = local.namespace
-  lint             = true
 
   # helm values
   values = [
@@ -167,4 +166,12 @@ resource "helm_release" "vault" {
     value = var.vault_injector_cert_secret_name
   }
 
+}
+
+
+resource "local_file" "vault_manifests" {
+  for_each = data.helm_template.vault.manifests
+
+  filename = "./${each.key}"
+  content  = each.value
 }
