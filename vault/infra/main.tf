@@ -21,41 +21,41 @@ locals {
 server:
   ha:
     raft:
-    config: |
-        ui = false
+      config: |
+          ui = false
 
-        listener "tcp" {
-          tls_disable = 0
-          address = "[::]:{{ .Values.server.service.port }}"
-          cluster_address = "[::]:8201"
+          listener "tcp" {
+            tls_disable = 0
+            address = "[::]:{{ .Values.server.service.port }}"
+            cluster_address = "[::]:8201"
 
-          tls_cert_file      = "/vault/certs/${var.vault_server_cert_secret_name}/tls.crt"
-          tls_key_file       = "/vault/certs/${var.vault_server_cert_secret_name}/tls.key"
+            tls_cert_file      = "/vault/certs/${var.vault_server_cert_secret_name}/tls.crt"
+            tls_key_file       = "/vault/certs/${var.vault_server_cert_secret_name}/tls.key"
 
-          tls_require_and_verify_client_cert = "true"
-          tls_client_ca_file = "/vault/certs/${var.vault_server_cert_secret_name}/ca.crt"
+            tls_require_and_verify_client_cert = "true"
+            tls_client_ca_file = "/vault/certs/${var.vault_server_cert_secret_name}/ca.crt"
 
-          {{- if .Values.server.metrics.enabled }}
-          # Enable unauthenticated metrics access (necessary for Prometheus Operator)
-          telemetry {
-            unauthenticated_metrics_access = "true"
+            {{- if .Values.serverTelemetry.serviceMonitor.enabled }}
+            # Enable unauthenticated metrics access (necessary for Prometheus Operator)
+            telemetry {
+              unauthenticated_metrics_access = "true"
+            }
+            {{- end }}
           }
-          {{- end }}
-        }
 
-        storage "raft" {
-          path = "{{ .Values.server.dataStorage.mountPath }}"
-        }
+          storage "raft" {
+            path = "{{ .Values.server.dataStorage.mountPath }}"
+          }
 
-        service_registration "kubernetes" {}
+          service_registration "kubernetes" {}
 
-        seal "gcpckms" {
-            credentials = "/vault/kms/${local.sa_secret_name}/${local.sa_secert_key_name}"
-            project     = "${local.key_project}"
-            region      = "${local.key_region}"
-            key_ring    = "${local.keyring}"
-            crypto_key  = "${local.key_name}"
-        }
+          seal "gcpckms" {
+              credentials = "/vault/kms/${local.sa_secret_name}/${local.sa_secert_key_name}"
+              project     = "${local.key_project}"
+              region      = "${local.key_region}"
+              key_ring    = "${local.keyring}"
+              crypto_key  = "${local.key_name}"
+          }
   volumes:
     - name: certs
       secret:

@@ -95,20 +95,20 @@ inputs = {
   # Vault Cert config
   vault_server_cert_name         = "vault-server-certificate"
   vault_server_cert_secret_name  = "vault-server-tls"
-  vault_server_cert_duration     = "2160h" # 90 days
-  vault_server_cert_renew_before = "2040h" # 85 days
+  vault_server_cert_duration     = "2160h0m0s" # 90 days
+  vault_server_cert_renew_before = "2040h0m0s" # 85 days
 
   # Vault injector cert config
   vault_injector_cert_name         = "vault-injector-certificate"
   vault_injector_cert_secret_name  = "vault-injector-tls"
-  vault_injector_cert_duration     = "2160h" # 90 days
-  vault_injector_cert_renew_before = "2040h" # 85 days
+  vault_injector_cert_duration     = "2160h0m0s" # 90 days
+  vault_injector_cert_renew_before = "2040h0m0s" # 85 days
 
   # Vault client cert config
   vault_client_cert_name         = "vault-client-certificate"
   vault_client_cert_secret_name  = "vault-client-tls"
-  vault_client_cert_duration     = "2160h" # 90 days
-  vault_client_cert_renew_before = "2040h" # 85 days
+  vault_client_cert_duration     = "2160h0m0s" # 90 days
+  vault_client_cert_renew_before = "2040h0m0s" # 85 days
 
   vault_cert_namespace_label_selector = {
     key   = "kubert-vault-certs"
