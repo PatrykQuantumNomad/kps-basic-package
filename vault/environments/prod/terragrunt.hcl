@@ -118,7 +118,7 @@ inputs = {
   }
 
   vault_injector_namespace_label_selector = {
-    key   = "Kubert-valut-injector"
+    key   = "kubert-valut-injector"
     value = "true"
   }
 }
