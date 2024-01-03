@@ -85,10 +85,10 @@ module "sa" {
 }
 
 # Bind SA to KMS key ring
-resource "google_kms_key_ring_iam_binding" "kms" {
+resource "google_kms_key_ring_iam_member" "kms" {
   key_ring_id = data.terraform_remote_state.kms.outputs.keyring.id
   role        = "roles/cloudkms.cryptoKeyEncrypterDecrypter"
-  members     = ["serviceAccount:${module.sa.email}"]
+  member      = "serviceAccount:${module.sa.email}"
 }
 
 # Save the SA key into kubernetes secret
@@ -103,7 +103,7 @@ resource "kubernetes_secret" "sa" {
 }
 
 # Deploy Vault chart
-data "helm_template" "vault" {
+resource "helm_release" "vault" {
   repository       = "https://helm.releases.hashicorp.com"
   chart            = "vault"
 
@@ -150,8 +150,12 @@ data "helm_template" "vault" {
 
   # set injector namespace selector
   set {
-    name  = "injector.namespaceSelector.matchLabels.${var.vault_injector_namespace_label_selector.key}"
-    value = var.vault_injector_namespace_label_selector.value
+    name  = "injector\\.namespaceSelector"
+    value = yamlencode({
+      matchLabels = {
+        "${var.vault_injector_namespace_label_selector.key}" = var.vault_injector_namespace_label_selector.value
+      }
+    })
   }
 
   # set injector webhook
@@ -166,12 +170,4 @@ data "helm_template" "vault" {
     value = var.vault_injector_cert_secret_name
   }
 
-}
-
-
-resource "local_file" "vault_manifests" {
-  for_each = data.helm_template.vault.manifests
-
-  filename = "./${each.key}"
-  content  = each.value
 }
