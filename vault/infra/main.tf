@@ -103,7 +103,7 @@ resource "kubernetes_secret" "sa" {
 }
 
 # Deploy Vault chart
-resource "helm_template" "vault" {
+resource "helm_release" "vault" {
   repository       = "https://helm.releases.hashicorp.com"
   chart            = "vault"
 
