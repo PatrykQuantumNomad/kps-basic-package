@@ -71,12 +71,12 @@ inputs = {
 
   injector_resources = {
     requests = {
-      cpu    = "500m"
-      memory = "128Mi"
-    }
-    limits = {
       cpu    = "250m"
       memory = "64Mi"
+    }
+    limits = {
+      cpu    = "500m"
+      memory = "128Mi"
     }
   }
 

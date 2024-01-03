@@ -150,8 +150,12 @@ resource "helm_release" "vault" {
 
   # set injector namespace selector
   set {
-    name  = "injector.namespaceSelector.matchLabels.${var.vault_injector_namespace_label_selector.key}"
-    value = var.vault_injector_namespace_label_selector.value
+    name  = "injector.namespaceSelector"
+    value = yamlencode({
+      matchLabels = {
+        "${var.vault_injector_namespace_label_selector.key}" = var.vault_injector_namespace_label_selector.value
+      }
+    })
   }
 
   # set injector webhook
