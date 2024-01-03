@@ -171,7 +171,6 @@ server:
     targetPort: 8200
   dataStorage:
     enabled: true
-    mountPath: "/vault/data"
     accessMode: ReadWriteOnce
   persistentVolumeClaimRetentionPolicy: {}
   auditStorage:

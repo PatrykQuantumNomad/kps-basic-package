@@ -26,7 +26,7 @@ server:
 
           listener "tcp" {
             tls_disable = 0
-            address = "[::]:{{ .Values.server.service.port }}"
+            address = "[::]:8200"
             cluster_address = "[::]:8201"
 
             tls_cert_file      = "/vault/certs/${var.vault_server_cert_secret_name}/tls.crt"
@@ -35,16 +35,14 @@ server:
             tls_require_and_verify_client_cert = "true"
             tls_client_ca_file = "/vault/certs/${var.vault_server_cert_secret_name}/ca.crt"
 
-            {{- if .Values.serverTelemetry.serviceMonitor.enabled }}
-            # Enable unauthenticated metrics access (necessary for Prometheus Operator)
+            # Enable unauthenticated metrics access
             telemetry {
               unauthenticated_metrics_access = "true"
             }
-            {{- end }}
           }
 
           storage "raft" {
-            path = "{{ .Values.server.dataStorage.mountPath }}"
+            path = "${var.vault_data_mount_path}"
           }
 
           service_registration "kubernetes" {}
@@ -134,6 +132,10 @@ resource "helm_release" "vault" {
   set {
     name  = "server.dataStorage.storageClass"
     value = data.terraform_remote_state.gke_man.outputs.storageclass_standard_retain_wait
+  }
+  set {
+    name = "server.dataStorage.mountPath"
+    value = var.vault_data_mount_path
   }
 
   # Audit data storage

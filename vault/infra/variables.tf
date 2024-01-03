@@ -178,8 +178,12 @@ variable "injector_resources" {
   description = "Compute Resources required by the container. CPU/RAM requests/limits"
 }
 
-
 variable "vault_service_account_name" {
   description = "Name of the SA used to unseal Vault"
+  type        = string
+}
+
+variable "vault_data_mount_path" {
+  description = "Mounth path on Vault server to the data dir."
   type        = string
 }

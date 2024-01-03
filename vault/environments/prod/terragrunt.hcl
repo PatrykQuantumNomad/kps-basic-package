@@ -80,6 +80,8 @@ inputs = {
     }
   }
 
+  vault_data_mount_path = "/vault/data"
+
   # Certs
 
   cert_subject = {

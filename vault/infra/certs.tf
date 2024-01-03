@@ -37,7 +37,7 @@ resource "kubernetes_manifest" "vault_ca_certs" {
       "commonName" = "Vault CA"
       "secretName" = "vault-ca-tls"
       "subject" = var.cert_subject
-      "duration" = "87660h" # 10 years
+      "duration" = "87660h0m0s" # 10 years
       "privateKey" = {
         "algorithm" = "ECDSA"
         "size" = 256
