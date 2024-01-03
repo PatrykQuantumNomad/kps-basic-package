@@ -110,6 +110,7 @@ resource "helm_release" "vault" {
   name             = var.chart_release_name
   version          = var.chart_version
   namespace        = local.namespace
+  lint             = true
 
   # helm values
   values = [
