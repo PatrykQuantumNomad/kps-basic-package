@@ -85,10 +85,10 @@ module "sa" {
 }
 
 # Bind SA to KMS key ring
-resource "google_kms_key_ring_iam_binding" "kms" {
+resource "google_kms_key_ring_iam_member" "kms" {
   key_ring_id = data.terraform_remote_state.kms.outputs.keyring.id
   role        = "roles/cloudkms.cryptoKeyEncrypterDecrypter"
-  members     = ["serviceAccount:${module.sa.email}"]
+  member      = "serviceAccount:${module.sa.email}"
 }
 
 # Save the SA key into kubernetes secret
