@@ -64,10 +64,10 @@ server:
   volumeMounts:
     - name: "certs"
       readOnly: true
-      mounthPath: "/vault/certs"
+      mountPath: "/vault/certs"
     - name: "kms"
       readOnly: true
-      mounthPath: "/vault/kms"
+      mountPath: "/vault/kms"
   extraEnvironmentVars:
     VAULT_CACERT: "/vault/certs/${var.vault_server_cert_secret_name}/ca.crt"
     GOOGLE_APPLICATION_CREDENTIALS: "/vault/kms/${local.sa_secret_name}/${local.sa_secert_key_name}"
