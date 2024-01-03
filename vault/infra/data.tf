@@ -26,3 +26,12 @@ data "terraform_remote_state" "gke_man" {
     prefix = var.data_gke_man_bucket_prefix
   }
 }
+
+# Retrieve KMS from TF state
+data "terraform_remote_state" "kms" {
+  backend = "gcs"
+  config = {
+    bucket = var.data_kms_bucket
+    prefix = var.data_kms_bucket_prefix
+  }
+}

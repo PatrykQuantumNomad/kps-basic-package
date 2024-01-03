@@ -39,6 +39,16 @@ variable "data_gke_man_bucket_prefix" {
   type        = string
 }
 
+variable "data_kms_bucket" {
+  description = "The GCS bucket where the KMS configuration is stored."
+  type        = string
+}
+
+variable "data_kms_bucket_prefix" {
+  description = "The GCS bucket prefix where the KMS configuration is stored."
+  type        = string
+}
+
 variable "chart_version" {
   description = "Helm chart version to deploy."
   type        = string
@@ -48,6 +58,97 @@ variable "chart_release_name" {
   type        = string
   description = "Helm chart release name"
 }
+
+variable "fullname_override" {
+  type        = string
+  description = "Name used to overrid the consul kube asset names."
+}
+
+# Create Cert - Variables
+variable "cert_subject" {
+  description = "Certificate subject"
+  type = object({
+    organizations = list(string)
+    organizationalUnits = list(string)
+  })
+}
+
+variable "vault_server_cert_name" {
+  type        = string
+  description = "Name of the Vault server cert."
+}
+
+variable "vault_server_cert_secret_name" {
+  type        = string
+  description = "Name of the Valut server cert secret name."
+}
+
+variable "vault_server_cert_duration" {
+  type        = string
+  description = "Vault server cert duration before it expires."
+}
+
+variable "vault_server_cert_renew_before" {
+  type        = string
+  description = "When to renew the Vault server cert before duration elapses."
+}
+
+variable "vault_injector_cert_name" {
+  type        = string
+  description = "Name of the Vault injector cert."
+}
+
+variable "vault_injector_cert_secret_name" {
+  type        = string
+  description = "Name of the Valut injector cert secret name."
+}
+
+variable "vault_injector_cert_duration" {
+  type        = string
+  description = "Vault injector cert duration before it expires."
+}
+
+variable "vault_injector_cert_renew_before" {
+  type        = string
+  description = "When to renew the Vault server cert before duration elapses."
+}
+
+variable "vault_client_cert_name" {
+  type        = string
+  description = "Name of the Vault client cert."
+}
+
+variable "vault_client_cert_secret_name" {
+  type        = string
+  description = "Name of the Valut client cert secret name."
+}
+
+variable "vault_client_cert_duration" {
+  type        = string
+  description = "Vault client cert duration before it expires."
+}
+
+variable "vault_client_cert_renew_before" {
+  type        = string
+  description = "When to renew the Vault client cert before duration elapses."
+}
+
+variable "vault_cert_namespace_label_selector" {
+  type        = object({
+    key   = string
+    value = string
+  })
+  description = "Label key/value to used for Namespaces and Namespace selectors to allow replication of Vault certs."
+}
+
+variable "vault_injector_namespace_label_selector" {
+  type        = object({
+    key   = string
+    value = string
+  })
+  description = "Label key/value to used for Namespaces and Namespace selectors to allow injection of Cert Manager cert."
+}
+
 
 variable "server_resources" {
   type = object({
@@ -61,4 +162,24 @@ variable "server_resources" {
     })
   })
   description = "Compute Resources required by the container. CPU/RAM requests/limits"
+}
+
+variable "injector_resources" {
+  type = object({
+    requests = object({
+      cpu    = string
+      memory = string
+    })
+    limits = object({
+      cpu    = string
+      memory = string
+    })
+  })
+  description = "Compute Resources required by the container. CPU/RAM requests/limits"
+}
+
+
+variable "vault_service_account_name" {
+  description = "Name of the SA used to unseal Vault"
+  type        = string
 }
