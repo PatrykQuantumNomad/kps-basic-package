@@ -69,8 +69,8 @@ server:
       readOnly: true
       mountPath: "/vault/kms"
   extraEnvironmentVars:
-    VAULT_CACERT: "/vault/certs/${var.vault_server_cert_secret_name}/ca.crt"
-    GOOGLE_APPLICATION_CREDENTIALS: "/vault/kms/${local.sa_secret_name}/${local.sa_secert_key_name}"
+    VAULT_CACERT: "/vault/certs/vault-server/ca.crt"
+    GOOGLE_APPLICATION_CREDENTIALS: "/vault/kms/${local.sa_secert_key_name}"
     GOOGLE_REGION: "${local.key_region}"
     GOOGLE_PROJECT: "${local.key_project}"
 EOF
@@ -82,6 +82,11 @@ module "sa" {
   project_id        = var.project_id
   name              = var.vault_service_account_name
   generate_key      = true
+  iam_project_roles = {
+    "${var.project_id}" = [
+      "roles/cloudkms.viewer"
+    ]
+  }
 }
 
 # Bind SA to KMS key ring
