@@ -150,7 +150,7 @@ resource "helm_release" "vault" {
 
   # set injector namespace selector
   set {
-    name  = "injector.namespaceSelector"
+    name  = "injector\\.namespaceSelector"
     value = yamlencode({
       matchLabels = {
         "${var.vault_injector_namespace_label_selector.key}" = var.vault_injector_namespace_label_selector.value
