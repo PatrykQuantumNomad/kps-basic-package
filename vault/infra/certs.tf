@@ -1,156 +1,182 @@
 /*
-    Copyright 2022 Translucent Computing Inc
-
     Deploying Cert Issuers and Certs for Vault TLS
+
+    Copyright 2024 Translucent Computing Inc
 */
 
-# Create Cert CA
-resource "kubernetes_manifest" "vault-ca-certs" {
-  yaml_body = <<YAML
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-  name: ${var.cert_ca_name}
-  namespace: ${data.kubernetes_namespace.security.metadata.0.name}
-spec:
-  isCA: true
-  commonName: Vault CA
-  secretName: ${var.cert_ca_secret_name}
-  subject:
-    organizations:
-    - Translucent Computing Inc
-    organizationalUnits:
-    - TEKStack
-  duration: ${var.cert_ca_duration}
-  privateKey:
-    algorithm: ECDSA
-    size: 256
-  issuerRef:
-    name: ${data.terraform_remote_state.cert-manager.outputs.cluster_issuer_selfsigned_name}
-    kind: ClusterIssuer
-    group: cert-manager.io
-YAML
+locals {
+  vault_cert_issuer_name = "vault-ca-issuer"
+}
+
+# Create selfsigned issuer
+resource "kubernetes_manifest" "selfsigned_issuer" {
+  manifest = {
+    "apiVersion" = "cert-manager.io/v1"
+    "kind" = "Issuer"
+    "metadata" = {
+      "name" = "vault-self-signed"
+      "namespace" = local.namespace
+    }
+    "spec" = {
+      "selfSigned" = {}
+    }
+  }
+}
+
+# Create certificate authoritiy
+resource "kubernetes_manifest" "vault_ca_certs" {
+  manifest = {
+    "apiVersion" = "cert-manager.io/v1"
+    "kind" = "Certificate"
+    "metadata" = {
+      "name" = "selfsigned-vault-ca"
+      "namespace" = local.namespace
+    }
+    "spec" = {
+      "isCA" = true
+      "commonName" = "Vault CA"
+      "secretName" = "vault-ca-tls"
+      "subject" = var.cert_subject
+      "duration" = "87660h0m0s" # 10 years
+      "privateKey" = {
+        "algorithm" = "ECDSA"
+        "size" = 256
+      }
+      "issuerRef" = {
+        "group" = "cert-manager.io"
+        "kind" = "Issuer"
+        "name" = "vault-self-signed"
+      }
+    }
+  }
 }
 
 # Creatr Cert Issuer
-resource "kubernetes_manifest" "cert-issuer" {
-  depends_on = [data.kubernetes_namespace.security]
-  yaml_body  = <<YAML
-apiVersion: cert-manager.io/v1
-kind: Issuer
-metadata:
-  name: ${var.vault_cert_issuer_name}
-  namespace: ${data.kubernetes_namespace.security.metadata.0.name}
-spec:
-  ca:
-    secretName: ${var.cert_ca_secret_name}
-YAML
+resource "kubernetes_manifest" "cert_issuer" {
+  manifest = {
+    "apiVersion" = "cert-manager.io/v1"
+    "kind" = "Issuer"
+    "metadata" = {
+      "name" = local.vault_cert_issuer_name
+      "namespace" = local.namespace
+    }
+    "spec" = {
+      "ca" = {
+        "secretName" = "vault-ca-tls"
+      }
+    }
+  }
 }
 
 # Create Cert for Vault server
-resource "kubernetes_manifest" "vault-server-certs" {
-  depends_on = [data.kubernetes_namespace.security]
-  yaml_body  = <<YAML
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-  name: ${var.vault_server_cert_name}
-  namespace: ${data.kubernetes_namespace.security.metadata.0.name}
-spec:
-  commonName: ${var.fullname_override}.${data.kubernetes_namespace.security.metadata.0.name}.svc
-  secretName: ${var.vault_server_cert_secret_name}
-  subject:
-    organizations:
-    - Translucent Computing Inc
-    organizationalUnits:
-    - TEKStack
-  duration: ${var.vault_server_cert_duration}
-  renewBefore: ${var.vault_server_cert_renew_before}
-  ipAddresses:
-  - 127.0.0.1
-  dnsNames:
-  - ${var.fullname_override}
-  - ${var.fullname_override}.${data.kubernetes_namespace.security.metadata.0.name}
-  - ${var.fullname_override}.${data.kubernetes_namespace.security.metadata.0.name}.svc
-  - ${var.fullname_override}.${data.kubernetes_namespace.security.metadata.0.name}.svc.cluster.local
-  - ${var.fullname_override}-active
-  - ${var.fullname_override}-active.${data.kubernetes_namespace.security.metadata.0.name}
-  - ${var.fullname_override}-active.${data.kubernetes_namespace.security.metadata.0.name}.svc
-  - ${var.fullname_override}-active.${data.kubernetes_namespace.security.metadata.0.name}.svc.cluster.local
-  - localhost
-  issuerRef:
-    name: ${var.vault_cert_issuer_name}
-YAML
-}
-resource "kubernetes_manifest" "consul-ca-certs" {
-  depends_on = [data.kubernetes_namespace.security]
-  yaml_body  = <<YAML
-apiVersion: cert-manager.io/v1
-kind: Issuer
-metadata:
-  name: ${var.vault_injector_cert_issuer_name}
-  namespace: ${data.kubernetes_namespace.security.metadata.0.name}
-spec:
-  ca:
-    secretName: ${var.cert_ca_secret_name}
-YAML
+resource "kubernetes_manifest" "vault_server_certs" {
+  manifest = {
+    "apiVersion" = "cert-manager.io/v1"
+    "kind" = "Certificate"
+    "metadata" = {
+      "name" = var.vault_server_cert_name
+      "namespace" = local.namespace
+    }
+    "spec" = {
+      "commonName" = format("%s.%s.svc",var.fullname_override,local.namespace)
+      "secretName" = var.vault_server_cert_secret_name
+      "subject" = var.cert_subject
+      "duration" = var.vault_server_cert_duration
+      "renewBefore" = var.vault_server_cert_renew_before
+      "ipAddresses" = [
+        "127.0.0.1"
+      ]
+      "dnsNames" = [
+        format("%s",var.fullname_override),
+        format("%s.%s",var.fullname_override,local.namespace),
+        format("%s.%s.svc",var.fullname_override,local.namespace),
+        format("%s.%s.svc.cluster.local",var.fullname_override,local.namespace),
+        format("%s-active",var.fullname_override),
+        format("%s-active.%s",var.fullname_override,local.namespace),
+        format("%s-active.%s.svc",var.fullname_override,local.namespace),
+        format("%s-active.%s.svc.cluster.local",var.fullname_override,local.namespace),
+        format("%s-standby",var.fullname_override),
+        format("%s-standby.%s",var.fullname_override,local.namespace),
+        format("%s-standby.%s.svc",var.fullname_override,local.namespace),
+        format("%s-standby.%s.svc.cluster.local",var.fullname_override,local.namespace),
+        "localhost"
+      ]
+      "issuerRef" = {
+        "name" = local.vault_cert_issuer_name
+        "kind" = "Issuer"
+      }
+    }
+  }
 }
 
 # Create Vault injector certificate
-resource "kubernetes_manifest" "vault-injector-certs" {
-  depends_on = [data.kubernetes_namespace.security]
-  yaml_body  = <<YAML
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-  name: ${var.vault_injector_cert_name}
-  namespace: ${data.kubernetes_namespace.security.metadata.0.name}
-spec:
-  commonName: ${var.fullname_override}-agent-injector-svc.${data.kubernetes_namespace.security.metadata.0.name}.svc
-  secretName: ${var.vault_injector_cert_secret_name}
-  subject:
-    organizations:
-    - Translucent Computing Inc
-    organizationalUnits:
-    - TEKSTack
-  duration: ${var.vault_injector_cert_duration}
-  renewBefore: ${var.vault_injector_cert_renew_before}
-  dnsNames:
-  - ${var.fullname_override}-agent-injector-svc
-  - ${var.fullname_override}-agent-injector-svc.${data.kubernetes_namespace.security.metadata.0.name}
-  - ${var.fullname_override}-agent-injector-svc.${data.kubernetes_namespace.security.metadata.0.name}.svc
-  - ${var.fullname_override}-agent-injector-svc.${data.kubernetes_namespace.security.metadata.0.name}.svc.cluster.local
-  issuerRef:
-    name: ${var.vault_injector_cert_issuer_name}
-YAML
+resource "kubernetes_manifest" "vault_injector_certs" {
+  manifest = {
+    "apiVersion" = "cert-manager.io/v1"
+    "kind" = "Certificate"
+    "metadata" = {
+      "name" = var.vault_injector_cert_name
+      "namespace" = local.namespace
+    }
+    "spec" = {
+      "commonName" = format("%s-injector.%s.svc",var.fullname_override,local.namespace)
+      "secretName" = var.vault_injector_cert_secret_name
+      "subject" = var.cert_subject
+      "duration" = var.vault_injector_cert_duration
+      "renewBefore" = var.vault_injector_cert_renew_before
+      "dnsNames" = [
+        format("%s-agent-injector-svc",var.fullname_override),
+        format("%s-agent-injector-svc.%s",var.fullname_override,local.namespace),
+        format("%s-agent-injector-svc.%s.svc",var.fullname_override,local.namespace),
+        format("%s-agent-injector-svc.%s.svc.cluster.local",var.fullname_override,local.namespace),
+      ]
+      "issuerRef" = {
+        "name" = local.vault_cert_issuer_name
+        "kind" = "Issuer"
+      }
+    }
+  }
 }
 
 # Create client certs
-resource "kubernetes_manifest" "vault-client-certs" {
-  depends_on = [data.kubernetes_namespace.security]
-  yaml_body  = <<YAML
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-  name: ${var.vault_client_cert_name}
-  namespace: ${data.kubernetes_namespace.security.metadata.0.name}
-spec:
-  commonName: ${var.fullname_override}.${data.kubernetes_namespace.security.metadata.0.name}.svc
-  secretName: ${var.vault_client_cert_secret_name}
-  secretTemplate:
-    annotations:
-      kubed.appscode.com/sync: "${data.terraform_remote_state.kube-management.outputs.vault_cert_namespace_label_key}=${data.terraform_remote_state.kube-management.outputs.vault_cert_namespace_label_value}" # Sync certificate to matching namespace
-  subject:
-    organizations:
-    - Translucent Computing Inc
-    organizationalUnits:
-    - TEKStack
-  duration: ${var.vault_client_cert_duration}
-  renewBefore: ${var.vault_client_cert_renew_before}
-  dnsNames:
-  - ${var.fullname_override}.${data.kubernetes_namespace.security.metadata.0.name}.svc.cluster.local
-  - ${var.fullname_override}-active.${data.kubernetes_namespace.security.metadata.0.name}.svc.cluster.local
-  issuerRef:
-    name: ${var.vault_cert_issuer_name}
-YAML
+resource "kubernetes_manifest" "vault_client_certs" {
+  manifest = {
+    "apiVersion" = "cert-manager.io/v1"
+    "kind" = "Certificate"
+    "metadata" = {
+      "name" = var.vault_client_cert_name
+      "namespace" = local.namespace
+    }
+    "spec" = {
+      "commonName" = format("%s.%s.svc",var.fullname_override,local.namespace)
+      "secretName" = var.vault_client_cert_secret_name
+      "subject" = var.cert_subject
+      "duration" = var.vault_client_cert_duration
+      "renewBefore" = var.vault_client_cert_renew_before
+      "dnsNames" = [
+        format("%s",var.fullname_override),
+        format("%s.%s",var.fullname_override,local.namespace),
+        format("%s.%s.svc",var.fullname_override,local.namespace),
+        format("%s.%s.svc.cluster.local",var.fullname_override,local.namespace),
+        format("%s-active",var.fullname_override),
+        format("%s-active.%s",var.fullname_override,local.namespace),
+        format("%s-active.%s.svc",var.fullname_override,local.namespace),
+        format("%s-active.%s.svc.cluster.local",var.fullname_override,local.namespace),
+        format("%s-standby",var.fullname_override),
+        format("%s-standby.%s",var.fullname_override,local.namespace),
+        format("%s-standby.%s.svc",var.fullname_override,local.namespace),
+        format("%s-standby.%s.svc.cluster.local",var.fullname_override,local.namespace),
+      ]
+      "issuerRef" = {
+        "name" = local.vault_cert_issuer_name
+        "kind" = "Issuer"
+      }
+      "secretTemplate" = {
+        "annotations" = {
+          "replicator.v1.mittwald.de/replication-allowed" = "true"
+          "replicator.v1.mittwald.de/replicate-to-matching" = "${var.vault_cert_namespace_label_selector.key}=${var.vault_cert_namespace_label_selector.value}"
+        }
+      }
+    }
+  }
 }

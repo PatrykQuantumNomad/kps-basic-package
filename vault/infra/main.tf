@@ -5,167 +5,173 @@
  */
 
 locals {
-  external_dns_secret_name = "external-dns-sa"
-  external_dns_secert_key_name = "credentials.json"
+  namespace = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
+  sa_secret_name = "kms-sa"
+  sa_secert_key_name = "credentials.json"
+
+  vault_key_ring_id = data.terraform_remote_state.kms.outputs.key_ids["tc-tekstack-na-ne2-gke-vault-key"]
+  split_id = split("/", local.vault_key_ring_id)
+
+  key_project = local.split_id[1]
+  key_region  = local.split_id[3]
+  keyring     = local.split_id[5]
+  key_name    = local.split_id[7]
+
+  values_config = <<EOF
+server:
+  ha:
+    raft:
+      config: |
+          ui = false
+
+          listener "tcp" {
+            tls_disable = 0
+            address = "[::]:8200"
+            cluster_address = "[::]:8201"
+
+            tls_cert_file      = "/vault/certs/${var.vault_server_cert_secret_name}/tls.crt"
+            tls_key_file       = "/vault/certs/${var.vault_server_cert_secret_name}/tls.key"
+
+            tls_require_and_verify_client_cert = "true"
+            tls_client_ca_file = "/vault/certs/${var.vault_server_cert_secret_name}/ca.crt"
+
+            # Enable unauthenticated metrics access
+            telemetry {
+              unauthenticated_metrics_access = "true"
+            }
+          }
+
+          storage "raft" {
+            path = "${var.vault_data_mount_path}"
+          }
+
+          service_registration "kubernetes" {}
+
+          seal "gcpckms" {
+              credentials = "/vault/kms/${local.sa_secret_name}/${local.sa_secert_key_name}"
+              project     = "${local.key_project}"
+              region      = "${local.key_region}"
+              key_ring    = "${local.keyring}"
+              crypto_key  = "${local.key_name}"
+          }
+  volumes:
+    - name: "certs"
+      secret:
+        secretName: "${var.vault_server_cert_secret_name}"
+    - name: "kms"
+      secret:
+        secretName: "${local.sa_secret_name}"
+  volumeMounts:
+    - name: "certs"
+      readOnly: true
+      mounthPath: "/vault/certs"
+    - name: "kms"
+      readOnly: true
+      mounthPath: "/vault/kms"
+  extraEnvironmentVars:
+    VAULT_CACERT: "/vault/certs/${var.vault_server_cert_secret_name}/ca.crt"
+    GOOGLE_APPLICATION_CREDENTIALS: "/vault/kms/${local.sa_secret_name}/${local.sa_secert_key_name}"
+    GOOGLE_REGION: "${local.key_region}"
+    GOOGLE_PROJECT: "${local.key_project}"
+EOF
 }
 
-# Create service account for Cloud DNS access
-module "dns_sa" {
+# Create service account for KMS access
+module "sa" {
   source            = "../../../../../../modules/iam_service_account"
   project_id        = var.project_id
-  name              = var.external_service_account_name
+  name              = var.vault_service_account_name
   generate_key      = true
-  iam_project_roles = {
-    "${var.project_id}" = ["roles/dns.admin"]
-  }
+}
+
+# Bind SA to KMS key ring
+resource "google_kms_key_ring_iam_binding" "kms" {
+  key_ring_id = data.terraform_remote_state.kms.outputs.keyring.id
+  role        = "roles/cloudkms.cryptoKeyEncrypterDecrypter"
+  members     = ["serviceAccount:${module.sa.email}"]
 }
 
 # Save the SA key into kubernetes secret
 resource "kubernetes_secret" "sa" {
   metadata {
-    name      = local.external_dns_secret_name
-    namespace = data.terraform_remote_state.gke_man.outputs.kubert_ingress_namespace
+    name      = local.sa_secret_name
+    namespace = local.namespace
   }
   data = {
-    "${local.external_dns_secert_key_name}" = base64decode(module.dns_sa.key.private_key)
+    "${local.sa_secert_key_name}" = base64decode(module.sa.key.private_key)
   }
-}
-
-
-# create service account for Auto Unseal access
-resource "google_service_account" "service-account" {
-  account_id   = var.gcp_service_account_id
-  display_name = var.gcp_service_account_display_name
-  description  = var.gcp_service_account_description
-  project      = data.terraform_remote_state.config.outputs.gcp_project_id
-}
-
-# Add custom Vault IAM role to the service account
-resource "google_project_iam_member" "vault-iam" {
-  project = data.terraform_remote_state.config.outputs.gcp_project_id
-  role    = "projects/tcinc-dev/roles/VaultRole"
-  member  = "serviceAccount:${google_service_account.service-account.email}"
-}
-
-# Create key for service account
-resource "google_service_account_key" "service-account-key" {
-  service_account_id = google_service_account.service-account.name
-}
-
-# Save the key into kubernetes secret
-resource "kubernetes_secret" "google-application-credentials" {
-  metadata {
-    name      = var.service_account_secret_name
-    namespace = data.kubernetes_namespace.security.metadata.0.name
-  }
-  data = {
-    "${var.service_account_secret_key}" = base64decode(google_service_account_key.service-account-key.private_key)
-  }
-}
-
-# Create KMS key - Using 30 days rotation period
-resource "google_kms_crypto_key" "vault-crypto-key" {
-  name            = var.kms_key_name
-  key_ring        = data.google_kms_key_ring.key_ring.id
-  purpose         = "ENCRYPT_DECRYPT"
-  rotation_period = "2592000s"
-
-  lifecycle {
-    prevent_destroy = true
-  }
-}
-
-
-
-locals {
-  # Assuming 8501 is the consul client TLS port
-  values_config = <<EOF
-server:
-  ha:
-    config: |
-      ui = ${var.enable_ui}
-
-      listener "tcp" {
-        address         = "[::]:8200"
-        cluster_address = "[::]:8201"
-        tls_cert_file      = "/vault/userconfig/${var.vault_server_cert_secret_name}/tls.crt"
-        tls_key_file       = "/vault/userconfig/${var.vault_server_cert_secret_name}/tls.key"
-        tls_client_ca_file = "/vault/userconfig/${var.vault_server_cert_secret_name}/ca.crt"
-      }
-
-      storage "consul" {
-        path = "vault/"
-        address = "HOST_IP:8501"
-        scheme = "https"
-        tls_cert_file = "/vault/userconfig/${data.kubernetes_secret.consul-cert.metadata.0.name}/tls.crt"
-        tls_key_file  = "/vault/userconfig/${data.kubernetes_secret.consul-cert.metadata.0.name}/tls.key"
-        tls_ca_file   = "/vault/userconfig/${data.kubernetes_secret.consul-cert.metadata.0.name}/ca.crt"
-      }
-
-      telemetry {
-        prometheus_retention_time = "6h"
-        disable_hostname = true
-      }
-
-      service_registration "kubernetes" {}
-
-      seal "gcpckms" {
-        credentials = "/vault/userconfig/${kubernetes_secret.google-application-credentials.metadata.0.name}/${var.service_account_secret_key}"
-        project     = "${data.terraform_remote_state.config.outputs.gcp_project_id}"
-        region      = "${data.terraform_remote_state.config.outputs.gcp_region}"
-        key_ring    = "${var.kms_key_ring}"
-        crypto_key  = "${var.kms_key_name}"
-      }
-
-      log_level = "Debug"
-EOF
-  csi_resources = { "csi" : var.csi_resources }
-
-  ingress = <<EOF
-server:
-  ingress:
-    annotations:
-      kubernetes.io/ingress.class: nginx
-      external-dns.alpha.kubernetes.io/hostname: ${var.vault_url_ingress}.
-      cert-manager.io/cluster-issuer: ${data.terraform_remote_state.cert-manager.outputs.cluster_issuer_letsencrypt_name}
-      nginx.ingress.kubernetes.io/limit-rps: "10"
-      nginx.ingress.kubernetes.io/enable-cors: "true"
-      nginx.ingress.kubernetes.io/cors-allow-methods: "*"
-      nginx.ingress.kubernetes.io/cors-allow-origin: "https://${var.vault_url_ingress}"
-      nginx.ingress.kubernetes.io/cors-allow-credentials: "true"
-      nginx.ingress.kubernetes.io/backend-protocol: "HTTPS"
-      nginx.ingress.kubernetes.io/configuration-snippet: |
-        more_clear_headers "Server";
-        more_clear_headers "X-Powered-By";
-        more_set_headers "X-Frame-Options SAMEORIGIN";
-        more_set_headers "X-Xss-Protection: 1; mode=block";
-        more_set_headers "X-Content-Type-Options: nosniff";
-        more_set_headers "X-Permitted-Cross-Domain-Policies: none";
-        more_set_headers "Referrer-Policy: no-referrer";
-        more_set_headers "Content-Security-Policy: img-src 'self' data:; font-src 'self' data:; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline' 'self'; default-src https://${var.vault_url_ingress}";
-        more_set_headers "Permissions-Policy: accelerometer=(),autoplay=(),camera=(),display-capture=(),document-domain=(),encrypted-media=(),fullscreen=(),geolocation=(),gyroscope=(),magnetometer=(),microphone=(),midi=(),payment=(),picture-in-picture=(),publickey-credentials-get=(),screen-wake-lock=(),sync-xhr=(self),usb=(),web-share=(self),xr-spatial-tracking=()";
-    hosts:
-      - host: ${var.vault_url_ingress}
-    tls:
-      - secretName: vault-ingress-tls
-        hosts:
-        - ${var.vault_url_ingress}
-EOF
 }
 
 # Deploy Vault chart
-resource "helm_release" "vault" {
-  repository       = "oci://registry-1.docker.io/bitnamicharts"
+data "helm_template" "vault" {
+  repository       = "https://helm.releases.hashicorp.com"
   chart            = "vault"
 
   name             = var.chart_release_name
   version          = var.chart_version
-  namespace        = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
+  namespace        = local.namespace
 
   # helm values
   values = [
     "${file("values.yaml")}",
+    local.values_config,
     yamlencode({server={resources=var.server_resources}}),
+    yamlencode({injector={resources=var.injector_resources}}),
   ]
 
+  set {
+    name  = "server.logLevel"
+    value = "debug"
+  }
+
+  # Raft data storage
+  set {
+    name  = "server.dataStorage.size"
+    value = "10Gi"
+  }
+  set {
+    name  = "server.dataStorage.storageClass"
+    value = data.terraform_remote_state.gke_man.outputs.storageclass_standard_retain_wait
+  }
+  set {
+    name = "server.dataStorage.mountPath"
+    value = var.vault_data_mount_path
+  }
+
+  # Audit data storage
+  set {
+    name  = "server.auditStorage.size"
+    value = "10Gi"
+  }
+  set {
+    name  = "server.auditStorage.storageClass"
+    value = data.terraform_remote_state.gke_man.outputs.storageclass_standard_retain_wait
+  }
+
+  # set injector namespace selector
+  set {
+    name  = "injector.namespaceSelector.matchLabels.${var.vault_injector_namespace_label_selector.key}"
+    value = var.vault_injector_namespace_label_selector.value
+  }
+
+  # set injector webhook
+  set {
+    name  = "injector.webhook.annotations"
+    value = "cert-manager.io/inject-ca-from: ${local.namespace}/${var.vault_injector_cert_name}"
+  }
+
+  # set injector TLS
+  set {
+    name  = "injector.certs.secretName"
+    value = var.vault_injector_cert_secret_name
+  }
+
+}
+
+
+resource "local_file" "vault_manifests" {
+  for_each = data.helm_template.vault.manifests
+
+  filename = "./${each.key}"
+  content  = each.value
 }

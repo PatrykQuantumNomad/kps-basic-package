@@ -48,19 +48,77 @@ inputs = {
   data_vpc_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_vpc_bucket_prefix = "vpc/${local.environment}"
 
-  chart_version = "0.4.6"
-  chart_release_name = "vault"
+  # KMS TF state config
+  data_kms_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_kms_bucket_prefix = "kms/${local.environment}"
 
+  chart_version      = "0.27.0"
+  chart_release_name = "vault"
+  fullname_override  = "vault"
+
+  vault_service_account_name =  "tc-tekstack-kps-${local.environment}-vault-sa"
 
   server_resources = {
     requests = {
-      cpu    = "100m"
-      memory = "300Mi"
+      cpu    = "250m"
+      memory = "256Mi"
     }
     limits = {
-      cpu    = "100m"
-      memory = "300Mi"
+      cpu    = "250m"
+      memory = "256Mi"
     }
   }
 
+  injector_resources = {
+    requests = {
+      cpu    = "500m"
+      memory = "128Mi"
+    }
+    limits = {
+      cpu    = "250m"
+      memory = "64Mi"
+    }
+  }
+
+  vault_data_mount_path = "/vault/data"
+
+  # Certs
+
+  cert_subject = {
+    "organizations" = [
+      "Translucent Computing Inc"
+    ]
+    "organizationalUnits": [
+      "TEKStack",
+      "Kubert"
+    ]
+  }
+
+  # Vault Cert config
+  vault_server_cert_name         = "vault-server-certificate"
+  vault_server_cert_secret_name  = "vault-server-tls"
+  vault_server_cert_duration     = "2160h0m0s" # 90 days
+  vault_server_cert_renew_before = "2040h0m0s" # 85 days
+
+  # Vault injector cert config
+  vault_injector_cert_name         = "vault-injector-certificate"
+  vault_injector_cert_secret_name  = "vault-injector-tls"
+  vault_injector_cert_duration     = "2160h0m0s" # 90 days
+  vault_injector_cert_renew_before = "2040h0m0s" # 85 days
+
+  # Vault client cert config
+  vault_client_cert_name         = "vault-client-certificate"
+  vault_client_cert_secret_name  = "vault-client-tls"
+  vault_client_cert_duration     = "2160h0m0s" # 90 days
+  vault_client_cert_renew_before = "2040h0m0s" # 85 days
+
+  vault_cert_namespace_label_selector = {
+    key   = "kubert-vault-certs"
+    value = "true"
+  }
+
+  vault_injector_namespace_label_selector = {
+    key   = "kubert-valut-injector"
+    value = "true"
+  }
 }

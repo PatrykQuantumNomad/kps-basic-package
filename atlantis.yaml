@@ -3,11 +3,11 @@ automerge: true
 parallel_plan: true
 parallel_apply: true
 projects:
-# - name: vault-prod
-#   dir: vault/environments/prod
-#   autoplan:
-#     when_modified: ["*.hcl", "../*.hcl", "../../infra/*.tf", "../../infra/*.yaml"]
 - name: replicator-prod
   dir: replicator/environments/prod
+  autoplan:
+    when_modified: ["*.hcl", "../*.hcl", "../../infra/*.tf", "../../infra/*.yaml"]
+- name: vault-prod
+  dir: vault/environments/prod
   autoplan:
     when_modified: ["*.hcl", "../*.hcl", "../../infra/*.tf", "../../infra/*.yaml"]

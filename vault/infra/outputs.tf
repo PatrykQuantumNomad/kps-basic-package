@@ -1,0 +1,30 @@
+/**
+ * Outputs for Vault deployment.
+ *
+ * Copyright 2023 Translucent Computing Inc.
+ */
+
+output "vault_cert_namespace_label_selector_key" {
+  value       = var.vault_cert_namespace_label_selector.key
+  description = "Namespace label key used to replicate the Vault client certificate"
+}
+
+output "vault_cert_namespace_label_selector_value" {
+  value       = var.vault_cert_namespace_label_selector.value
+  description = "Namespace label value used to replicate the Vault client certificate"
+}
+
+output "vault_injector_namespace_label_selector_key" {
+  value =  var.vault_injector_namespace_label_selector.key
+  description = "Namespace lable key to allow Vault injector."
+}
+
+output "vault_injector_namespace_label_selector_value" {
+  value =  var.vault_injector_namespace_label_selector.value
+  description = "Namespace lable value to allow Vault injector."
+}
+
+output "vault_client_tls_secret_name" {
+  value       = var.vault_client_cert_secret_name
+  description = "Vault Client TLS secret name."
+}
