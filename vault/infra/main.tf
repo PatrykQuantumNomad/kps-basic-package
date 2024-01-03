@@ -29,11 +29,11 @@ server:
             address = "[::]:8200"
             cluster_address = "[::]:8201"
 
-            tls_cert_file      = "/vault/certs/${var.vault_server_cert_secret_name}/tls.crt"
-            tls_key_file       = "/vault/certs/${var.vault_server_cert_secret_name}/tls.key"
+            tls_cert_file      = "/vault/certs/vault-server/tls.crt"
+            tls_key_file       = "/vault/certs/vault-server/tls.key"
 
             tls_require_and_verify_client_cert = "true"
-            tls_client_ca_file = "/vault/certs/${var.vault_server_cert_secret_name}/ca.crt"
+            tls_client_ca_file = "/vault/certs/vault-server/ca.crt"
 
             # Enable unauthenticated metrics access
             telemetry {
@@ -48,7 +48,7 @@ server:
           service_registration "kubernetes" {}
 
           seal "gcpckms" {
-              credentials = "/vault/kms/${local.sa_secret_name}/${local.sa_secert_key_name}"
+              credentials = "/vault/kms/${local.sa_secert_key_name}"
               project     = "${local.key_project}"
               region      = "${local.key_region}"
               key_ring    = "${local.keyring}"
@@ -64,7 +64,7 @@ server:
   volumeMounts:
     - name: "certs"
       readOnly: true
-      mountPath: "/vault/certs"
+      mountPath: "/vault/certs/vault-server/"
     - name: "kms"
       readOnly: true
       mountPath: "/vault/kms"
