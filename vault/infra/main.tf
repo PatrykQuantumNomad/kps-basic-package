@@ -57,10 +57,10 @@ server:
   volumes:
     - name: certs
       secret:
-        secretName: ${var.vault_server_cert_secret_name}
+        secretName: "${var.vault_server_cert_secret_name}"
     - name: kms
       secret:
-        secretName: ${local.sa_secret_name}
+        secretName: "${local.sa_secret_name}"
   volumeMounts:
     - name: certs
       readOnly: true
@@ -71,8 +71,8 @@ server:
   extraEnvironmentVars:
     VAULT_CACERT: "/vault/certs/${var.vault_server_cert_secret_name}/ca.crt"
     GOOGLE_APPLICATION_CREDENTIALS: "/vault/kms/${local.sa_secret_name}/${local.sa_secert_key_name}"
-    GOOGLE_REGION: ${local.key_region}
-    GOOGLE_PROJECT: ${local.key_project}
+    GOOGLE_REGION: "${local.key_region}"
+    GOOGLE_PROJECT: "${local.key_project}"
 EOF
 }
 
