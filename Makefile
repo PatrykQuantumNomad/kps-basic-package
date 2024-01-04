@@ -31,3 +31,13 @@ docker_run: ## Enter docker container for local development
 		-v "$(CURDIR)":/workspace \
 		$(REGISTRY_URL)/${DOCKER_IMAGE_DEVELOPER_TOOLS}:${DOCKER_TAG_VERSION_DEVELOPER_TOOLS} \
 		/bin/bash
+
+# Start SSH Tunnel/Proxy
+.PHONY: start_proxy
+start_proxy: ## Start SSH Tunnel/Proxy
+	@./scripts/start_ssh_tunnel.sh
+
+# Stop SSH Tunnel/Proxy
+.PHONY: stop_proxy
+stop_proxy: ## Stop SSH Tunnel/Proxy
+	@./scripts/stop_ssh_tunnel.sh
