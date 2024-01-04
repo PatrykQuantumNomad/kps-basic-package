@@ -1,0 +1,163 @@
+#!/bin/sh
+
+# This script checks if HashiCorp Vault is initialized. If not, it initializes Vault.
+# The root token is stored in Google Secret Manager.
+#
+# Copyright 2023 Translucent Computing Inc
+#
+# Note: This script assumes the Vault binary is installed and configured correctly.
+
+# Variables (replace with actual values)
+SECRET_NAME="${vault_root_token_secret_name}"
+PROJECT_ID="${project_id}"
+REGION="${region}"
+HOSTNAME="${hostname}"
+
+# Function to log messages
+log_message() {
+    echo "$(date +"%Y-%m-%d %T"): $1"
+}
+
+# Check if this is the first pod in the StatefulSet (vault-0)
+if [ "$(hostname)" != "$${HOSTNAME}" ]; then
+    echo "This script runs only on the first pod. Exiting..."
+    exit 0
+fi
+
+# Function to check if Vault is initialized
+check_vault_initialized() {
+    max_attempts=5
+    attempt=1
+    delay=10  # seconds to wait between attempts
+
+    while [ $attempt -le $max_attempts ]; do
+        status_output=$(vault status -format=table 2>&1)
+        status_exit_code=$?
+
+        # 0 - unsealed
+        # 1 - error
+        # 2 - sealed
+
+        if [ $status_exit_code -eq 0 ] || [ $status_exit_code -eq 2 ]; then
+        # Vault is either unsealed or sealed, now check if it's initialized
+            echo "$status_output" | grep "Initialized" | awk '{print $2}' | grep -q "false"
+            if [ $? -eq 0 ]; then
+                # Vault is not initialized yet
+                return 1
+            else
+                # Vault is initialized
+                return 0
+            fi
+        else
+        # Handle other errors (including connection errors)
+            echo "$status_output" | grep -q "connect: connection refused"
+            if [ $? -eq 0 ]; then
+                log_message "Attempt $attempt: Unable to connect to Vault. Retrying in $delay seconds..."
+                sleep $delay
+                log_message "called sleep"
+                attempt=$((attempt + 1))
+                log_message "incremented attempt, $attempt"
+                continue
+            else
+                log_message "Error querying Vault status: $status_output"
+                return 2
+            fi
+        fi
+    done
+
+    log_message "Failed to connect to Vault after $max_attempts attempts."
+    return 2
+}
+
+# Function to create a secret in Google Cloud Secret Manager
+create_secret() {
+    secret_name=$1
+    project_id=$2
+    region=$3
+    access_token=$4
+
+    body_data='{"replication":{"userManaged":{"replicas":[{"location":"'"$region"'"}]}},"labels":{"project":"kps"}}'
+
+    response=$(wget --quiet \
+        --header "Authorization: Bearer $${access_token}" \
+        --header "Content-Type: application/json" \
+        --header "Accept: application/json" \
+        --post-data "$body_data" \
+        --output-document - \
+        "https://secretmanager.googleapis.com/v1/projects/$${project_id}/secrets?secretId=$${secret_name}")
+
+    # Check for error in response
+    echo "$response" | grep -q "error"
+    if [ $? -eq 0 ]; then
+        log_message "Error creating secret in Google Cloud Secret Manager: $response"
+        exit 1
+    fi
+}
+
+# Function to add a new version to a secret in Google Cloud Secret Manager
+add_secret_version() {
+    secret_name=$1
+    project_id=$2
+    access_token=$3
+    root_token=$4
+
+    payload=$(echo -n "$${root_token}" | base64)
+    body_data='{"payload":{"data":"'"$payload"'"}}'
+
+    response=$(wget --quiet \
+        --header "Authorization: Bearer $${access_token}" \
+        --header "Content-Type: application/json" \
+        --header "Accept: application/json" \
+        --post-data "$body_data" \
+        --output-document - \
+        "https://secretmanager.googleapis.com/v1/projects/$${project_id}/secrets/$${secret_name}:addVersion")
+
+    # Check for error in response
+    echo "$response" | grep -q "error"
+    if [ $? -eq 0 ]; then
+        log_message "Error adding secret version in Google Cloud Secret Manager: $response"
+        exit 1
+    fi
+}
+
+# Function to initialize Vault and store the root token
+initialize_vault() {
+    log_message "Initializing Vault..."
+    init_output=$(vault operator init -non-interactive=true -format=table 2>&1)
+    if [ $? -ne 0 ]; then
+        log_message "Error initializing Vault: $init_output"
+        return 1
+    else
+        log_message "Vault initialized successfully: $init_output"
+    fi
+
+    # Extract the Initial Root Token
+    root_token=$(echo "$init_output" | grep 'Initial Root Token:' | awk '{print $4}')
+
+    # Temp token from TF SA
+    temp_access_token="${access_token}"
+
+    # Create the secret (if it doesn't exist)
+    create_secret "$${SECRET_NAME}" "$${PROJECT_ID}" "$${REGION}" "$${temp_access_token}"
+
+    # Add a new version with the Vault root token
+    add_secret_version "$${SECRET_NAME}" "$${PROJECT_ID}" "$${temp_access_token}" "$${root_token}"
+}
+
+# Main script logic
+log_message "Checking if Vault is initialized..."
+check_vault_initialized
+check_exit_code=$?
+
+if [ $check_exit_code -eq 0 ]; then
+    log_message "Vault is already initialized."
+elif [ $check_exit_code -eq 1 ]; then
+    log_message "Vault is not initialized. Initializing now..."
+    if ! initialize_vault; then
+        log_message "Failed to initialize Vault."
+        exit 1
+    fi
+else
+    log_message "Error occurred while checking Vault status."
+    exit 1
+fi

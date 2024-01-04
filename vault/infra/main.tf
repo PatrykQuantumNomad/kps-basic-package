@@ -17,6 +17,11 @@ locals {
   keyring     = local.split_id[5]
   key_name    = local.split_id[7]
 
+  vault_cert_path = "/vault/certs/vault-server"
+
+  vault_init_script_config_name = "vault-init-script-config"
+  vault_init_script_file = "vault-init-script.sh"
+
   values_config = <<EOF
 server:
   ha:
@@ -29,11 +34,11 @@ server:
             address = "[::]:8200"
             cluster_address = "[::]:8201"
 
-            tls_cert_file      = "/vault/certs/vault-server/tls.crt"
-            tls_key_file       = "/vault/certs/vault-server/tls.key"
+            tls_cert_file      = "${local.vault_cert_path}/tls.crt"
+            tls_key_file       = "${local.vault_cert_path}/tls.key"
 
             tls_require_and_verify_client_cert = "true"
-            tls_client_ca_file = "/vault/certs/vault-server/ca.crt"
+            tls_client_ca_file = "${local.vault_cert_path}/ca.crt"
 
             # Enable unauthenticated metrics access
             telemetry {
@@ -43,6 +48,15 @@ server:
 
           storage "raft" {
             path = "${var.vault_data_mount_path}"
+            retry_join {
+              auto_join = "provider=k8s label_selector=\"app.kubernetes.io/name=${var.fullname_override},component=server\" namespace=\"${local.namespace}\""
+              auto_join_port = 8200
+              leader_tls_servername = "vault"
+              auto_join_scheme = "https"
+              leader_ca_cert_file = "${local.vault_cert_path}/ca.crt"
+              leader_client_cert_file = "${local.vault_cert_path}/tls.crt"
+              leader_client_key_file = "${local.vault_cert_path}/tls.key"
+            }
           }
 
           service_registration "kubernetes" {}
@@ -61,18 +75,30 @@ server:
     - name: "kms"
       secret:
         secretName: "${local.sa_secret_name}"
+    - name: "scripts"
+      configMap:
+        name: "${local.vault_init_script_config_name}"
+        defaultMode: 0777
   volumeMounts:
     - name: "certs"
       readOnly: true
-      mountPath: "/vault/certs/vault-server/"
+      mountPath: "${local.vault_cert_path}/"
     - name: "kms"
       readOnly: true
       mountPath: "/vault/kms"
+    - name: "scripts"
+      mountPath: "/vault/scripts"
   extraEnvironmentVars:
-    VAULT_CACERT: "/vault/certs/vault-server/ca.crt"
+    VAULT_CACERT: "${local.vault_cert_path}/ca.crt"
+    VAULT_CLIENT_CERT: "${local.vault_cert_path}/tls.crt"
+    VAULT_CLIENT_KEY: "${local.vault_cert_path}/tls.key"
     GOOGLE_APPLICATION_CREDENTIALS: "/vault/kms/${local.sa_secert_key_name}"
     GOOGLE_REGION: "${local.key_region}"
     GOOGLE_PROJECT: "${local.key_project}"
+  postStart:
+    - /bin/sh
+    - -c
+    - /vault/scripts/${local.vault_init_script_file}
 EOF
 }
 
@@ -84,7 +110,7 @@ module "sa" {
   generate_key      = true
   iam_project_roles = {
     "${var.project_id}" = [
-      "roles/cloudkms.viewer"
+      "roles/cloudkms.viewer" # to access KMS for auto unseal
     ]
   }
 }
@@ -104,6 +130,23 @@ resource "kubernetes_secret" "sa" {
   }
   data = {
     "${local.sa_secert_key_name}" = base64decode(module.sa.key.private_key)
+  }
+}
+
+# Create config map to store the scripts
+resource "kubernetes_config_map" "vault_script" {
+  metadata {
+    name      = local.vault_init_script_config_name
+    namespace = local.namespace
+  }
+  data = {
+      "${local.vault_init_script_file}" = templatefile("${path.module}/vault-init-script.tftpl", {
+        vault_root_token_secret_name = var.vault_root_token_secret_name
+        project_id                   = var.project_id
+        region                       = var.region
+        access_token                 = data.google_service_account_access_token.default.access_token
+        hostname                     = "${var.fullname_override}-0"
+      })
   }
 }
 

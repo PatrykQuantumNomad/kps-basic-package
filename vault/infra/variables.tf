@@ -19,6 +19,11 @@ variable "project_id" {
   type        = string
 }
 
+variable "region" {
+  description = "Project default region."
+  type        = string
+}
+
 variable "cluster_name" {
   description = "Cluster name."
   type        = string
@@ -185,5 +190,10 @@ variable "vault_service_account_name" {
 
 variable "vault_data_mount_path" {
   description = "Mounth path on Vault server to the data dir."
+  type        = string
+}
+
+variable "vault_root_token_secret_name" {
+  description = "Name of the secret in secert manager that stores the root token for Vault."
   type        = string
 }

@@ -28,3 +28,8 @@ output "vault_client_tls_secret_name" {
   value       = var.vault_client_cert_secret_name
   description = "Vault Client TLS secret name."
 }
+
+output "vault_root_token_secret_name" {
+  description = "Name of the secret in secert manager that stores the root token for Vault."
+  value       = var.vault_root_token_secret_name
+}
