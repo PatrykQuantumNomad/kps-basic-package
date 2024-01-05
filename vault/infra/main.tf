@@ -51,7 +51,7 @@ server:
             retry_join {
               auto_join = "provider=k8s label_selector=\"app.kubernetes.io/name=${var.fullname_override},component=server\" namespace=\"${local.namespace}\""
               auto_join_port = 8200
-              leader_tls_servername = "vault"
+              leader_tls_servername = "${var.fullname_override}"
               auto_join_scheme = "https"
               leader_ca_cert_file = "${local.vault_cert_path}/ca.crt"
               leader_client_cert_file = "${local.vault_cert_path}/tls.crt"

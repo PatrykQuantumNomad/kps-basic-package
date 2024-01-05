@@ -109,9 +109,8 @@ server:
   shareProcessNamespace: false
   readinessProbe:
     enabled: true
-    # If you need to use a http path instead of the default exec
-    # path: /v1/sys/health?standbyok=true
-    port: 8200
+    #path: /v1/sys/health?standbyok=true&sealedcode=204&uninitcode=204
+    #port: 8200
     failureThreshold: 2
     initialDelaySeconds: 5
     periodSeconds: 5
@@ -119,11 +118,6 @@ server:
     timeoutSeconds: 3
   livenessProbe:
     enabled: false
-    # Used to define a liveness exec command. If provided, exec is preferred to httpGet (path) as the livenessProbe handler.
-    execCommand: []
-    # - /bin/sh
-    # - -c
-    # - /vault/userconfig/mylivenessscript/run.sh
     path: "/v1/sys/health?standbyok=true"
     port: 8200
     failureThreshold: 2

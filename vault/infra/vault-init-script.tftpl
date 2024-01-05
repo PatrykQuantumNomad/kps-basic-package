@@ -50,13 +50,11 @@ check_vault_initialized() {
             fi
         else
         # Handle other errors (including connection errors)
-            echo "$status_output" | grep -q "connect: connection refused"
+            echo "$status_output" | grep -q "connection refused"
             if [ $? -eq 0 ]; then
                 log_message "Attempt $attempt: Unable to connect to Vault. Retrying in $delay seconds..."
                 sleep $delay
-                log_message "called sleep"
                 attempt=$((attempt + 1))
-                log_message "incremented attempt, $attempt"
                 continue
             else
                 log_message "Error querying Vault status: $status_output"
