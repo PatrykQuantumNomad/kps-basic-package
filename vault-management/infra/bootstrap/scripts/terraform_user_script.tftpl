@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+
+# This script sets up a Terraform user in Vault, managing policies and credentials.
+#
+# Prerequisites: curl, jq must be installed. Environment variables must be set for configuration.
+#
+# Copyright 2024 Translucent Computing Inc
+
+# Bash safeties: exit on error, no unset variables, pipelines can't hide errors
+set -o errexit -o nounset -o pipefail
+
+# Configuration
+PROJECT_ID="${project_id}"
+REGION="${region}"
+SECRET_NAME="${vault_root_token_secret_name}"
+VAULT_ADDR="${vault_url}"
+
+VAULT_TLS_CA_FILE="${certs_path}/ca.crt"
+VAULT_TLS_CERT_FILE="${certs_path}/tls.crt"
+VAULT_TLS_KEY_FILE="${certs_path}/tls.key"
+
+# Curl options to be used with curl to Vault
+curl_opts=("--location" "--silent" "--fail" "--cacert" "$${VAULT_TLS_CA_FILE}" "--cert" "$${VAULT_TLS_CERT_FILE}" "--key" "$${VAULT_TLS_KEY_FILE}")
+
+PASSWORD_POLICY_NAME="${password_policy_name}"
+ADMIN_POLICY_NAME="${admin_policy_name}"
+TERRAFORM_USER="${terraform_user}"
+TERRAFORM_USER_SECRET_NAME="${terraform_user_secret_name}"
+TERRAFORM_PASSWORD_SECRET_NAME="${terraform_password_secert_name}"
+
+ADMIN_POLICY_PATH="${admin_policy_path}"
+PASSWORD_POLICY_PATH="${password_policy_path}"
+
+# This is temporary tokens, it expires after few minutes.
+ACCESS_TOKEN="${access_token}"
+
+# Initial Setup
+
+source /kubert/utils//helper.sh
+source /kubert/utils/vault_support.sh
+source /kubert/utils/secret_manager.sh
+
+# Script logic
+
+# 1 - Retrieve the root token from secret manager using temp access token
+log "Retrieving root token from secret manager"
+VAULT_TOKEN=$(retrieve_secret "$${PROJECT_ID}" "$${SECRET_NAME}" "$${ACCESS_TOKEN}") \
+    || error_exit "Failed to retrieve VAULT_TOKEN"
+
+# 2 - Create Admin policy
+log "Creating Admin policy"
+create_policy "$${VAULT_TOKEN}" "$${VAULT_ADDR}" \
+    "$${ADMIN_POLICY_PATH}" "$${ADMIN_POLICY_NAME}" "admin" "$${curl_opts[@]}" \
+    || error_exit "Failed to create Admin policy"
+
+# 3 - Create Password policy
+log "Creating Password policy"
+create_policy "$${VAULT_TOKEN}" "$${VAULT_ADDR}" \
+    "$${PASSWORD_POLICY_PATH}" "$${PASSWORD_POLICY_NAME}" "password" "$${curl_opts[@]}" \
+    || error_exit "Failed to create Password policy"
+
+# 4 - Generate password for Terraform use and store in secret manager
+log "Generating password for Terraform user"
+PASSWORD=$(generate_password "$${VAULT_TOKEN}" \
+    "$${VAULT_ADDR}" "$${PASSWORD_POLICY_NAME}" "$${curl_opts[@]}") \
+    || error_exit "Failed to generate password"
+
+# 5 - Enable userpass auth and create user/pass for Terrform user in Vault
+log "Check if userpass authentication is enabled"
+enable_userpass_auth "$${VAULT_TOKEN}" "$${VAULT_ADDR}" "$${curl_opts[@]}" \
+    || error_exit "Failed to enable userpass authentication"
+create_vault_user "$${VAULT_TOKEN}" "$${VAULT_ADDR}" "$${TERRAFORM_USER}" \
+    "$${PASSWORD}" "$${ADMIN_POLICY_NAME}" "$${curl_opts[@]}" \
+    || error_exit "Failed to create Terraform user in Vault"
+
+# 6 - Store Terrafrom user name and password in Secret manager
+log "Storing Terraform user and password in Secret Manager"
+
+create_secret "$${PROJECT_ID}" "$${REGION}" "$${TERRAFORM_USER_SECRET_NAME}" "$${ACCESS_TOKEN}" \
+    || error_exit "Failed to create Terraform user secret"
+store_secret "$${PROJECT_ID}" "$${TERRAFORM_USER_SECRET_NAME}" "$${TERRAFORM_USER}" "$${ACCESS_TOKEN}" \
+    || error_exit "Failed to store Terraform user"
+
+create_secret "$${PROJECT_ID}" "$${REGION}" "$${TERRAFORM_PASSWORD_SECRET_NAME}" "$${ACCESS_TOKEN}" \
+    || error_exit "Failed to create Terraform user password secret"
+store_secret "$${PROJECT_ID}" "$${TERRAFORM_PASSWORD_SECRET_NAME}" "$${PASSWORD}" "$${ACCESS_TOKEN}" \
+    || error_exit "Failed to store Terraform password"
+
+log "Terraform user setup completed successfully"

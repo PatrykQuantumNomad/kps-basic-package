@@ -33,3 +33,18 @@ output "vault_root_token_secret_name" {
   description = "Name of the secret in secert manager that stores the root token for Vault."
   value       = var.vault_root_token_secret_name
 }
+
+output "vault_url" {
+  value       = "https://${var.fullname_override}.${local.namespace}.svc.cluster.local:8200"
+  description = "Vault URL in the cluster"
+}
+
+output "vault_target" {
+  value       = "${var.fullname_override}.${local.namespace}.svc.cluster.local:8200"
+  description = "Vault URL in the cluster without HTTP schema"
+}
+
+output "vault_target_active" {
+  value       = "${var.fullname_override}-active.${local.namespace}.svc.cluster.local:8200"
+  description = "Vault Active URL in the cluster without HTTP schema"
+}

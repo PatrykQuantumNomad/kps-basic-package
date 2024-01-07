@@ -57,7 +57,7 @@ inputs = {
   fullname_override  = "vault"
 
   vault_service_account_name   =  "tc-tekstack-kps-${local.environment}-vault-sa"
-  vault_root_token_secret_name =  "tc-tekstack-kps--${local.environment}-vault-token-sm"
+  vault_root_token_secret_name =  "tc-tekstack-kps-${local.environment}-vault-token-sm"
 
   server_resources = {
     requests = {

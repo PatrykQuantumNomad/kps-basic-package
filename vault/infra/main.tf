@@ -140,7 +140,7 @@ resource "kubernetes_config_map" "vault_script" {
     namespace = local.namespace
   }
   data = {
-      "${local.vault_init_script_file}" = templatefile("${path.module}/vault-init-script.tftpl", {
+      "${local.vault_init_script_file}" = templatefile("${path.module}/vault_init_script.tftpl", {
         vault_root_token_secret_name = var.vault_root_token_secret_name
         project_id                   = var.project_id
         region                       = var.region
