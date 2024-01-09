@@ -54,6 +54,46 @@ variable "data_kms_bucket_prefix" {
   type        = string
 }
 
+variable "data_ingress_bucket" {
+  description = "The GCS bucket where the Ingress configuration is stored."
+  type        = string
+}
+
+variable "data_ingress_bucket_prefix" {
+  description = "The GCS bucket prefix where the Ingress configuration is stored."
+  type        = string
+}
+
+variable "data_certs_bucket" {
+  description = "The GCS bucket where the Certs configuration is stored."
+  type        = string
+}
+
+variable "data_certs_bucket_prefix" {
+  description = "The GCS bucket prefix where the Certs configuration is stored."
+  type        = string
+}
+
+variable "data_vpc_bucket" {
+  description = "The GCS bucket where the VPC configuration is stored."
+  type        = string
+}
+
+variable "data_vpc_bucket_prefix" {
+  description = "The GCS bucket prefix where the VPC configuration is stored."
+  type        = string
+}
+
+variable "data_atlantis_bucket" {
+  description = "The GCS bucket where the Atlantis configuration is stored."
+  type        = string
+}
+
+variable "data_atlantis_bucket_prefix" {
+  description = "The GCS bucket prefix where the Atlantis configuration is stored."
+  type        = string
+}
+
 variable "chart_version" {
   description = "Helm chart version to deploy."
   type        = string

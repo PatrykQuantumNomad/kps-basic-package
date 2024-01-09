@@ -6,6 +6,7 @@
 
 locals {
   vault_cert_issuer_name = "vault-ca-issuer"
+  atlantis_ip = data.terraform_remote_state.atlantis.outputs.atlantis_vm_details["ip_address"]
 }
 
 # Create selfsigned issuer
@@ -99,7 +100,8 @@ resource "kubernetes_manifest" "vault_server_certs" {
         format("%s-standby.%s",var.fullname_override,local.namespace),
         format("%s-standby.%s.svc",var.fullname_override,local.namespace),
         format("%s-standby.%s.svc.cluster.local",var.fullname_override,local.namespace),
-        "localhost"
+        "localhost",
+        "${local.atlantis_ip}"
       ]
       "issuerRef" = {
         "name" = local.vault_cert_issuer_name
@@ -166,6 +168,7 @@ resource "kubernetes_manifest" "vault_client_certs" {
         format("%s-standby.%s",var.fullname_override,local.namespace),
         format("%s-standby.%s.svc",var.fullname_override,local.namespace),
         format("%s-standby.%s.svc.cluster.local",var.fullname_override,local.namespace),
+        "${local.atlantis_ip}"
       ]
       "issuerRef" = {
         "name" = local.vault_cert_issuer_name

@@ -48,3 +48,8 @@ output "vault_target_active" {
   value       = "${var.fullname_override}-active.${local.namespace}.svc.cluster.local:8200"
   description = "Vault Active URL in the cluster without HTTP schema"
 }
+
+output "vault_internal_ingress_url" {
+  value       = "https://${data.terraform_remote_state.vpc.outputs.gke_internal_ingress_ip.address}:8200"
+  description = "Vault URL for the internal load balancer."
+}

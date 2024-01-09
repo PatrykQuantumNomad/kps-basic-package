@@ -156,6 +156,9 @@ server:
     publishNotReadyAddresses: true
     port: 8200
     targetPort: 8200
+    ipFamilyPolicy: "SingleStack"
+    ipFamilies:
+      - IPv4
   dataStorage:
     enabled: true
     accessMode: ReadWriteOnce

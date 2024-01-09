@@ -52,6 +52,22 @@ inputs = {
   data_kms_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_kms_bucket_prefix = "kms/${local.environment}"
 
+  # Ingress TF state config
+  data_ingress_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_ingress_bucket_prefix = "gke/ingress/nginx_ingress/${local.environment}"
+
+  # Certs TF state config
+  data_certs_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_certs_bucket_prefix = "gke/ingress/cert-manager/certs/${local.environment}"
+
+  # VPC TF state config
+  data_vpc_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_vpc_bucket_prefix = "vpc/${local.environment}"
+
+  # Atlantis TF state config
+  data_atlantis_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_atlantis_bucket_prefix = "atlantis/prod"
+
   chart_version      = "0.27.0"
   chart_release_name = "vault"
   fullname_override  = "vault"
