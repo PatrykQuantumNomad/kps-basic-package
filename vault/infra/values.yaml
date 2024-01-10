@@ -164,9 +164,7 @@ server:
     accessMode: ReadWriteOnce
   persistentVolumeClaimRetentionPolicy: {}
   auditStorage:
-    enabled: true
-    mountPath: "/vault/audit"
-    accessMode: ReadWriteOnce
+    enabled: false
   dev:
     enabled: false
     devRootToken: "root"

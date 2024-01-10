@@ -186,16 +186,6 @@ resource "helm_release" "vault" {
     value = var.vault_data_mount_path
   }
 
-  # Audit data storage
-  set {
-    name  = "server.auditStorage.size"
-    value = "10Gi"
-  }
-  set {
-    name  = "server.auditStorage.storageClass"
-    value = data.terraform_remote_state.gke_man.outputs.storageclass_standard_retain_wait
-  }
-
   # set injector namespace selector
   set {
     name  = "injector\\.namespaceSelector"

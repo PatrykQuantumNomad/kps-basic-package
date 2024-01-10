@@ -48,7 +48,7 @@ inputs = {
   data_vault_bucket          = "tc-tekstack-kps-terraform-state-bucket"
   data_vault_bucket_prefix = "gke/security/vault/${local.environment}"
 
-  kube_job_image = "northamerica-northeast2-docker.pkg.dev/tcinc-dev/tc-tekstack-kps-na-ne2-docker-images/kube-job:898cc9c"
+  kube_job_image = "northamerica-northeast2-docker.pkg.dev/tcinc-dev/tc-tekstack-kps-na-ne2-docker-images/kube-job:51a6b64"
 
   terraform_user  = "kps-terraform"
   password_policy = "kps-password-policy"

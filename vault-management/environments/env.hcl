@@ -22,4 +22,6 @@ locals {
   # Provider Version
   provider_google_version     = "5.10.0"
   provider_kubernetes_version = "2.24.0"
+  provider_vault_version      = "3.23.0"
+
 }

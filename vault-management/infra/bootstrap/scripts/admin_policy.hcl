@@ -18,6 +18,10 @@ path "sys/auth"
 {
   capabilities = ["read"]
 }
+# Allow creating tokens
+path "auth/token/create" {
+   capabilities = ["create", "read", "update", "delete", "list", "sudo"]
+}
 # List existing policies
 path "sys/policies/acl"
 {
