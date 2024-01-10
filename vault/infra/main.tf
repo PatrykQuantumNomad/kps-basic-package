@@ -169,7 +169,7 @@ resource "helm_release" "vault" {
 
   set {
     name  = "server.logLevel"
-    value = "debug"
+    value = "info"
   }
 
   # Raft data storage
@@ -225,6 +225,7 @@ resource "helm_release" "vault" {
   }
 }
 
+# Update the vault active service to be used as internal load balancer service
 module "kubectl" {
   depends_on             = [ helm_release.vault ]
   source                 = "../../../../../../modules/kubectl_wrapper"
