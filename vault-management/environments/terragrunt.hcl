@@ -20,6 +20,7 @@ locals {
   terraform_version           = local.environment_vars.locals.terraform_version
   provider_google_version     = local.environment_vars.locals.provider_google_version
   provider_kubernetes_version = local.environment_vars.locals.provider_kubernetes_version
+  provider_vault_version      = local.environment_vars.locals.provider_vault_version
 }
 
 
@@ -60,6 +61,10 @@ terraform {
     kubernetes = {
       source = "hashicorp/kubernetes"
       version = "${local.provider_kubernetes_version}"
+    }
+    vault = {
+      source = "hashicorp/vault"
+      version = "${local.provider_vault_version}"
     }
   }
 }
