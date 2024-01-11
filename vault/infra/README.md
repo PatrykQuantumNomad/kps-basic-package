@@ -8,6 +8,8 @@
 | chart\_version | Helm chart version to deploy. | `string` | n/a | yes |
 | cluster\_location | Cluster zone or region. | `string` | n/a | yes |
 | cluster\_name | Cluster name. | `string` | n/a | yes |
+| data\_atlantis\_bucket | The GCS bucket where the Atlantis configuration is stored. | `string` | n/a | yes |
+| data\_atlantis\_bucket\_prefix | The GCS bucket prefix where the Atlantis configuration is stored. | `string` | n/a | yes |
 | data\_certs\_bucket | The GCS bucket where the Certs configuration is stored. | `string` | n/a | yes |
 | data\_certs\_bucket\_prefix | The GCS bucket prefix where the Certs configuration is stored. | `string` | n/a | yes |
 | data\_gke\_man\_bucket | TF state GCS bucket for GKE management | `string` | n/a | yes |
@@ -42,7 +44,6 @@
 | vault\_server\_cert\_renew\_before | When to renew the Vault server cert before duration elapses. | `string` | n/a | yes |
 | vault\_server\_cert\_secret\_name | Name of the Valut server cert secret name. | `string` | n/a | yes |
 | vault\_service\_account\_name | Name of the SA used to unseal Vault | `string` | n/a | yes |
-| vault\_url\_ingress | Vault ingress URL | `string` | n/a | yes |
 
 ## Outputs
 
@@ -53,6 +54,7 @@
 | vault\_client\_tls\_secret\_name | Vault Client TLS secret name. |
 | vault\_injector\_namespace\_label\_selector\_key | Namespace lable key to allow Vault injector. |
 | vault\_injector\_namespace\_label\_selector\_value | Namespace lable value to allow Vault injector. |
+| vault\_internal\_ingress\_url | Vault URL for the internal load balancer. |
 | vault\_root\_token\_secret\_name | Name of the secret in secert manager that stores the root token for Vault. |
 | vault\_target | Vault URL in the cluster without HTTP schema |
 | vault\_target\_active | Vault Active URL in the cluster without HTTP schema |
