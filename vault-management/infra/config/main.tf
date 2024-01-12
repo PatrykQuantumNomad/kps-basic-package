@@ -1,0 +1,86 @@
+/**
+ * Main resources for Vault config.
+ *
+ * Copyright 2024 Translucent Computing Inc.
+ */
+
+locals {
+  namespace = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
+}
+
+# Configure Vault provider
+provider "vault" {
+  address      = data.terraform_remote_state.vault.outputs.vault_internal_ingress_url
+  auth_login_userpass {
+    mount="userpass"
+  }
+}
+
+
+# # Configure audit
+# resource "vault_audit" "file" {
+#   type        = "file"
+#   description = "Push audit to mounted volume."
+#   local       = true
+#   options = {
+#     file_path = "/vault/audit/vault_audit.log"
+#   }
+# }
+
+# This is configured only for dev and testing, to allow log exportes to read the logs
+resource "vault_audit" "stdout" {
+  type        = "file"
+  description = "Push audit to stdout."
+  local       = true
+  options = {
+    file_path = "stdout"
+    format = "json"
+  }
+}
+
+# # Enable KV Secret Engine
+# resource "vault_mount" "kv_v2" {
+#   type        = "kv-v2"
+#   path        = var.kv_2_path
+#   options     = { version = "2" }
+#   description = "Key/Value version 2 secret engine mount."
+# }
+
+
+# # Configure kubernetes authentication
+
+# # Enable Kubernetes Auth backend
+# resource "vault_auth_backend" "kubernetes" {
+#   type = "kubernetes"
+# }
+
+# # Configure kubernetes Auth backend
+# resource "vault_kubernetes_auth_backend_config" "backend_config" {
+#   backend                = vault_auth_backend.kubernetes.path
+#   kubernetes_host        = "https://${data.google_container_cluster.cluster.private_cluster_config[0].private_endpoint}"
+# }
+
+# # Create pod policy to be used by kube auth
+# resource "vault_policy" "generic-pod-policy" {
+#   name   = "generic_kuberntes_pod_policy"
+#   policy = <<EOT
+# # Allow access to KV
+# path "${vault_mount.kv_v2.path}/*" {
+#     capabilities = ["read"]
+# }
+# # Access to metrics endpoint
+# path "sys/metrics" {
+#   capabilities = ["read"]
+# }
+# EOT
+# }
+
+# # Create kubernetes Auth backend role
+# resource "vault_kubernetes_auth_backend_role" "kube-role-config" {
+#   backend                          = vault_auth_backend.kubernetes.path
+#   role_name                        = var.kube_vault_auth_role_name
+#   bound_service_account_names      = ["*"]
+#   bound_service_account_namespaces = ["*"]
+#   token_ttl                        = var.kube_auth_token_ttl
+#   token_policies                   = ["${vault_policy.generic-pod-policy.name}"]
+# }

@@ -5,13 +5,21 @@ parallel_apply: true
 projects:
 - name: replicator-prod
   dir: replicator/environments/prod
+  workflow: kube-deploy
   autoplan:
     when_modified: ["*.hcl", "../*.hcl", "../../infra/*.tf", "../../infra/*.yaml"]
 - name: vault-prod
   dir: vault/environments/prod
+  workflow: kube-deploy
   autoplan:
     when_modified: ["*.hcl", "../*.hcl", "../../infra/*.tf", "../../infra/*.yaml"]
 - name: vault-management-bootstrap-prod
   dir: vault-management/environments/prod/bootstrap
+  workflow: kube-deploy
   autoplan:
     when_modified: ["*.hcl", "../*.hcl", "../../infra/bootstrap/*.tf", "../../infra/bootstrap/scripts/*.sh", "../../infra/bootstrap/scripts/*.hcl"]
+- name: vault-management-config-prod
+  dir: vault-management/environments/prod/config
+  workflow: kube-deploy-with-vault
+  autoplan:
+    when_modified: ["*.hcl", "../*.hcl", "../../infra/config/*.tf"]
