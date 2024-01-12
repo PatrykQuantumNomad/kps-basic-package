@@ -85,7 +85,8 @@ resource "kubernetes_manifest" "vault_server_certs" {
       "duration" = var.vault_server_cert_duration
       "renewBefore" = var.vault_server_cert_renew_before
       "ipAddresses" = [
-        "127.0.0.1"
+        "127.0.0.1",
+        "${local.atlantis_ip}"
       ]
       "dnsNames" = [
         format("%s",var.fullname_override),
@@ -100,8 +101,6 @@ resource "kubernetes_manifest" "vault_server_certs" {
         format("%s-standby.%s",var.fullname_override,local.namespace),
         format("%s-standby.%s.svc",var.fullname_override,local.namespace),
         format("%s-standby.%s.svc.cluster.local",var.fullname_override,local.namespace),
-        "${local.atlantis_ip}",
-        "${data.terraform_remote_state.vpc.outputs.gke_internal_ingress_ip.address}"
       ]
       "issuerRef" = {
         "name" = local.vault_cert_issuer_name
@@ -155,6 +154,9 @@ resource "kubernetes_manifest" "vault_client_certs" {
       "subject" = var.cert_subject
       "duration" = var.vault_client_cert_duration
       "renewBefore" = var.vault_client_cert_renew_before
+      "ipAddresses" = [
+        "${local.atlantis_ip}"
+      ]
       "dnsNames" = [
         format("%s",var.fullname_override),
         format("%s.%s",var.fullname_override,local.namespace),
@@ -168,8 +170,6 @@ resource "kubernetes_manifest" "vault_client_certs" {
         format("%s-standby.%s",var.fullname_override,local.namespace),
         format("%s-standby.%s.svc",var.fullname_override,local.namespace),
         format("%s-standby.%s.svc.cluster.local",var.fullname_override,local.namespace),
-        "${local.atlantis_ip}",
-        "${data.terraform_remote_state.vpc.outputs.gke_internal_ingress_ip.address}"
       ]
       "issuerRef" = {
         "name" = local.vault_cert_issuer_name
