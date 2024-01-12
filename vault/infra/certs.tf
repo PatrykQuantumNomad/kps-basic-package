@@ -86,7 +86,8 @@ resource "kubernetes_manifest" "vault_server_certs" {
       "renewBefore" = var.vault_server_cert_renew_before
       "ipAddresses" = [
         "127.0.0.1",
-        "${local.atlantis_ip}"
+        "${local.atlantis_ip}",
+        "${data.terraform_remote_state.vpc.outputs.gke_internal_ingress_ip.address}"
       ]
       "dnsNames" = [
         format("%s",var.fullname_override),
@@ -155,7 +156,8 @@ resource "kubernetes_manifest" "vault_client_certs" {
       "duration" = var.vault_client_cert_duration
       "renewBefore" = var.vault_client_cert_renew_before
       "ipAddresses" = [
-        "${local.atlantis_ip}"
+        "${local.atlantis_ip}",
+        "${data.terraform_remote_state.vpc.outputs.gke_internal_ingress_ip.address}"
       ]
       "dnsNames" = [
         format("%s",var.fullname_override),
