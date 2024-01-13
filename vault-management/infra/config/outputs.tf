@@ -10,6 +10,6 @@ output "generic_kubernetes_vault_auth_role_name" {
 }
 
 output "vault_kv_2_path" {
-  value       = vault_mount.kv-v2.path
+  value       = vault_mount.kv_v2.path
   description = "Vault Key/Value 2 path."
 }
