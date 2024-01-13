@@ -1,5 +1,5 @@
 /**
- * Variables for Nginx Ingress Controller.
+ * Variables for Vault deployment.
  *
  * Copyright 2023 Translucent Computing Inc.
  */

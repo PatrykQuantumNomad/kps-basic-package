@@ -1,5 +1,5 @@
 /**
- * Variables for Nginx Ingress Controller.
+ * Variables for Vault bootstrap.
  *
  * Copyright 2023 Translucent Computing Inc.
  */

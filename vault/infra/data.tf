@@ -1,5 +1,5 @@
 /**
- * Data resources for Nginx Ingress Controller.
+ * Data resources for Vault deployment.
  *
  * Copyright 2023 Translucent Computing Inc.
  */
