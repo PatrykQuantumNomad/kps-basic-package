@@ -30,6 +30,7 @@ resource "vault_pki_secret_backend_root_cert" "root_cert" {
   country              = var.cert_country
   locality             = var.cert_locality
   province             = var.cert_province
+  issuer_name          = "kubert-root"
 }
 
 resource "vault_pki_secret_backend_issuer" "root_cert" {
@@ -68,8 +69,8 @@ resource "vault_mount" "pki_intermediate" {
 
 # Request Intermedieate Cert from Int PKI backend
 resource "vault_pki_secret_backend_intermediate_cert_request" "int_cert_request" {
-  depends_on           = [vault_pki_secret_backend_root_cert.root-cert]
-  backend              = vault_mount.pki-intermediate.path
+  depends_on           = [vault_pki_secret_backend_root_cert.root_cert]
+  backend              = vault_mount.pki_intermediate.path
   type                 = "internal"
   common_name          = "Kubert Intermediate CA"
   private_key_format   = var.pki_private_key_format
@@ -104,7 +105,7 @@ resource "vault_pki_secret_backend_root_sign_intermediate" "sign_int" {
 # Submit the signed CA cert to INT PKI int backend
 resource "vault_pki_secret_backend_intermediate_set_signed" "intermediate" {
   depends_on  = [vault_pki_secret_backend_root_sign_intermediate.sign_int]
-  backend     = vault_mount.pki-intermediate.path
+  backend     = vault_mount.pki_intermediate.path
   certificate = vault_pki_secret_backend_root_sign_intermediate.sign_int.certificate
 }
 
@@ -116,6 +117,13 @@ resource "vault_pki_secret_backend_config_urls" "config_urls_int" {
   crl_distribution_points = ["${data.terraform_remote_state.vault.outputs.vault_url}/v1/pki/crl"]
 }
 
+# manage the issuer created for the set signed
+resource "vault_pki_secret_backend_issuer" "intermediate" {
+  backend     = vault_mount.pki_int.path
+  issuer_ref  = vault_pki_secret_backend_intermediate_set_signed.intermediate.imported_issuers[0]
+  issuer_name = "kubert-intermediate"
+}
+
 resource "vault_pki_secret_backend_role" "intermediate_role" {
   backend          = vault_mount.pki_int.path
   issuer_ref       = vault_pki_secret_backend_issuer.intermediate.issuer_ref
@@ -123,7 +131,7 @@ resource "vault_pki_secret_backend_role" "intermediate_role" {
   ttl              = var.pki_int_ttl_seconds
   max_ttl          = var.pki_int_max_ttl_seconds
   allow_ip_sans    = true
-  key_type         = "rsa"
-  key_bits         = 4096
+  key_type         = var.pki_key_type
+  key_bits         = var.pki_key_bits
   allow_subdomains = true
 }
