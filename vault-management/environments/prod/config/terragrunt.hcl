@@ -54,4 +54,27 @@ inputs = {
 
   # KV
   kv_2_path = "kv-v2"
+
+
+  # Certs
+  cert_ou           = "Kubert"
+  cert_organization = "Translucent Computing Inc"
+  cert_country      = "CA"
+  cert_locality     = "Toronto"
+  cert_province     = "Ontario"
+
+  # PKI
+  pki_ttl_seconds     = 25920000 # 60*60*24*365 300 days
+  pki_max_ttl_seconds = 31536000 # 60*60*24*365 365 days
+
+  pki_root_cert_role  = "kubert-root-cert-backend-role"
+
+  pki_int_ttl_seconds     = 2592000 # 60*60*24*30 30 days
+  pki_int_max_ttl_seconds = 5184000 # 60*60*24*60 60 days
+
+  pki_int_cert_role = "kubert-int-cert-backent-role"
+
+  pki_key_type            = "rsa"
+  pki_key_bits            = 4096
+  pki_private_key_format  = "der"
 }
