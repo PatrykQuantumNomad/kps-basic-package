@@ -76,4 +76,5 @@ inputs = {
 
   pki_key_type            = "rsa"
   pki_key_bits            = 4096
+  pki_private_key_format  = "der"
 }
