@@ -119,13 +119,13 @@ resource "vault_pki_secret_backend_config_urls" "config_urls_int" {
 
 # manage the issuer created for the set signed
 resource "vault_pki_secret_backend_issuer" "intermediate" {
-  backend     = vault_mount.pki_int.path
+  backend     = vault_mount.pki_intermediate.path
   issuer_ref  = vault_pki_secret_backend_intermediate_set_signed.intermediate.imported_issuers[0]
   issuer_name = "kubert-intermediate"
 }
 
 resource "vault_pki_secret_backend_role" "intermediate_role" {
-  backend          = vault_mount.pki_int.path
+  backend          = vault_mount.pki_intermediate.path
   issuer_ref       = vault_pki_secret_backend_issuer.intermediate.issuer_ref
   name             = var.pki_int_cert_role
   ttl              = var.pki_int_ttl_seconds
