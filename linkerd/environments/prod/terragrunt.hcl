@@ -44,10 +44,12 @@ inputs = {
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_gke_man_bucket_prefix = "gke/management/${local.environment}"
 
-  chart_version = "2.9.2"
-  chart_release_name = "linkerd"
+  chart_version_crd = "1.8.0"
+  chart_release_name_crd = "linkerd-crd"
+  chart_version_control_plane = "1.16.9"
+  chart_release_name_control_plane = "linkerd-cp"
 
-  resources = {
+  proxy_resources = {
     requests = {
       cpu    = "100m"
       memory = "128Mi"
@@ -57,5 +59,29 @@ inputs = {
       memory = "128Mi"
     }
   }
+
+  proxy_init_resources = {
+    requests = {
+      cpu    = "100m"
+      memory = "20Mi"
+    }
+    limits = {
+      cpu    = "100m"
+      memory = "20Mi"
+    }
+  }
+
+  policy_controller_resources = {
+    requests = {
+      cpu    = "100m"
+      memory = "50Mi"
+    }
+    limits = {
+      cpu    = ""
+      memory = "250Mi"
+    }
+  }
+
+  cp_replicas = 2
 
 }

@@ -39,17 +39,29 @@ variable "data_gke_man_bucket_prefix" {
   type        = string
 }
 
-variable "chart_version" {
-  description = "Helm chart version to deploy."
+variable "chart_version_crd" {
+  description = "Helm chart version to deploy CRDs."
   type        = string
 }
 
-variable "chart_release_name" {
+variable "chart_release_name_crd" {
   type        = string
-  description = "Helm chart release name"
+  description = "Helm chart release name CRDs"
 }
 
-variable "resources" {
+
+variable "chart_version_control_plane" {
+  description = "Helm chart version to deploy control plane."
+  type        = string
+}
+
+variable "chart_release_name_control_plane" {
+  type        = string
+  description = "Helm chart release name control plane."
+}
+
+
+variable "proxy_resources" {
   type = object({
     requests = object({
       cpu    = string
@@ -61,4 +73,37 @@ variable "resources" {
     })
   })
   description = "Compute Resources required by the container. CPU/RAM requests/limits"
+}
+
+variable "proxy_init_resources" {
+  type = object({
+    requests = object({
+      cpu    = string
+      memory = string
+    })
+    limits = object({
+      cpu    = string
+      memory = string
+    })
+  })
+  description = "Compute Resources required by the container. CPU/RAM requests/limits"
+}
+
+variable "policy_controller_resources" {
+  type = object({
+    requests = object({
+      cpu    = string
+      memory = string
+    })
+    limits = object({
+      cpu    = string
+      memory = string
+    })
+  })
+  description = "Compute Resources required by the container. CPU/RAM requests/limits"
+}
+
+variable "cp_replicas" {
+  description = "Replicas of the control plane pods."
+  type        = number
 }
