@@ -23,6 +23,78 @@
       }
     }
   }
+
+  affinity = {
+    "affinity": {
+      "podAntiAffinity": {
+        "requiredDuringSchedulingIgnoredDuringExecution": [
+          {
+            "labelSelector": {
+              "matchLabels": {
+                "app.kubernetes.io/name": var.chart_release_name
+                "app.kubernetes.io/instance": var.chart_release_name
+              }
+            }
+            "topologyKey": "kubernetes.io/hostname"
+          }
+        ]
+      }
+    }
+  }
+
+  affinity_webhook = {
+    "webhook": {
+      "affinity": {
+        "podAntiAffinity": {
+          "requiredDuringSchedulingIgnoredDuringExecution": [
+            {
+              "labelSelector": {
+                "matchLabels": {
+                  "app.kubernetes.io/name": "${var.chart_release_name}-webhook"
+                  "app.kubernetes.io/instance": var.chart_release_name
+                }
+              }
+              "topologyKey": "kubernetes.io/hostname"
+            }
+          ]
+        }
+      }
+    }
+  }
+
+  topologySpreadConstraints = {
+    "topologySpreadConstraints": [
+      {
+        "maxSkew": 1
+        "topologyKey": "topology.kubernetes.io/zone"
+        "whenUnsatisfiable": "DoNotSchedule"
+        "labelSelector": {
+          "matchLabels": {
+            "app.kubernetes.io/name": var.chart_release_name
+            "app.kubernetes.io/instance": var.chart_release_name
+          }
+        }
+      }
+    ]
+  }
+
+  topologySpreadConstraints_webook = {
+    "webhook": {
+      "topologySpreadConstraints": [
+        {
+          "maxSkew": 1
+          "topologyKey": "topology.kubernetes.io/zone"
+          "whenUnsatisfiable": "DoNotSchedule"
+          "labelSelector": {
+            "matchLabels": {
+              "app.kubernetes.io/name": "${var.chart_release_name}-webhook"
+              "app.kubernetes.io/instance": var.chart_release_name
+            }
+          }
+        }
+      ]
+    }
+  }
  }
 
 # Create selfsigned issuer
@@ -68,8 +140,6 @@ resource "kubernetes_manifest" "external_secret_ca_certs" {
   }
 }
 
-
-
 # Deploy external secrets chart
 resource "helm_release" "external_secrets" {
   repository       = "https://charts.external-secrets.io"
@@ -81,9 +151,13 @@ resource "helm_release" "external_secrets" {
 
   values = [
     "${file("values.yaml")}",
+    yamlencode(local.affinity),
+    yamlencode(local.topologySpreadConstraints),
     yamlencode({resources=var.resources}),
     yamlencode(local.webhook_cert_config),
-    yamlencode({webhook={resources=var.webhook_resources}})
+    yamlencode({webhook={resources=var.webhook_resources}}),
+    yamlencode(local.affinity_webhook),
+    yamlencode(local.topologySpreadConstraints_webook),
   ]
 
   set {

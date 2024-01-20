@@ -36,23 +36,6 @@ securityContext:
 
 serviceMonitor:
   enabled: false
-
-
-affinity: |
-  podAntiAffinity:
-    requiredDuringSchedulingIgnoredDuringExecution:
-      - labelSelector:
-          matchLabels:
-            app.kubernetes.io/instance: "{{ .Release.Name }}"
-        topologyKey: kubernetes.io/hostname
-topologySpreadConstraints: |
-  - maxSkew: 1
-    topologyKey: topology.kubernetes.io/zone
-    whenUnsatisfiable: DoNotSchedule
-    labelSelector:
-      matchLabels:
-        app.kubernetes.io/instance: "{{ .Release.Name }}"
-
 webhook:
   create: true
   certCheckInterval: "5m"
@@ -67,24 +50,6 @@ webhook:
   certManager:
     enabled: true
     addInjectorAnnotations: true
-
-  affinity: |
-    podAntiAffinity:
-      requiredDuringSchedulingIgnoredDuringExecution:
-        - labelSelector:
-            matchLabels:
-              app.kubernetes.io/instance: "{{ .Release.Name }}"
-              external-secrets.io/component: webhook
-          topologyKey: kubernetes.io/hostname
-  topologySpreadConstraints: |
-    - maxSkew: 1
-      topologyKey: topology.kubernetes.io/zone
-      whenUnsatisfiable: DoNotSchedule
-      labelSelector:
-        matchLabels:
-          app.kubernetes.io/instance: "{{ .Release.Name }}"
-          external-secrets.io/component: webhook
-
   podSecurityContext: {}
   securityContext:
     allowPrivilegeEscalation: false
