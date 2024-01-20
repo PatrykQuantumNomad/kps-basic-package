@@ -7,18 +7,22 @@
  locals {
   namespace = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
 
-  webhook_cert_config = <<EOF
-webhook:
-  certManager:
-    cert:
-      create: true
-      issuerRef:
-        group: cert-manager.io
-        kind: "Issuer"
-        name: "${kubernetes_manifest.external_secret_ca_certs.manifest.metadata.name}"
-      duration: "${var.cert_duration}"
-      renewBefore: "${var.cert_renew}"
-EOF
+  webhook_cert_config = {
+    "webhook": {
+      "certManager": {
+        "cert": {
+          "create": true
+          "issuerRef": {
+            "group": "cert-manager.io"
+            "kind": "Issuer"
+            "name": kubernetes_manifest.external_secret_ca_certs.manifest.metadata.name
+          }
+          "duration": var.cert_duration
+          "renewBefore": var.cert_renew
+        }
+      }
+    }
+  }
  }
 
 # Create selfsigned issuer
@@ -66,8 +70,8 @@ resource "kubernetes_manifest" "external_secret_ca_certs" {
 
 
 
-# Deploy replicator chart
-resource "helm_release" "replicator" {
+# Deploy external secrets chart
+resource "helm_release" "external_secrets" {
   repository       = "https://charts.external-secrets.io"
   chart            = "external-secrets"
 
@@ -77,7 +81,7 @@ resource "helm_release" "replicator" {
 
   values = [
     "${file("values.yaml")}",
-    yamlencode({resource=var.resources}),
+    yamlencode({resources=var.resources}),
     yamlencode(local.webhook_cert_config),
     yamlencode({webhook={resources=var.webhook_resources}})
   ]
