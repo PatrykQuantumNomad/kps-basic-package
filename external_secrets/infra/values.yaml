@@ -43,7 +43,6 @@ affinity: |
     requiredDuringSchedulingIgnoredDuringExecution:
       - labelSelector:
           matchLabels:
-            app.kubernetes.io/name: {{ include "external-secrets.name" . }}
             app.kubernetes.io/instance: "{{ .Release.Name }}"
         topologyKey: kubernetes.io/hostname
 topologySpreadConstraints: |
@@ -52,7 +51,6 @@ topologySpreadConstraints: |
     whenUnsatisfiable: DoNotSchedule
     labelSelector:
       matchLabels:
-        app.kubernetes.io/name: {{ include "external-secrets.name" . }}
         app.kubernetes.io/instance: "{{ .Release.Name }}"
 
 webhook:
@@ -75,7 +73,6 @@ webhook:
       requiredDuringSchedulingIgnoredDuringExecution:
         - labelSelector:
             matchLabels:
-              app.kubernetes.io/name: {{ include "external-secrets.name" . }}-webhook
               app.kubernetes.io/instance: "{{ .Release.Name }}"
               external-secrets.io/component: webhook
           topologyKey: kubernetes.io/hostname
@@ -85,7 +82,6 @@ webhook:
       whenUnsatisfiable: DoNotSchedule
       labelSelector:
         matchLabels:
-          app.kubernetes.io/name: {{ include "external-secrets.name" . }}-webhook
           app.kubernetes.io/instance: "{{ .Release.Name }}"
           external-secrets.io/component: webhook
 
