@@ -1,0 +1,102 @@
+concurrent: 1
+podDisruptionBudget:
+  enabled: false
+  minAvailable: 1
+  # maxUnavailable: 1
+revisionHistoryLimit: 10
+installCRDs: true
+crds:
+  createClusterExternalSecret: true
+  createClusterSecretStore: true
+  createPushSecret: true
+  annotations: {}
+  conversion:
+    enabled: true
+commonLabels: {}
+leaderElect: false
+controllerClass: ""
+extendedMetricLabels: false
+scopedNamespace: ""
+scopedRBAC: false
+processClusterExternalSecret: true
+processClusterStore: true
+processPushSecret: true
+createOperator: true
+podSecurityContext: {}
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true
+  runAsUser: 1000
+  seccompProfile:
+    type: RuntimeDefault
+
+serviceMonitor:
+  enabled: false
+
+
+affinity: |
+  podAntiAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: {{ include "external-secrets.name" . }}
+            app.kubernetes.io/instance: "{{ .Release.Name }}"
+        topologyKey: kubernetes.io/hostname
+topologySpreadConstraints: |
+  - maxSkew: 1
+    topologyKey: topology.kubernetes.io/zone
+    whenUnsatisfiable: DoNotSchedule
+    labelSelector:
+      matchLabels:
+        app.kubernetes.io/name: {{ include "external-secrets.name" . }}
+        app.kubernetes.io/instance: "{{ .Release.Name }}"
+
+webhook:
+  create: true
+  certCheckInterval: "5m"
+  lookaheadInterval: ""
+  podDisruptionBudget:
+    enabled: false
+    minAvailable: 1
+  revisionHistoryLimit: 10
+  certDir: /tmp/certs
+  failurePolicy: Fail
+  port: 10250
+  certManager:
+    enabled: true
+    addInjectorAnnotations: true
+
+  affinity: |
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: {{ include "external-secrets.name" . }}-webhook
+              app.kubernetes.io/instance: "{{ .Release.Name }}"
+          topologyKey: kubernetes.io/hostname
+  topologySpreadConstraints: |
+    - maxSkew: 1
+      topologyKey: topology.kubernetes.io/zone
+      whenUnsatisfiable: DoNotSchedule
+      labelSelector:
+        matchLabels:
+          app.kubernetes.io/name: {{ include "external-secrets.name" . }}-webhook
+          app.kubernetes.io/instance: "{{ .Release.Name }}"
+
+  podSecurityContext: {}
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+    readOnlyRootFilesystem: true
+    runAsNonRoot: true
+    runAsUser: 1000
+    seccompProfile:
+      type: RuntimeDefault
+certController:
+  create: false
