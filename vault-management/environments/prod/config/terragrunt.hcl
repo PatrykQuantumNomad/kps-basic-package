@@ -55,26 +55,26 @@ inputs = {
   # KV
   kv_2_path = "kv-v2"
 
-
-  # Certs
+  # Common cert attributes
   cert_ou           = "Kubert"
   cert_organization = "Translucent Computing Inc"
   cert_country      = "CA"
   cert_locality     = "Toronto"
   cert_province     = "Ontario"
 
-  # PKI
-  pki_ttl_seconds     = 25920000 # 60*60*24*365 300 days
-  pki_max_ttl_seconds = 31536000 # 60*60*24*365 365 days
 
-  pki_root_cert_role  = "kubert-root-cert-backend-role"
+  # Linkerd Certs
+  pki_linkerd_key_type            = "ec"
+  pki_linkerd_key_bits            = 256
+  pki_linkerd_private_key_format  = "der"
 
-  pki_int_ttl_seconds     = 2592000 # 60*60*24*30 30 days
-  pki_int_max_ttl_seconds = 5184000 # 60*60*24*60 60 days
+  ## Linkerd root Cert
+  pki_linkerd_ttl_seconds     = 25920000 # 60*60*24*365 300 days
+  pki_linkerd_max_ttl_seconds = 31536000 # 60*60*24*365 365 days
+  pki_linkerd_root_cert_role  = "kubert-linkerd-root-cert-backend-role"
 
-  pki_int_cert_role = "kubert-int-cert-backent-role"
-
-  pki_key_type            = "rsa"
-  pki_key_bits            = 4096
-  pki_private_key_format  = "der"
+  ## Linkerd intermediate Cert
+  pki_linkerd_int_ttl_seconds     = 2592000 # 60*60*24*30 30 days
+  pki_linkerd_int_max_ttl_seconds = 5184000 # 60*60*24*60 60 days
+  pki_linkerd_int_cert_role = "kubert-linkerd-int-cert-backent-role"
 }
