@@ -15,7 +15,7 @@ webhook:
       issuerRef:
         group: cert-manager.io
         kind: "Issuer"
-        name: "${kubernetes_manifest.external_secret_ca_certs.name}"
+        name: "${kubernetes_manifest.external_secret_ca_certs.manifest.metadata.name}"
       duration: "${var.cert_duration}"
       renewBefore: "${var.cert_renew}"
 EOF
