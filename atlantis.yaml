@@ -23,3 +23,8 @@ projects:
   workflow: kube-deploy-with-vault
   autoplan:
     when_modified: ["*.hcl", "../*.hcl", "../../infra/config/*.tf"]
+- name: external-secrets-prod
+  dir: external_secrets/environments/prod
+  workflow: kube-deploy
+  autoplan:
+    when_modified: ["*.hcl", "../*.hcl", "../../infra/*.tf","../../infra/*.yaml"]
