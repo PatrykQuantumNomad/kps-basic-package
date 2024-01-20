@@ -7,6 +7,8 @@
  locals {
   namespace = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
 
+  issuer_name = "external-secrets-issuer"
+
   webhook_cert_config = {
     "webhook": {
       "certManager": {
@@ -15,7 +17,7 @@
           "issuerRef": {
             "group": "cert-manager.io"
             "kind": "Issuer"
-            "name": kubernetes_manifest.external_secret_ca_certs.manifest.metadata.name
+            "name": local.issuer_name
           }
           "duration": var.cert_duration
           "renewBefore": var.cert_renew
@@ -135,6 +137,24 @@ resource "kubernetes_manifest" "external_secret_ca_certs" {
         "group" = "cert-manager.io"
         "kind" = "Issuer"
         "name" = "external-secret-self-signed"
+      }
+    }
+  }
+}
+
+
+# Create Cert Issuer
+resource "kubernetes_manifest" "cert_issuer" {
+  manifest = {
+    "apiVersion" = "cert-manager.io/v1"
+    "kind" = "Issuer"
+    "metadata" = {
+      "name" = local.issuer_name
+      "namespace" = local.namespace
+    }
+    "spec" = {
+      "ca" = {
+        "secretName" = "external-secret-ca-tls"
       }
     }
   }
