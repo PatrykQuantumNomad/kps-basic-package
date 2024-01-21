@@ -27,7 +27,7 @@ server:
   ha:
     raft:
       config: |
-          ui = false
+          ui = true
 
           listener "tcp" {
             tls_disable = 0
