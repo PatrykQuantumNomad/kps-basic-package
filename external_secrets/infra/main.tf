@@ -1,7 +1,7 @@
 /**
- * Main resources for replicator deployment.
+ * Main resources for external secrets deployment.
  *
- * Copyright 2023 Translucent Computing Inc.
+ * Copyright 2024 Translucent Computing Inc.
  */
 
  locals {
@@ -142,7 +142,6 @@ resource "kubernetes_manifest" "external_secret_ca_certs" {
   }
 }
 
-
 # Create Cert Issuer
 resource "kubernetes_manifest" "cert_issuer" {
   manifest = {
@@ -167,7 +166,7 @@ resource "helm_release" "external_secrets" {
 
   name             = var.chart_release_name
   version          = var.chart_version
-  namespace        = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
+  namespace        = local.namespace
 
   values = [
     "${file("values.yaml")}",
