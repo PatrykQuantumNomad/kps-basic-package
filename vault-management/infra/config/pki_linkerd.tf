@@ -1,5 +1,5 @@
 /**
- * PKI resources for Vault config.
+ * Linkerd PKI resources for Vault config.
  *
  * Copyright 2024 Translucent Computing Inc.
  */
