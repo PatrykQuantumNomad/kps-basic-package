@@ -1,7 +1,7 @@
 /**
- * Data resources for replicator deployment.
+ * Data resources for external secrets deployment.
  *
- * Copyright 2023 Translucent Computing Inc.
+ * Copyright 2024 Translucent Computing Inc.
  */
 
 

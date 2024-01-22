@@ -202,7 +202,7 @@ server:
       pod: {}
       container: {}
 ui:
-  enabled: false
+  enabled: true
   publishNotReadyAddresses: true
   activeVaultPodOnly: false
   externalPort: 8200

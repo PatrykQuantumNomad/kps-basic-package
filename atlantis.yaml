@@ -14,15 +14,15 @@ projects:
   autoplan:
     when_modified: ["*.hcl", "../*.hcl", "../../infra/*.tf", "../../infra/*.yaml"]
 - name: vault-management-bootstrap-prod
-  dir: vault-management/environments/prod/bootstrap
+  dir: vault_management/environments/prod/bootstrap
   workflow: kube-deploy
   autoplan:
-    when_modified: ["*.hcl", "../*.hcl", "../../infra/bootstrap/*.tf", "../../infra/bootstrap/scripts/*.sh", "../../infra/bootstrap/scripts/*.hcl"]
+    when_modified: ["*.hcl", "../*.hcl", "../../../infra/bootstrap/*.tf", "../../../infra/bootstrap/scripts/*.sh", "../../../infra/bootstrap/scripts/*.hcl"]
 - name: vault-management-config-prod
-  dir: vault-management/environments/prod/config
+  dir: vault_management/environments/prod/config
   workflow: kube-deploy-with-vault
   autoplan:
-    when_modified: ["*.hcl", "../*.hcl", "../../infra/config/*.tf"]
+    when_modified: ["*.hcl", "../*.hcl", "../../../infra/config/*.tf"]
 - name: external-secrets-prod
   dir: external_secrets/environments/prod
   workflow: kube-deploy
