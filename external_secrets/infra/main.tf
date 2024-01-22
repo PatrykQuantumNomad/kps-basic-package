@@ -4,7 +4,7 @@
  * Copyright 2024 Translucent Computing Inc.
  */
 
- locals {
+locals {
   namespace = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
 
   issuer_name = "external-secrets-issuer"
@@ -97,7 +97,7 @@
       ]
     }
   }
- }
+}
 
 # Create selfsigned issuer
 resource "kubernetes_manifest" "selfsigned_issuer" {
@@ -188,4 +188,15 @@ resource "helm_release" "external_secrets" {
     name = "webhook.replicaCount"
     value =  var.replica_count_webhook
   }
+}
+
+# Deploy CRDs for ES
+module "kubectl" {
+  depends_on             = [ helm_release.external_secrets ]
+  source                 = "../../../../../../modules/kubectl_wrapper"
+  cluster_name           = data.google_container_cluster.cluster.name
+  cluster_ca_certificate = data.google_container_cluster.cluster.master_auth[0].cluster_ca_certificate
+  kube_host              = "https://${data.google_container_cluster.cluster.private_cluster_config[0].private_endpoint}"
+  always-apply           = false
+  command                = "kubectl apply -n ${local.namespace} -f crds.yaml"
 }
