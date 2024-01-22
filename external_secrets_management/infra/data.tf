@@ -1,9 +1,8 @@
 /**
- * Data resources for replicator deployment.
+ * Data resource for external secrets configuration.
  *
- * Copyright 2023 Translucent Computing Inc.
+ * Copyright 2024 Translucent Computing Inc.
  */
-
 
 # Retrieve access token
 data "google_service_account_access_token" "default" {
@@ -33,5 +32,14 @@ data "terraform_remote_state" "vault" {
   config = {
     bucket = var.data_vault_bucket
     prefix = var.data_vault_bucket_prefix
+  }
+}
+
+# Retrieve Vault config from TF state
+data "terraform_remote_state" "vault_config" {
+  backend = "gcs"
+  config = {
+    bucket = var.data_vault_config_bucket
+    prefix = var.data_vault_config_bucket_prefix
   }
 }

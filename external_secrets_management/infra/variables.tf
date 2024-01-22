@@ -1,7 +1,7 @@
 /**
- * Variables for replicator deployment.
+ * Variables for external secrets configuration.
  *
- * Copyright 2023 Translucent Computing Inc.
+ * Copyright 2024 Translucent Computing Inc.
  */
 
 variable "impersonate_account" {
@@ -46,5 +46,20 @@ variable "data_vault_bucket" {
 
 variable "data_vault_bucket_prefix" {
   description = "Folder for the GCS bucket for Vault deployment."
+  type        = string
+}
+
+variable "data_vault_config_bucket" {
+  description = "TF state GCS bucket for Vault configuration."
+  type        = string
+}
+
+variable "data_vault_config_bucket_prefix" {
+  description = "Folder for the GCS bucket for Vault configuration."
+  type        = string
+}
+
+variable "vault_linkerd_issuer_cert_secret_name" {
+  description = "Name of the secret where the Vault intermediate certificated is stored."
   type        = string
 }

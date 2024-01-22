@@ -1,5 +1,12 @@
+/**
+ * Main resource for external secrets configuration.
+ *
+ * Copyright 2024 Translucent Computing Inc.
+ */
+
 locals {
   namespace = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
+  vault_linkerd_generator_name = "vault-linkerd-pki"
 }
 
 resource "kubernetes_manifest" "vault_pki_generator" {
@@ -7,12 +14,12 @@ resource "kubernetes_manifest" "vault_pki_generator" {
     "apiVersion" = "generators.external-secrets.io/v1alpha1"
     "kind" = "VaultDynamicSecret"
     "metadata" = {
-      "name" = "vault-linkerd-pki"
+      "name" = local.vault_linkerd_generator_name
       "namespace" = local.namespace
     }
     "spec" = {
       "method" = "POST"
-      "path" = "${vault_mount.pki_intermediate_linkerd.path}/sign/${vault_pki_secret_backend_role.intermediate_role_linkerd.name}"
+      "path" = data.terraform_remote_state.vault_config.outputs.vault_pki_linkerd_intermediate_role_path
       "parameters" = {
         "common_name" = "localhost"
         "ip_sans" = "127.0.0.1,127.0.0.11"
@@ -36,8 +43,8 @@ resource "kubernetes_manifest" "vault_pki_generator" {
         }
         "auth" = {
           "kubernetes" = {
-            "role" = vault_kubernetes_auth_backend_role.kube_role_config.name
-            "mountPath" = vault_auth_backend.kubernetes.path
+            "role" = data.terraform_remote_state.vault_config.outputs.generic_kubernetes_vault_auth_role_name
+            "mountPath" = data.terraform_remote_state.vault_config.outputs.vault_kubernetes_path
           }
         }
       }
@@ -54,16 +61,16 @@ resource "kubernetes_manifest" "vault_pki_external_secret" {
       "namespace" = local.namespace
     }
     "spec" = {
-      "refreshInterval" = "768h"
+      "refreshInterval" = "24h" # once a day
       "target" = {
-        "name" = "pki-example-com"
+        "name" = var.vault_linkerd_issuer_cert_secret_name
       }
       "dataFrom" = [{
         "sourceRef" = {
           "generatorRef" = {
             "apiVersion" = "generators.external-secrets.io/v1alpha1"
             "kind" = "VaultDynamicSecret"
-            "name" = "pki-example"
+            "name" = local.vault_linkerd_generator_name
           }
         }
       }]
