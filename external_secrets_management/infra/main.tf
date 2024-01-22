@@ -2,70 +2,71 @@ locals {
   namespace = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
 }
 
-resource "kubernetes_manifest" "selfsigned_issuer" {
+resource "kubernetes_manifest" "vault_pki_generator" {
   manifest = {
-    "apiVersion" = "external-secrets.io/v1beta1"
-    "kind" = "SecretStore"
+    "apiVersion" = "generators.external-secrets.io/v1alpha1"
+    "kind" = "VaultDynamicSecret"
     "metadata" = {
-      "name" = "vault-pki"
+      "name" = "vault-linkerd-pki"
       "namespace" = local.namespace
     }
     "spec" = {
+      "method" = "POST"
+      "path" = "${vault_mount.pki_intermediate_linkerd.path}/sign/${vault_pki_secret_backend_role.intermediate_role_linkerd.name}"
+      "parameters" = {
+        "common_name" = "localhost"
+        "ip_sans" = "127.0.0.1,127.0.0.11"
+      }
       "provider" = {
-        "vault" = {
-          "server" = data.terraform_remote_state.vault.outputs.vault_url
+        "server" = data.terraform_remote_state.vault.outputs.vault_url
+        "caProvider" = {
+          "name" = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
+          "key"  = "ca.crt"
+          "type" = "Secret"
+        }
+        "tls" = {
+          "certSecretRef" = {
+            "name" = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
+            "key"  = "tls.crt"
+          }
+          "keySecretRef" = {
+            "name" = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
+            "key"  = "tls.key"
+          }
+        }
+        "auth" = {
+          "kubernetes" = {
+            "role" = vault_kubernetes_auth_backend_role.kube_role_config.name
+            "mountPath" = vault_auth_backend.kubernetes.path
+          }
         }
       }
     }
   }
 }
 
-
-apiVersion: external-secrets.io/v1beta1
-kind: SecretStore
-metadata:
-  name: vault-backend
-spec:
-  provider:
-    vault:
-      server: "http://my.vault.server:8200"
-      path: "secret"
-      # Version is the Vault KV secret engine version.
-      # This can be either "v1" or "v2", defaults to "v2"
-      version: "v2"
-      auth:
-        # points to a secret that contains a vault token
-        # https://www.vaultproject.io/docs/auth/token
-        tokenSecretRef:
-          name: "vault-token"
-          key: "token"
-
-apiVersion: external-secrets.io/v1beta1
-kind: ExternalSecret
-metadata:
-  name: vault-example
-spec:
-  refreshInterval: "15s"
-  secretStoreRef:
-    name: vault-backend
-    kind: SecretStore
-  target:
-    name: example-sync
-  data:
-  - secretKey: foobar
-    remoteRef:
-      key: foo
-      property: my-value
-
-  # metadataPolicy to fetch all the labels in JSON format
-  - secretKey: tags
-    remoteRef:
-      metadataPolicy: Fetch
-      key: foo
-
-  # metadataPolicy to fetch a specific label (dev) from the source secret
-  - secretKey: developer
-    remoteRef:
-      metadataPolicy: Fetch
-      key: foo
-      property: dev
+resource "kubernetes_manifest" "vault_pki_external_secret" {
+  manifest = {
+    "apiVersion" = "external-secrets.io/v1beta1"
+    "kind" = "ExternalSecret"
+    "metadata" = {
+      "name" = "pki-example-com"
+      "namespace" = local.namespace
+    }
+    "spec" = {
+      "refreshInterval" = "768h"
+      "target" = {
+        "name" = "pki-example-com"
+      }
+      "dataFrom" = [{
+        "sourceRef" = {
+          "generatorRef" = {
+            "apiVersion" = "generators.external-secrets.io/v1alpha1"
+            "kind" = "VaultDynamicSecret"
+            "name" = "pki-example"
+          }
+        }
+      }]
+    }
+ }
+}
