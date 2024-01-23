@@ -66,7 +66,6 @@ inputs = {
   # Linkerd Certs
   pki_linkerd_key_type            = "ec"
   pki_linkerd_key_bits            = 256
-  pki_linkerd_private_key_format  = "der"
 
   ## Linkerd root Cert
   pki_linkerd_ttl_seconds     = 25920000 # 60*60*24*365 300 days
