@@ -26,7 +26,7 @@ locals {
   zone1            = local.environment_vars.locals.zone1
   service_account  = local.environment_vars.locals.service_account
 
-  # This will get the directory name 'stage'
+  # This will get the directory name
   environment = basename(path_relative_to_include())
 }
 
