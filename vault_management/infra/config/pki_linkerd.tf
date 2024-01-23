@@ -46,7 +46,7 @@ resource "vault_pki_secret_backend_root_cert" "root_cert_linkerd" {
 resource "vault_pki_secret_backend_intermediate_cert_request" "int_cert_request_linkerd" {
   backend              = vault_mount.pki_intermediate_linkerd.path
   type                 = vault_pki_secret_backend_root_cert.root_cert_linkerd.type
-  common_name          = "Kubert Linkerd Intermediate CA"
+  common_name          = "identity.${local.namespace}.cluster.local"
   private_key_format   = "der"
   format               = "pem"
   key_type             = var.pki_linkerd_key_type
@@ -77,7 +77,6 @@ resource "vault_pki_secret_backend_root_sign_intermediate" "sign_int_linkerd" {
 
 # Submit the signed CA cert to PKI intermediate backend
 resource "vault_pki_secret_backend_intermediate_set_signed" "intermediate_linkerd" {
-  depends_on  = [vault_pki_secret_backend_root_sign_intermediate.sign_int_linkerd]
   backend     = vault_mount.pki_intermediate_linkerd.path
   certificate = vault_pki_secret_backend_root_sign_intermediate.sign_int_linkerd.certificate
 }
