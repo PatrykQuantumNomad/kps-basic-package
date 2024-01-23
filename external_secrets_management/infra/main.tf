@@ -21,8 +21,10 @@ resource "kubernetes_manifest" "vault_pki_generator" {
       "method" = "POST"
       "path" = data.terraform_remote_state.vault_config.outputs.vault_pki_linkerd_intermediate_role_path
       "parameters" = {
-        "common_name" = "localhost"
-        "ip_sans" = "127.0.0.1,127.0.0.11"
+        "common_name" = "identity.linkerd.cluster.local"
+        "format" = "pem"
+        "private_key_format" = "pem"
+        "ttl" = var.vault_linkerd_cert_ttl
       }
       "provider" = {
         "server" = data.terraform_remote_state.vault.outputs.vault_url
@@ -57,7 +59,7 @@ resource "kubernetes_manifest" "vault_pki_external_secret" {
     "apiVersion" = "external-secrets.io/v1beta1"
     "kind" = "ExternalSecret"
     "metadata" = {
-      "name" = "pki-example-com"
+      "name" = local.vault_linkerd_generator_name
       "namespace" = local.namespace
     }
     "spec" = {
@@ -75,5 +77,5 @@ resource "kubernetes_manifest" "vault_pki_external_secret" {
         }
       }]
     }
- }
+  }
 }

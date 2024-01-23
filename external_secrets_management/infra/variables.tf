@@ -63,3 +63,8 @@ variable "vault_linkerd_issuer_cert_secret_name" {
   description = "Name of the secret where the Vault intermediate certificated is stored."
   type        = string
 }
+
+variable "vault_linkerd_cert_ttl" {
+  description = "The time after which this certificate will no longer be valid."
+  type        = string
+}
