@@ -52,11 +52,11 @@ inputs = {
   proxy_resources = {
     requests = {
       cpu    = "100m"
-      memory = "128Mi"
+      memory = "20Mi"
     }
     limits = {
-      cpu    = "100m"
-      memory = "128Mi"
+      cpu    = ""
+      memory = "250Mi"
     }
   }
 
@@ -82,6 +82,71 @@ inputs = {
     }
   }
 
+  destination_resources = {
+    requests = {
+      cpu    = "100m"
+      memory = "50Mi"
+    }
+    limits = {
+      cpu    = ""
+      memory = "250Mi"
+    }
+  }
+
+  sp_validator_resources = {
+    requests = {
+      cpu    = "100m"
+      memory = "50Mi"
+    }
+    limits = {
+      cpu    = ""
+      memory = "250Mi"
+    }
+  }
+
+  heartbeat_resources = {
+    requests = {
+      cpu    = "100m"
+      memory = "50Mi"
+    }
+    limits = {
+      cpu    = ""
+      memory = "250Mi"
+    }
+  }
+
+  identity_resources = {
+    requests = {
+      cpu    = "100m"
+      memory = "10Mi"
+    }
+    limits = {
+      cpu    = ""
+      memory = "250Mi"
+    }
+  }
+
+  proxy_injector_resources ={
+    requests = {
+      cpu    = "100m"
+      memory = "50Mi"
+    }
+    limits = {
+      cpu    = ""
+      memory = "250Mi"
+    }
+  }
+
   cp_replicas = 2
+
+  cert_subject = {
+    "organizations" = [
+      "Translucent Computing Inc"
+    ]
+    "organizationalUnits": [
+      "TEKStack",
+      "Kubert"
+    ]
+  }
 
 }

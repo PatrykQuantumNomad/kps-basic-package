@@ -76,122 +76,47 @@ proxyInit:
     mountPath: /run
     name: linkerd-proxy-init-xtables-lock
 identity:
-  externalCA: true
+  externalCA: false
   serviceAccountTokenProjection: true
   kubeAPI: *kubeapi
   issuer:
-    scheme: linkerd.io/tls
-
-    # -- Amount of time to allow for clock skew within a Linkerd cluster
+    scheme: kubernetes.io/tls
     clockSkewAllowance: 20s
-
-    # -- Amount of time for which the Identity issuer should certify identity
     issuanceLifetime: 24h0m0s
-
-    # -- Which scheme is used for the identity issuer secret format
-    tls:
-      # -- Issuer certificate (ECDSA). It must be provided during install.
-      crtPEM: |
-
-      # -- Key for the issuer certificate (ECDSA). It must be provided during
-      # install
-      keyPEM: |
 proxyInjector:
-  # -- Do not create a secret resource for the profileValidator webhook. If this is set to `true`, the value `proxyInjector.caBundle` must be set (see below)
-  externalSecret: false
-
-  # -- Namespace selector used by admission webhook. If not set defaults to all
-  # namespaces without the annotation
-  # config.linkerd.io/admission-webhooks=disabled
+  externalSecret: true
   namespaceSelector:
     matchExpressions:
     - key: config.linkerd.io/admission-webhooks
       operator: NotIn
       values:
       - disabled
-
-  # -- Certificate for the proxy injector. If not provided then Helm will generate one.
-  crtPEM: |
-
-  # -- Certificate key for the proxy injector. If not provided then Helm will generate one.
-  keyPEM: |
-
-  # -- Bundle of CA certificates for proxy injector. If not provided then Helm will use the certificate generated  for `proxyInjector.crtPEM`. If `proxyInjector.externalSecret` is set to true, this value must be set, as no certificate will be generated.
-  caBundle: |
-
-# -|- CPU and Memory resources required by the proxy injector (see
-#`proxy.resources` for sub-fields)
-#proxyInjectorResources:
-#-|- CPU and Memory resources required by proxy injected into the proxy injector
-#pod (see `proxy.resources` for sub-fields)
-#proxyInjectorProxyResources:
-
-# service profile validator configuration
+    - key: kubernetes.io/metadata.name
+      operator: NotIn
+      values:
+      - kube-system
+      - cert-manager
+  objectSelector:
+    matchExpressions:
+    - key: linkerd.io/control-plane-component
+      operator: DoesNotExist
+    - key: linkerd.io/cni-resource
+      operator: DoesNotExist
 profileValidator:
-  # -- Do not create a secret resource for the profileValidator webhook. If this is set to `true`, the value `profileValidator.caBundle` must be set (see below).
-  externalSecret: false
-
-  # -- Namespace selector used by admission webhook
+  externalSecret: true
   namespaceSelector:
     matchExpressions:
     - key: config.linkerd.io/admission-webhooks
       operator: NotIn
       values:
       - disabled
-
-  # -- Certificate for the service profile validator. If not provided then Helm
-  # will generate one.
-  crtPEM: |
-
-  # -- Certificate key for the service profile validator. If not provided then
-  # Helm will generate one.
-  keyPEM: |
-
-  # -- Bundle of CA certificates for service profile validator. If not provided
-  # then Helm will use the certificate generated  for `profileValidator.crtPEM`.
-  # If `profileValidator.externalSecret` is set to true, this value must be set,
-  # as no certificate will be generated.
-  caBundle: |
-
-# policy validator configuration
 policyValidator:
-  # -- Do not create a secret resource for the policyValidator webhook. If this is set to `true`, the value `policyValidator.caBundle` must be set (see below).
-  externalSecret: false
-
-  # -- Namespace selector used by admission webhook
+  externalSecret: true
   namespaceSelector:
     matchExpressions:
     - key: config.linkerd.io/admission-webhooks
       operator: NotIn
       values:
       - disabled
-
-  # -- Certificate for the policy validator. If not provided then Helm
-  # will generate one.
-  crtPEM: |
-
-  # -- Certificate key for the policy validator. If not provided then
-  # Helm will generate one.
-  keyPEM: |
-
-  # -- Bundle of CA certificates for policy validator. If not provided
-  # then Helm will use the certificate generated  for `policyValidator.crtPEM`.
-  # If `policyValidator.externalSecret` is set to true, this value must be set,
-  # as no certificate will be generated.
-  caBundle: |
-
-# -|- CPU and Memory resources required by the SP validator (see
-#`proxy.resources` for sub-fields)
-#spValidatorResources:
-
-# If the namespace is controlled by an external tool or can't be installed with Helm
-# you can disable its installation. In this case:
-# - The namespace created by the external tool must match the namespace value above
-# - The external tool needs to create the namespace with the label:
-#     config.linkerd.io/admission-webhooks: disabled
-
-nodeSelector:
-  kubernetes.io/os: linux
-
 podMonitor:
   enabled: false

@@ -103,7 +103,85 @@ variable "policy_controller_resources" {
   description = "Compute Resources required by the container. CPU/RAM requests/limits"
 }
 
+variable "destination_resources" {
+  type = object({
+    requests = object({
+      cpu    = string
+      memory = string
+    })
+    limits = object({
+      cpu    = string
+      memory = string
+    })
+  })
+  description = "Compute Resources required by the container. CPU/RAM requests/limits"
+}
+
+variable "sp_validator_resources" {
+  type = object({
+    requests = object({
+      cpu    = string
+      memory = string
+    })
+    limits = object({
+      cpu    = string
+      memory = string
+    })
+  })
+  description = "Compute Resources required by the container. CPU/RAM requests/limits"
+}
+
+variable "heartbeat_resources" {
+  type = object({
+    requests = object({
+      cpu    = string
+      memory = string
+    })
+    limits = object({
+      cpu    = string
+      memory = string
+    })
+  })
+  description = "Compute Resources required by the container. CPU/RAM requests/limits"
+}
+
+variable "identity_resources" {
+  type = object({
+    requests = object({
+      cpu    = string
+      memory = string
+    })
+    limits = object({
+      cpu    = string
+      memory = string
+    })
+  })
+  description = "Compute Resources required by the container. CPU/RAM requests/limits"
+}
+
+variable "proxy_injector_resources" {
+  type = object({
+    requests = object({
+      cpu    = string
+      memory = string
+    })
+    limits = object({
+      cpu    = string
+      memory = string
+    })
+  })
+  description = "Compute Resources required by the container. CPU/RAM requests/limits"
+}
+
 variable "cp_replicas" {
   description = "Replicas of the control plane pods."
   type        = number
+}
+
+variable "cert_subject" {
+  description = "Certificate subject"
+  type = object({
+    organizations = list(string)
+    organizationalUnits = list(string)
+  })
 }
