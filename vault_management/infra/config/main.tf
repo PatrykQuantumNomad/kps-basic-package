@@ -74,7 +74,7 @@ path "sys/metrics" {
 }
 # linkerd pki secrets engine
 path "pki-linkerd*" {
-  capabilities = ["read", "list"]
+  capabilities = ["read", "list", "update"]
 }
 EOT
 }
