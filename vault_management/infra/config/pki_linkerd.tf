@@ -80,3 +80,37 @@ resource "vault_pki_secret_backend_intermediate_set_signed" "intermediate_linker
   backend     = vault_mount.pki_intermediate_linkerd.path
   certificate = vault_pki_secret_backend_root_sign_intermediate.sign_int_linkerd.certificate
 }
+
+# manage the issuer created for the set signed
+resource "vault_pki_secret_backend_issuer" "intermediate_linkerd" {
+  backend     = vault_mount.pki_intermediate_linkerd.path
+  issuer_ref  = vault_pki_secret_backend_intermediate_set_signed.intermediate_linkerd.imported_issuers[0]
+  issuer_name = "kubert-linkerd-intermediate"
+}
+
+resource "vault_pki_secret_backend_role" "intermediate_role_linkerd" {
+  backend          = vault_mount.pki_intermediate_linkerd.path
+  issuer_ref       = vault_pki_secret_backend_issuer.intermediate_linkerd.issuer_ref
+  name             = var.pki_linkerd_int_cert_role
+  ou               = [var.cert_ou]
+  organization     = [var.cert_organization]
+  country          = [var.cert_country]
+  locality         = [var.cert_locality]
+  province         = [var.cert_province]
+  ttl              = var.pki_linkerd_int_ttl_seconds
+  max_ttl          = var.pki_linkerd_int_max_ttl_seconds
+  key_type         = var.pki_linkerd_key_type
+  key_bits         = var.pki_linkerd_key_bits
+  key_usage        = ["DigitalSignature", "KeyAgreement", "KeyEncipherment"]
+  allow_localhost             = false
+  allow_bare_domains          = true
+  allow_subdomains            = false
+  allow_glob_domains          = false
+  allow_any_name              = false
+  enforce_hostnames           = false
+  allow_ip_sans               = false
+  allow_wildcard_certificates = false
+  allowed_domains             = ["identity.${local.namespace}.cluster.local"]
+  server_flag                 = true
+  client_flag                 = true
+}
