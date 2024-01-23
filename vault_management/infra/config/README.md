@@ -36,6 +36,8 @@
 | Name | Description |
 |------|-------------|
 | generic\_kubernetes\_vault\_auth\_role\_name | Name of Vault Kubernetes Auth role. |
+| vault\_kubernetes\_path | Vault Kubernetes auth mount path. |
 | vault\_kv\_2\_path | Vault Key/Value 2 path. |
+| vault\_pki\_linkerd\_intermediate\_role\_path | PKI Linkerd intermediate certificate signed role path. |
 
 <!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->
