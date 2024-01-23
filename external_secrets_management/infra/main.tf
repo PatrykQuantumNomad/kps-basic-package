@@ -21,7 +21,7 @@ resource "kubernetes_manifest" "vault_pki_generator" {
       "method" = "POST"
       "path" = data.terraform_remote_state.vault_config.outputs.vault_pki_linkerd_intermediate_role_path
       "parameters" = {
-        "common_name" = "identity.linkerd.cluster.local"
+        "common_name" = "identity.${local.namespace}.cluster.local"
         "format" = "pem"
         "private_key_format" = "pem"
         "ttl" = var.vault_linkerd_cert_ttl
