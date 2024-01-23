@@ -31,7 +31,7 @@ resource "vault_pki_secret_backend_root_cert" "root_cert_linkerd" {
   exclude_cn_from_sans  = true
   ttl                   = var.pki_linkerd_max_ttl_seconds
   format                = "pem"
-  private_key_format    = "pem"
+  private_key_format    = "der"
   key_type              = var.pki_linkerd_key_type
   key_bits              = var.pki_linkerd_key_bits
   ou                    = var.cert_ou
