@@ -72,6 +72,13 @@ path "${vault_mount.kv_v2.path}/*" {
 path "sys/metrics" {
   capabilities = ["read"]
 }
+# linkerd pki secrets engine
+path "pki-linkerd/*" {
+  capabilities = ["read", "list", "update"]
+}
+path "pki-intermediate-linkerd/*" {
+  capabilities = ["read", "list", "update"]
+}
 EOT
 }
 

@@ -12,7 +12,7 @@ include "root" {
 
 # Include the infra
 terraform {
-  source = "${get_terragrunt_dir()}/../../../infra/config"
+  source = "${get_terragrunt_dir()}/../../infra"
 }
 
 locals {
@@ -26,8 +26,8 @@ locals {
   zone1            = local.environment_vars.locals.zone1
   service_account  = local.environment_vars.locals.service_account
 
-  # This will get the directory name
-  environment = element(split("/",path_relative_to_include()), 0)
+  # This will get the directory name 'stage'
+  environment = basename(path_relative_to_include())
 }
 
 # Inputs for infra
@@ -44,37 +44,44 @@ inputs = {
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_gke_man_bucket_prefix = "gke/management/${local.environment}"
 
-  # Vault TF state config
-  data_vault_bucket          = "tc-tekstack-kps-terraform-state-bucket"
-  data_vault_bucket_prefix = "gke/security/vault/${local.environment}"
+  chart_version = "0.9.11"
+  chart_release_name = "external-secrets"
 
-  # Kube Auth
-  kube_vault_auth_role_name = "pods"
-  kube_auth_token_ttl = 7200 # Set it to 2h
+  resources = {
+    requests = {
+      cpu    = "50m"
+      memory = "128Mi"
+    }
+    limits = {
+      cpu    = "50m"
+      memory = "128Mi"
+    }
+  }
 
-  # KV
-  kv_2_path = "kv-v2"
+  webhook_resources = {
+    requests = {
+      cpu    = "50m"
+      memory = "128Mi"
+    }
+    limits = {
+      cpu    = "50m"
+      memory = "128Mi"
+    }
+  }
 
+  cert_subject = {
+    "organizations" = [
+      "Translucent Computing Inc"
+    ]
+    "organizationalUnits": [
+      "TEKStack",
+      "Kubert"
+    ]
+  }
 
-  # Certs
-  cert_ou           = "Kubert"
-  cert_organization = "Translucent Computing Inc"
-  cert_country      = "CA"
-  cert_locality     = "Toronto"
-  cert_province     = "Ontario"
+  cert_duration = "8760h0m0s" # 365 days
+  cert_renew    = "70080m0s"  # 293 days
 
-  # PKI
-  pki_ttl_seconds     = 25920000 # 60*60*24*365 300 days
-  pki_max_ttl_seconds = 31536000 # 60*60*24*365 365 days
-
-  pki_root_cert_role  = "kubert-root-cert-backend-role"
-
-  pki_int_ttl_seconds     = 2592000 # 60*60*24*30 30 days
-  pki_int_max_ttl_seconds = 5184000 # 60*60*24*60 60 days
-
-  pki_int_cert_role = "kubert-int-cert-backent-role"
-
-  pki_key_type            = "rsa"
-  pki_key_bits            = 4096
-  pki_private_key_format  = "der"
+  replica_count         = 2
+  replica_count_webhook = 2
 }

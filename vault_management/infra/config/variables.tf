@@ -69,29 +69,7 @@ variable "kv_2_path" {
   description = "Key/Value 2 path"
 }
 
-#####################################
-# Create PKI - Variables
-#####################################
-
-variable "pki_ttl_seconds" {
-  type        = number
-  description = "Root PKI time to live in seconds."
-}
-
-variable "pki_max_ttl_seconds" {
-  type        = number
-  description = "Root PKI max time to live in seconds."
-}
-
-variable "pki_int_ttl_seconds" {
-  type        = number
-  description = "Intermediate PKI time to live in seconds."
-}
-
-variable "pki_int_max_ttl_seconds" {
-  type        = number
-  description = "Intermediate PKI max time to live in seconds."
-}
+# Common cert variables
 
 variable "cert_ou" {
   type        = string
@@ -114,25 +92,38 @@ variable "cert_province" {
   description = "Specifies the ST (Province) values in the subject field of the resulting certificate."
 }
 
-variable "pki_key_type" {
+# Linkerd certs
+variable "pki_linkerd_key_type" {
   type        = string
   description = "Specifies the desired key type; must be rsa, ed25519 or ec."
 }
-variable "pki_key_bits" {
+
+variable "pki_linkerd_key_bits" {
   type        = string
   description = "Specifies the number of bits to use. This must be changed to a valid value if the key_type is ec, e.g., 224, 256, 384 or 521."
 }
-variable "pki_private_key_format" {
-  type        = string
-  description = "Specifies the format for marshaling the private key. Defaults to der which will return either base64-encoded DER or PEM-encoded DER, depending on the value of format. The other option is pkcs8 which will return the key marshalled as PEM-encoded PKCS8."
+
+variable "pki_linkerd_ttl_seconds" {
+  type        = number
+  description = "Root PKI time to live in seconds."
 }
 
-variable "pki_root_cert_role" {
-  description = "Backend role name for PKI root cert."
-  type        = string
+variable "pki_linkerd_max_ttl_seconds" {
+  type        = number
+  description = "Root PKI max time to live in seconds."
 }
 
-variable "pki_int_cert_role" {
+variable "pki_linkerd_int_ttl_seconds" {
+  type        = number
+  description = "Intermediate PKI time to live in seconds."
+}
+
+variable "pki_linkerd_int_max_ttl_seconds" {
+  type        = number
+  description = "Intermediate PKI max time to live in seconds."
+}
+
+variable "pki_linkerd_int_cert_role" {
   description = "Backend role name for PKI intermediate cert."
   type        = string
 }
