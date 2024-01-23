@@ -47,7 +47,7 @@ resource "vault_pki_secret_backend_intermediate_cert_request" "int_cert_request_
   backend              = vault_mount.pki_intermediate_linkerd.path
   type                 = vault_pki_secret_backend_root_cert.root_cert_linkerd.type
   common_name          = "Kubert Linkerd Intermediate CA"
-  private_key_format   = "pem"
+  private_key_format   = "der"
   format               = "pem"
   key_type             = var.pki_linkerd_key_type
   key_bits             = var.pki_linkerd_key_bits
