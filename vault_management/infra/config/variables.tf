@@ -123,11 +123,6 @@ variable "pki_linkerd_int_max_ttl_seconds" {
   description = "Intermediate PKI max time to live in seconds."
 }
 
-variable "pki_linkerd_root_cert_role" {
-  description = "Backend role name for PKI root cert."
-  type        = string
-}
-
 variable "pki_linkerd_int_cert_role" {
   description = "Backend role name for PKI intermediate cert."
   type        = string

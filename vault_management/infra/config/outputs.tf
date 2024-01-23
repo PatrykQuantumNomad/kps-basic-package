@@ -18,3 +18,8 @@ output "vault_kv_2_path" {
   value       = vault_mount.kv_v2.path
   description = "Vault Key/Value 2 path."
 }
+
+output "vault_pki_linkerd_intermediate_issuer_role_path" {
+  value = "${vault_mount.pki_intermediate_linkerd.path}/issue/${vault_pki_secret_backend_role.intermediate_role_linkerd.name}"
+  description = "PKI Linkerd intermediate certificate issuer role path."
+}

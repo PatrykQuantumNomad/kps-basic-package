@@ -70,7 +70,6 @@ inputs = {
   ## Linkerd root Cert
   pki_linkerd_ttl_seconds     = 25920000 # 60*60*24*365 300 days
   pki_linkerd_max_ttl_seconds = 31536000 # 60*60*24*365 365 days
-  pki_linkerd_root_cert_role  = "kubert-linkerd-root-cert-backend-role"
 
   ## Linkerd intermediate Cert
   pki_linkerd_int_ttl_seconds     = 2592000 # 60*60*24*30 30 days
