@@ -66,6 +66,14 @@ resource "kubernetes_manifest" "vault_pki_external_secret" {
       "refreshInterval" = "24h" # once a day
       "target" = {
         "name" = var.vault_linkerd_issuer_cert_secret_name
+        "template" = {
+          "type" = "kubernetes.io/tls"
+          "data" = {
+            "tls.crt" = "{{ .certificate }}"
+            "tls.key" = "{{ .private_key }}"
+            "ca.crt"  = "{{ .ca_chain }}"
+          }
+        }
       }
       "dataFrom" = [{
         "sourceRef" = {
