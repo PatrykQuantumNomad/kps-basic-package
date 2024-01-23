@@ -97,13 +97,10 @@ variable "pki_linkerd_key_type" {
   type        = string
   description = "Specifies the desired key type; must be rsa, ed25519 or ec."
 }
+
 variable "pki_linkerd_key_bits" {
   type        = string
   description = "Specifies the number of bits to use. This must be changed to a valid value if the key_type is ec, e.g., 224, 256, 384 or 521."
-}
-variable "pki_linkerd_private_key_format" {
-  type        = string
-  description = "Specifies the format for marshaling the private key. Defaults to der which will return either base64-encoded DER or PEM-encoded DER, depending on the value of format. The other option is pkcs8 which will return the key marshalled as PEM-encoded PKCS8."
 }
 
 variable "pki_linkerd_ttl_seconds" {
