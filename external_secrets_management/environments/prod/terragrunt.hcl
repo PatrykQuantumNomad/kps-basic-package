@@ -52,5 +52,5 @@ inputs = {
   data_vault_config_bucket_prefix = "gke/security/vault/${local.environment}/config"
 
   vault_linkerd_issuer_cert_secret_name = "linkerd-identity-issuer"
-  vault_linkerd_cert_ttl = "30d"
+  vault_linkerd_cert_ttl = "10d"
 }
