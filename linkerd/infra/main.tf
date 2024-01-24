@@ -85,7 +85,7 @@ resource "kubernetes_manifest" "cert_issuer" {
     }
     "spec" = {
       "ca" = {
-        "secretName" = "selfsigned-linkerd-ca"
+        "secretName" = "linkerd-secret-ca-tls"
       }
     }
   }
