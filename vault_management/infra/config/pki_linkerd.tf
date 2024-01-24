@@ -16,7 +16,7 @@ resource "vault_mount" "pki_linkerd" {
 # Create Intermediate PKI backend
 resource "vault_mount" "pki_intermediate_linkerd" {
   type                      =  vault_mount.pki_linkerd.type
-  path                      = "pki-intermediate-linkerd"
+  path                      = "pki-linkerd-intermediate"
   description               = "Linkerd Intermediate PKI for Kubert"
   default_lease_ttl_seconds = var.pki_linkerd_int_ttl_seconds
   max_lease_ttl_seconds     = var.pki_linkerd_int_max_ttl_seconds
