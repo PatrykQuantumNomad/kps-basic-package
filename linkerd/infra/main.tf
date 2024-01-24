@@ -11,11 +11,11 @@ locals {
 # Deploy linkerd crd chart
 resource "helm_release" "linkerd_crd" {
   repository       = "https://helm.linkerd.io/stable"
-  chart            = "linkerd-crd"
+  chart            = "linkerd-crds"
 
   name             = var.chart_release_name_crd
   version          = var.chart_version_crd
-  namespace        = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
+  namespace        = local.namespace
 }
 
 # Retrieve issuer tls ca
@@ -65,6 +65,11 @@ resource "kubernetes_manifest" "linkerd_secret_ca_certs" {
         "kind" = "Issuer"
         "name" = "linkerd-secret-self-signed"
       }
+      "secretTemplate" = {
+        "annotations" = {
+          "cert-manager.io/allow-direct-injection" = "true"
+        }
+      }
     }
   }
 }
@@ -111,11 +116,6 @@ resource "kubernetes_manifest" "proxy_cert" {
         "name" = "linkerd-issuer"
         "kind" = "Issuer"
       }
-      "secretTemplate" = {
-        "annotations" = {
-          "cert-manager.io/allow-direct-injection" = "true"
-        }
-      }
     }
   }
 }
@@ -145,11 +145,6 @@ resource "kubernetes_manifest" "profile_cert" {
         "name" = "linkerd-issuer"
         "kind" = "Issuer"
       }
-      "secretTemplate" = {
-        "annotations" = {
-          "cert-manager.io/allow-direct-injection" = "true"
-        }
-      }
     }
   }
 }
@@ -178,11 +173,6 @@ resource "kubernetes_manifest" "policy_cert" {
       "issuerRef" = {
         "name" = "linkerd-issuer"
         "kind" = "Issuer"
-      }
-      "secretTemplate" = {
-        "annotations" = {
-          "cert-manager.io/allow-direct-injection" = "true"
-        }
       }
     }
   }
@@ -228,15 +218,15 @@ resource "helm_release" "linkerd_control_plane" {
 
   set {
     name  = "proxyInjector.injectCaFromSecret"
-    value = "${local.namespace}/linkerd-proxy-injector-k8s-tls"
+    value = "${local.namespace}/linkerd-secret-ca-tls"
   }
   set {
     name  = "profileValidator.injectCaFromSecret"
-    value = "${local.namespace}/linkerd-sp-validator-k8s-tls"
+    value = "${local.namespace}/linkerd-secret-ca-tls"
   }
   set {
     name  = "policyValidator.injectCaFromSecret"
-    value = "${local.namespace}/linkerd-policy-validator-k8s-tls"
+    value = "${local.namespace}/linkerd-secret-ca-tls"
   }
 
 
