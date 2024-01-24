@@ -215,13 +215,21 @@ resource "helm_release" "vault" {
   }
 }
 
+data "kubernetes_service" "active_service" {
+  depends_on             = [ helm_release.vault ]
+  metadata {
+    name      = "${var.fullname_override}-active"
+    namespace = local.namespace
+  }
+}
+
 # Update the vault active service to be used as internal load balancer service
 module "kubectl" {
-  depends_on             = [ helm_release.vault ]
+  depends_on             = [ helm_release.vault, data.kubernetes_service.active_service ]
   source                 = "../../../../../../modules/kubectl_wrapper"
   cluster_name           = data.google_container_cluster.cluster.name
   cluster_ca_certificate = data.google_container_cluster.cluster.master_auth[0].cluster_ca_certificate
   kube_host              = "https://${data.google_container_cluster.cluster.private_cluster_config[0].private_endpoint}"
-  always-apply           = false
-  command                = "kubectl patch svc ${var.fullname_override}-active -n ${local.namespace} --type=merge -p '{\"spec\": {\"type\": \"LoadBalancer\", \"loadBalancerIP\": \"${data.terraform_remote_state.vpc.outputs.gke_internal_ingress_ip.address}\"}, \"metadata\": {\"annotations\": {\"networking.gke.io/load-balancer-type\": \"Internal\"}}}'"
+  always-apply           = true
+  command                = "kubectl patch svc ${data.kubernetes_service.active_service.metadata[0].name} -n ${local.namespace} --type=merge -p '{\"spec\": {\"type\": \"LoadBalancer\", \"loadBalancerIP\": \"${data.terraform_remote_state.vpc.outputs.gke_internal_ingress_ip.address}\"}, \"metadata\": {\"annotations\": {\"networking.gke.io/load-balancer-type\": \"Internal\"}}}'"
 }
