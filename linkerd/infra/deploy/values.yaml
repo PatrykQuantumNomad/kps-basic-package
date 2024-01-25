@@ -1,0 +1,122 @@
+highAvailability: true
+enablePodDisruptionBudget: true
+deploymentStrategy:
+  rollingUpdate:
+    maxUnavailable: 1
+    maxSurge: 25%
+enablePodAntiAffinity: true
+webhookFailurePolicy: Fail
+disableHeartBeat: false
+heartbeatSchedule: "0 0 * * *"
+controllerLogLevel: info
+controllerLogFormat: json
+controlPlaneTracing: false
+controlPlaneTracingNamespace: linkerd-jaeger
+linkerdVersion: stable-2.14.8
+enableH2Upgrade: true
+enablePSP: false
+controllerImage: cr.l5d.io/linkerd/controller
+controllerUID: 2103
+enableEndpointSlices: false
+enablePprof: false
+cniEnabled: false
+clusterDomain: cluster.local
+clusterNetworks: "10.0.0.0/8,172.16.0.0/12"
+kubeAPI: &kubeapi
+  clientQPS: 100
+  clientBurst: 200
+policyController:
+  logLevel: info
+  probeNetworks:
+    - 0.0.0.0/0
+proxy:
+  enableExternalProfiles: false
+  outboundConnectTimeout: 1000ms
+  inboundConnectTimeout: 100ms
+  outboundDiscoveryCacheUnusedTimeout: "5s"
+  inboundDiscoveryCacheUnusedTimeout: "90s"
+  disableOutboundProtocolDetectTimeout: false
+  disableInboundProtocolDetectTimeout: false
+  logLevel: warn,linkerd=info,trust_dns=error
+  logFormat: json
+  ports:
+    admin: 4191
+    control: 4190
+    inbound: 4143
+    outbound: 4140
+  cores: 0
+  uid: 2102
+  waitBeforeExitSeconds: 0
+  await: true
+  shutdownGracePeriod: ""
+  requireIdentityOnInboundPorts: ""
+  # -- Default set of opaque ports
+  # - SMTP (25,587) server-first
+  # - MYSQL (3306) server-first
+  # - Galera (4444) server-first
+  # - PostgreSQL (5432) server-first
+  # - Redis (6379) server-first
+  # - ElasticSearch (9300) server-first
+  # - Memcached (11211) clients do not issue any preamble, which breaks detection
+  opaquePorts: "25,587,3306,4444,5432,6379,9300,11211"
+  defaultInboundPolicy: "all-unauthenticated"
+proxyInit:
+  iptablesMode: "legacy"
+  ignoreInboundPorts: "4567,4568"
+  ignoreOutboundPorts: "4567,4568"
+  kubeAPIServerPorts: "443,6443"
+  skipSubnets: ""
+  logLevel: ""
+  logFormat: json
+  closeWaitTimeoutSecs: 0
+  privileged: false
+  runAsRoot: false
+  runAsUser: 65534
+  xtMountPath:
+    mountPath: /run
+    name: linkerd-proxy-init-xtables-lock
+identity:
+  externalCA: false
+  serviceAccountTokenProjection: true
+  kubeAPI: *kubeapi
+  issuer:
+    scheme: kubernetes.io/tls
+    clockSkewAllowance: 20s
+    issuanceLifetime: 24h0m0s
+proxyInjector:
+  externalSecret: true
+  namespaceSelector:
+    matchExpressions:
+    - key: config.linkerd.io/admission-webhooks
+      operator: NotIn
+      values:
+      - disabled
+    - key: kubernetes.io/metadata.name
+      operator: NotIn
+      values:
+      - kube-system
+      - cert-manager
+  objectSelector:
+    matchExpressions:
+    - key: linkerd.io/control-plane-component
+      operator: DoesNotExist
+    - key: linkerd.io/cni-resource
+      operator: DoesNotExist
+profileValidator:
+  externalSecret: true
+  namespaceSelector:
+    matchExpressions:
+    - key: config.linkerd.io/admission-webhooks
+      operator: NotIn
+      values:
+      - disabled
+policyValidator:
+  externalSecret: true
+  namespaceSelector:
+    matchExpressions:
+    - key: config.linkerd.io/admission-webhooks
+      operator: NotIn
+      values:
+      - disabled
+podMonitor:
+  enabled: false

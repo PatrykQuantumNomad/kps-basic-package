@@ -33,3 +33,13 @@ projects:
   workflow: kube-deploy
   autoplan:
     when_modified: ["*.hcl", "../*.hcl", "../../infra/*.tf","../../infra/*.yaml"]
+- name: linkerd-prod-prep
+  dir: linkerd/environments/prod/prep
+  workflow: kube-deploy
+  autoplan:
+    when_modified: ["*.hcl", "../*.hcl", "../../../infra/prep/*.tf"]
+- name: linkerd-prod-deploy
+  dir: linkerd/environments/prod/deploy
+  workflow: kube-deploy
+  autoplan:
+    when_modified: ["*.hcl", "../*.hcl", "../../../infra/deploy/*.tf","../../../infra/deploy/*.yaml"]
