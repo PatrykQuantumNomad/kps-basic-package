@@ -3,7 +3,6 @@
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| cert\_subject | Certificate subject | <pre>object({<br>    organizations = list(string)<br>    organizationalUnits = list(string)<br>  })</pre> | n/a | yes |
 | chart\_release\_name\_control\_plane | Helm chart release name control plane. | `string` | n/a | yes |
 | chart\_release\_name\_crd | Helm chart release name CRDs | `string` | n/a | yes |
 | chart\_version\_control\_plane | Helm chart version to deploy control plane. | `string` | n/a | yes |

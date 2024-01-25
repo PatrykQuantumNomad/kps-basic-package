@@ -1,8 +1,12 @@
 /**
- * Cert-manager resources for Linkerd.
+ * Prep main resources for Linkerd.
  *
  * Copyright 2024 Translucent Computing Inc.
  */
+
+locals {
+  namespace = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
+}
 
 # Create selfsigned issuer
 resource "kubernetes_manifest" "selfsigned_issuer" {

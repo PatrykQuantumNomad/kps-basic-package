@@ -12,7 +12,7 @@ include "root" {
 
 # Include the infra
 terraform {
-  source = "${get_terragrunt_dir()}/../../infra"
+  source = "${get_terragrunt_dir()}/../../infra/deploy"
 }
 
 locals {
@@ -26,8 +26,8 @@ locals {
   zone1            = local.environment_vars.locals.zone1
   service_account  = local.environment_vars.locals.service_account
 
-  # This will get the directory name 'stage'
-  environment = basename(path_relative_to_include())
+   # This will get the directory name
+  environment = element(split("/",path_relative_to_include()), 0)
 }
 
 # Inputs for infra

@@ -177,11 +177,3 @@ variable "cp_replicas" {
   description = "Replicas of the control plane pods."
   type        = number
 }
-
-variable "cert_subject" {
-  description = "Certificate subject"
-  type = object({
-    organizations = list(string)
-    organizationalUnits = list(string)
-  })
-}
