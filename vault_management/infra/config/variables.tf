@@ -91,39 +91,3 @@ variable "cert_province" {
   type        = string
   description = "Specifies the ST (Province) values in the subject field of the resulting certificate."
 }
-
-# Linkerd certs
-variable "pki_linkerd_key_type" {
-  type        = string
-  description = "Specifies the desired key type; must be rsa, ed25519 or ec."
-}
-
-variable "pki_linkerd_key_bits" {
-  type        = string
-  description = "Specifies the number of bits to use. This must be changed to a valid value if the key_type is ec, e.g., 224, 256, 384 or 521."
-}
-
-variable "pki_linkerd_ttl_seconds" {
-  type        = number
-  description = "Root PKI time to live in seconds."
-}
-
-variable "pki_linkerd_max_ttl_seconds" {
-  type        = number
-  description = "Root PKI max time to live in seconds."
-}
-
-variable "pki_linkerd_int_ttl_seconds" {
-  type        = number
-  description = "Intermediate PKI time to live in seconds."
-}
-
-variable "pki_linkerd_int_max_ttl_seconds" {
-  type        = number
-  description = "Intermediate PKI max time to live in seconds."
-}
-
-variable "pki_linkerd_int_cert_role" {
-  description = "Backend role name for PKI intermediate cert."
-  type        = string
-}
