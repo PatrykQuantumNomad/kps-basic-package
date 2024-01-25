@@ -35,10 +35,7 @@ data "kubernetes_secret" "issuer_tls" {
 # Deploy linkerd control plane chart
 resource "helm_release" "linkerd_control_plane" {
   depends_on       =  [ helm_release.linkerd_crds,
-                        data.kubernetes_secret.issuer_tls,
-                        kubernetes_manifest.proxy_cert,
-                        kubernetes_manifest.policy_cert,
-                        kubernetes_manifest.profile_cert
+                        data.kubernetes_secret.issuer_tls
                       ]
   repository       = "https://helm.linkerd.io/stable"
   chart            = "linkerd-control-plane"
