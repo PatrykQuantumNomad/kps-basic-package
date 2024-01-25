@@ -43,14 +43,4 @@ inputs = {
   # TF state for GKE management
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_gke_man_bucket_prefix = "gke/management/${local.environment}"
-
-  # Vault TF state config
-  data_vault_bucket        = "tc-tekstack-kps-terraform-state-bucket"
-  data_vault_bucket_prefix = "gke/security/vault/${local.environment}"
-
-  data_vault_config_bucket        = "tc-tekstack-kps-terraform-state-bucket"
-  data_vault_config_bucket_prefix = "gke/security/vault/${local.environment}/config"
-
-  vault_linkerd_issuer_cert_secret_name = "linkerd-identity-issuer"
-  vault_linkerd_cert_ttl = "10d"
 }

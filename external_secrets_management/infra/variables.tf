@@ -38,33 +38,3 @@ variable "data_gke_man_bucket_prefix" {
   description = "Folder for the GCS bucket for GKE management"
   type        = string
 }
-
-variable "data_vault_bucket" {
-  description = "TF state GCS bucket for Vault deployment."
-  type        = string
-}
-
-variable "data_vault_bucket_prefix" {
-  description = "Folder for the GCS bucket for Vault deployment."
-  type        = string
-}
-
-variable "data_vault_config_bucket" {
-  description = "TF state GCS bucket for Vault configuration."
-  type        = string
-}
-
-variable "data_vault_config_bucket_prefix" {
-  description = "Folder for the GCS bucket for Vault configuration."
-  type        = string
-}
-
-variable "vault_linkerd_issuer_cert_secret_name" {
-  description = "Name of the secret where the Vault intermediate certificated is stored."
-  type        = string
-}
-
-variable "vault_linkerd_cert_ttl" {
-  description = "The time after which this certificate will no longer be valid."
-  type        = string
-}
