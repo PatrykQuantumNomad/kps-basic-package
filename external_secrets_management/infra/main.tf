@@ -71,7 +71,7 @@ resource "kubernetes_manifest" "vault_pki_external_secret" {
           "data" = {
             "tls.crt" = "{{ .certificate }}"
             "tls.key" = "{{ .private_key }}"
-            "ca.crt"  = "{{ .ca_chain }}"
+            "ca.crt"  = "{{ .issuing_ca }}"
           }
         }
       }
