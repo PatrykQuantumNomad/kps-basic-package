@@ -61,18 +61,4 @@ inputs = {
   cert_country      = "CA"
   cert_locality     = "Toronto"
   cert_province     = "Ontario"
-
-
-  # Linkerd Certs
-  pki_linkerd_key_type            = "ec"
-  pki_linkerd_key_bits            = 256
-
-  ## Linkerd root Cert
-  pki_linkerd_ttl_seconds     = 25920000 # 60*60*24*365 300 days
-  pki_linkerd_max_ttl_seconds = 31536000 # 60*60*24*365 365 days
-
-  ## Linkerd intermediate Cert
-  pki_linkerd_int_ttl_seconds     = 2592000 # 60*60*24*30 30 days
-  pki_linkerd_int_max_ttl_seconds = 5184000 # 60*60*24*60 60 days
-  pki_linkerd_int_cert_role = "kubert-linkerd-int-cert-backent-role"
 }
