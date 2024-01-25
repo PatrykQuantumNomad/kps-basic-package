@@ -16,6 +16,12 @@ resource "helm_release" "linkerd_crds" {
   name             = var.chart_release_name_crd
   version          = var.chart_version_crd
   namespace        = local.namespace
+
+  # Installed with GKE deployment
+  set {
+    name = "enableHttpRoutes"
+    value = false
+  }
 }
 
 # Retrieve issuer tls ca
