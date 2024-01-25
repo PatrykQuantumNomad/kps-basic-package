@@ -207,7 +207,7 @@ resource "kubernetes_manifest" "linkerd_identity_issuer_ca_certs" {
     "apiVersion" = "cert-manager.io/v1"
     "kind" = "Certificate"
     "metadata" = {
-      "name" = "linkerd-trust-anchor"
+      "name" = "linkerd-identity-issuer"
       "namespace" = local.namespace
     }
     "spec" = {
