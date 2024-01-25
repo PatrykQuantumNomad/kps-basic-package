@@ -12,7 +12,7 @@ include "root" {
 
 # Include the infra
 terraform {
-  source = "${get_terragrunt_dir()}/../../infra/prep"
+  source = "${get_terragrunt_dir()}/../../../infra/prep"
 }
 
 locals {
