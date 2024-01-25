@@ -65,11 +65,6 @@ resource "kubernetes_manifest" "linkerd_secret_ca_certs" {
         "kind" = "Issuer"
         "name" = "linkerd-secret-self-signed"
       }
-      "secretTemplate" = {
-        "annotations" = {
-          "cert-manager.io/allow-direct-injection" = "true"
-        }
-      }
     }
   }
 }
@@ -217,16 +212,16 @@ resource "helm_release" "linkerd_control_plane" {
   }
 
   set {
-    name  = "proxyInjector.injectCaFromSecret"
-    value = "${local.namespace}/linkerd-secret-ca-tls"
+    name  = "proxyInjector.injectCaFrom"
+    value = "${local.namespace}/selfsigned-linkerd-ca"
   }
   set {
-    name  = "profileValidator.injectCaFromSecret"
-    value = "${local.namespace}/linkerd-secret-ca-tls"
+    name  = "profileValidator.injectCaFrom"
+    value = "${local.namespace}/selfsigned-linkerd-ca"
   }
   set {
-    name  = "policyValidator.injectCaFromSecret"
-    value = "${local.namespace}/linkerd-secret-ca-tls"
+    name  = "policyValidator.injectCaFrom"
+    value = "${local.namespace}/selfsigned-linkerd-ca"
   }
 
 
