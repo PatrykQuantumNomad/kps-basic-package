@@ -61,4 +61,17 @@ inputs = {
   cert_country      = "CA"
   cert_locality     = "Toronto"
   cert_province     = "Ontario"
+
+  # PKI
+  pki_key_type            = "ec"
+  pki_key_bits            = 256
+
+  ## root Cert
+  pki_ttl_seconds     = 25920000 # 60*60*24*365 300 days
+  pki_max_ttl_seconds = 31536000 # 60*60*24*365 365 days
+
+  ## database intermediate Cert
+  pki_database_int_ttl_seconds     = 2592000 # 60*60*24*30 30 days
+  pki_database_int_max_ttl_seconds = 5184000 # 60*60*24*60 60 days
+  pki_database_int_cert_role = "kubert-database-int-cert-backent-role"
 }
