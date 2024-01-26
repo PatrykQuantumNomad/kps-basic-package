@@ -115,17 +115,27 @@ variable "pki_max_ttl_seconds" {
   description = "Root PKI max time to live in seconds."
 }
 
-variable "pki_database_int_ttl_seconds" {
+variable "pki_database_ttl_seconds" {
   type        = number
   description = "Databases intermediate PKI time to live in seconds."
 }
 
-variable "pki_database_int_max_ttl_seconds" {
+variable "pki_database_max_ttl_seconds" {
   type        = number
   description = "Databases intermediate PKI max time to live in seconds."
 }
 
-variable "pki_database_int_cert_role" {
-  description = "Databases backend role name for PKI intermediate cert."
+variable "pki_database_key_type" {
+  type        = string
+  description = "Specifies the desired key type; must be rsa, ed25519 or ec."
+}
+
+variable "pki_database_key_bits" {
+  type        = string
+  description = "Specifies the number of bits to use. This must be changed to a valid value if the key_type is ec, e.g., 224, 256, 384 or 521."
+}
+
+variable "pki_database_sso_cert_role" {
+  description = "SSO databases backend role name for PKI intermediate cert."
   type        = string
 }
