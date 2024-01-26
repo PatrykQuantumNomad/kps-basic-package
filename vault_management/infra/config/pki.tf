@@ -100,7 +100,7 @@ resource "vault_pki_secret_backend_config_urls" "pki" {
 
 # manage the intermediate database issuer
 resource "vault_pki_secret_backend_issuer" "intermediate_database" {
-  backend     = vault_mount.pki_intermediate_linkerd.path
+  backend     = vault_mount.pki_intermediate_databases.path
   issuer_ref  = vault_pki_secret_backend_intermediate_set_signed.intermediate_database.imported_issuers[0]
   issuer_name = "kubert-intermediate-database-issuer"
 }
