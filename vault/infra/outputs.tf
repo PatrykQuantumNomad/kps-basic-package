@@ -34,6 +34,16 @@ output "vault_root_token_secret_name" {
   value       = var.vault_root_token_secret_name
 }
 
+output "vault_domain" {
+  value       = "${var.fullname_override}.${local.namespace}.svc.cluster.local"
+  description = "Vault domain in the cluster"
+}
+
+output "vault_active_domain" {
+  value       = "${var.fullname_override}-active.${local.namespace}.svc.cluster.local"
+  description = "Vault domain for the active service in the cluster"
+}
+
 output "vault_url" {
   value       = "https://${var.fullname_override}.${local.namespace}.svc.cluster.local:8200"
   description = "Vault URL in the cluster"
