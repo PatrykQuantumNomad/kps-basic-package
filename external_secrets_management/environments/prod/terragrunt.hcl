@@ -43,4 +43,17 @@ inputs = {
   # TF state for GKE management
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_gke_man_bucket_prefix = "gke/management/${local.environment}"
+
+  # Vault TF state config
+  data_vault_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_vault_bucket_prefix = "gke/security/vault/${local.environment}"
+
+  # Vault config TF state config
+  data_vault_config_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_vault_config_bucket_prefix = "gke/security/vault/${local.environment}/config"
+
+  vault_database_sso_tls_secret_name = "database-sso-tls"
+  vault_databs_sso_tls_ttl = "10d"
+
+  database_sso_service_name = "postgersql-sso"
 }
