@@ -7,7 +7,7 @@
 locals {
   namespace_sso = data.terraform_remote_state.gke_man.outputs.kubert_sso_namespace
   vault_sso_generator_name = "vault-database-sso-pki"
-  database_sso_service_name = data.terraform_remote_state.gke_man.outputs.pki_database_sso_service_name
+  database_sso_service_name = data.terraform_remote_state.vault_config.outputs.pki_database_sso_service_name
 }
 
 resource "kubernetes_manifest" "vault_pki_generator" {
