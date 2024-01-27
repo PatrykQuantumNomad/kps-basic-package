@@ -121,15 +121,18 @@ resource "vault_pki_secret_backend_role" "intermediate_database_sso_role" {
   key_usage        = ["DigitalSignature", "KeyAgreement", "KeyEncipherment"]
   allow_localhost             = true
   allow_bare_domains          = true
-  allow_subdomains            = false
+  allow_subdomains            = true
   allow_glob_domains          = false
   allow_any_name              = false
   enforce_hostnames           = false
   allow_ip_sans               = true
   allow_wildcard_certificates = true
   allowed_domains             = [
-    "*.${local.namespace_sso}.svc",
-    "*.${local.namespace_sso}.svc.cluster.local"
+      format("%s",var.pki_database_sso_service_name),
+      format("*.%s.%s.svc.cluster.local", var.pki_database_sso_service_name,local.namespace_sso),
+      format("%s.%s.svc.cluster.local", var.pki_database_sso_service_name,local.namespace_sso),
+      format("*.%s-hl.%s.svc.cluster.local", var.pki_database_sso_service_name,local.namespace_sso),
+      format("%s-hl.%s.svc.cluster.local", var.pki_database_sso_service_name,local.namespace_sso)
   ]
   server_flag                 = true
   client_flag                 = false
