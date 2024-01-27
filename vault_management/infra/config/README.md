@@ -19,6 +19,15 @@
 | kube\_auth\_token\_ttl | Time to live for Kube auth token in seconds. | `number` | n/a | yes |
 | kube\_vault\_auth\_role\_name | Generic Vault kubernetes auth role name | `string` | n/a | yes |
 | kv\_2\_path | Key/Value 2 path | `string` | n/a | yes |
+| pki\_database\_key\_bits | Specifies the number of bits to use. This must be changed to a valid value if the key\_type is ec, e.g., 224, 256, 384 or 521. | `string` | n/a | yes |
+| pki\_database\_key\_type | Specifies the desired key type; must be rsa, ed25519 or ec. | `string` | n/a | yes |
+| pki\_database\_max\_ttl\_seconds | Databases intermediate PKI max time to live in seconds. | `number` | n/a | yes |
+| pki\_database\_sso\_cert\_role | SSO databases backend role name for PKI intermediate cert. | `string` | n/a | yes |
+| pki\_database\_ttl\_seconds | Databases intermediate PKI time to live in seconds. | `number` | n/a | yes |
+| pki\_key\_bits | Specifies the number of bits to use. This must be changed to a valid value if the key\_type is ec, e.g., 224, 256, 384 or 521. | `string` | n/a | yes |
+| pki\_key\_type | Specifies the desired key type; must be rsa, ed25519 or ec. | `string` | n/a | yes |
+| pki\_max\_ttl\_seconds | Root PKI max time to live in seconds. | `number` | n/a | yes |
+| pki\_ttl\_seconds | Root PKI time to live in seconds. | `number` | n/a | yes |
 | project\_id | Project ID. | `string` | n/a | yes |
 | region | Project default region. | `string` | n/a | yes |
 
@@ -29,5 +38,6 @@
 | generic\_kubernetes\_vault\_auth\_role\_name | Name of Vault Kubernetes Auth role. |
 | vault\_kubernetes\_path | Vault Kubernetes auth mount path. |
 | vault\_kv\_2\_path | Vault Key/Value 2 path. |
+| vault\_pki\_database\_sso\_issuer\_role\_path | PKI Linkerd intermediate certificate issuer role path. |
 
 <!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->
