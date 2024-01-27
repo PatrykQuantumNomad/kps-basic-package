@@ -18,3 +18,13 @@ output "vault_kv_2_path" {
   value       = vault_mount.kv_v2.path
   description = "Vault Key/Value 2 path."
 }
+
+output "vault_pki_database_sso_issuer_role_path" {
+  value = "${vault_mount.pki_intermediate_databases.path}/issuer/${vault_pki_secret_backend_issuer.intermediate_database.issuer_ref}/issue/${vault_pki_secret_backend_role.intermediate_database_sso_role.name}"
+  description = "PKI Linkerd intermediate certificate issuer role path."
+}
+
+output "pki_database_sso_service_name" {
+  value = var.pki_database_sso_service_name
+  description = "Database SSO service name"
+}

@@ -25,3 +25,21 @@ data "terraform_remote_state" "gke_man" {
     prefix = var.data_gke_man_bucket_prefix
   }
 }
+
+# Retrieve Vault from TF state
+data "terraform_remote_state" "vault" {
+  backend = "gcs"
+  config = {
+    bucket = var.data_vault_bucket
+    prefix = var.data_vault_bucket_prefix
+  }
+}
+
+# Retrieve Vault config from TF state
+data "terraform_remote_state" "vault_config" {
+  backend = "gcs"
+  config = {
+    bucket = var.data_vault_config_bucket
+    prefix = var.data_vault_config_bucket_prefix
+  }
+}

@@ -49,9 +49,11 @@
 
 | Name | Description |
 |------|-------------|
+| vault\_active\_domain | Vault domain for the active service in the cluster |
 | vault\_cert\_namespace\_label\_selector\_key | Namespace label key used to replicate the Vault client certificate |
 | vault\_cert\_namespace\_label\_selector\_value | Namespace label value used to replicate the Vault client certificate |
 | vault\_client\_tls\_secret\_name | Vault Client TLS secret name. |
+| vault\_domain | Vault domain in the cluster |
 | vault\_injector\_namespace\_label\_selector\_key | Namespace lable key to allow Vault injector. |
 | vault\_injector\_namespace\_label\_selector\_value | Namespace lable value to allow Vault injector. |
 | vault\_internal\_ingress\_url | Vault URL for the internal load balancer. |

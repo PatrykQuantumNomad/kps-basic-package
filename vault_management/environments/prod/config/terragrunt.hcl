@@ -55,10 +55,29 @@ inputs = {
   # KV
   kv_2_path = "kv-v2"
 
-  # Common cert attributes
+
+  # PKI
+
+  ## Common cert attributes
   cert_ou           = "Kubert"
   cert_organization = "Translucent Computing Inc"
   cert_country      = "CA"
   cert_locality     = "Toronto"
   cert_province     = "Ontario"
+
+  ## root Cert
+  pki_key_type        = "ec"
+  pki_key_bits        = 256
+  pki_ttl_seconds     = 25920000 # 60*60*24*365 300 days
+  pki_max_ttl_seconds = 31536000 # 60*60*24*365 365 days
+
+  ## database intermediate Cert
+  pki_database_key_type        = "ec"
+  pki_database_key_bits        = "256"
+  pki_database_ttl_seconds     = 2592000 # 60*60*24*30 30 days
+  pki_database_max_ttl_seconds = 5184000 # 60*60*24*60 60 days
+
+  ## SSO Database Certs
+  pki_database_sso_cert_role    = "kubert-database-sso-cert-backend-role"
+  pki_database_sso_service_name = "postgresql-sso"
 }
