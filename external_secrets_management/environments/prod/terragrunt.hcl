@@ -54,6 +54,4 @@ inputs = {
 
   vault_database_sso_tls_secret_name = "database-sso-tls"
   vault_databs_sso_tls_ttl = "10d"
-
-  database_sso_service_name = "postgersql-sso"
 }

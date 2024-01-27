@@ -68,8 +68,3 @@ variable "vault_databs_sso_tls_ttl" {
   description = "The time after which this certificate will no longer be valid."
   type        = string
 }
-
-variable "database_sso_service_name" {
-  description = "The name of the PostgreSQL database service. Which is used for cert common name."
-  type        = string
-}

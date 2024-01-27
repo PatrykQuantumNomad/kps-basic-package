@@ -7,6 +7,7 @@
 locals {
   namespace_sso = data.terraform_remote_state.gke_man.outputs.kubert_sso_namespace
   vault_sso_generator_name = "vault-database-sso-pki"
+  database_sso_service_name = data.terraform_remote_state.gke_man.outputs.pki_database_sso_service_name
 }
 
 resource "kubernetes_manifest" "vault_pki_generator" {
@@ -21,13 +22,13 @@ resource "kubernetes_manifest" "vault_pki_generator" {
       "method" = "POST"
       "path" = data.terraform_remote_state.vault_config.outputs.vault_pki_linkerd_intermediate_issuer_role_path
       "parameters" = {
-        "common_name" = var.database_sso_service_name
+        "common_name" = local.database_sso_service_name
         "alt_name" = join(", ",[
-          format("%s",var.database_sso_service_name),
-          format("*.%s.%s.svc.cluster.local", var.database_sso_service_name,local.namespace_sso),
-          format("%s.%s.svc.cluster.local", var.database_sso_service_name,local.namespace_sso),
-          format("*.%s-hl.%s.svc.cluster.local", var.database_sso_service_name,local.namespace_sso),
-          format("%s-hl.%s.svc.cluster.local", var.database_sso_service_name,local.namespace_sso)
+          format("%s",local.database_sso_service_name),
+          format("*.%s.%s.svc.cluster.local", local.database_sso_service_name,local.namespace_sso),
+          format("%s.%s.svc.cluster.local", local.database_sso_service_name,local.namespace_sso),
+          format("*.%s-hl.%s.svc.cluster.local", local.database_sso_service_name,local.namespace_sso),
+          format("%s-hl.%s.svc.cluster.local", local.database_sso_service_name,local.namespace_sso)
         ])
         "format" = "pem"
         "private_key_format" = "pem"
