@@ -1,0 +1,32 @@
+reloader:
+  autoReloadAll: false
+  isArgoRollouts: false
+  isOpenshift: false
+  ignoreSecrets: false
+  ignoreConfigMaps: false
+  reloadOnCreate: false
+  syncAfterRestart: false
+  reloadStrategy: default
+  logFormat: "json"
+  watchGlobally: true
+  enableHA: true
+  readOnlyRootFileSystem: true
+  deployment:
+    replicas: 2
+    securityContext:
+      runAsNonRoot: true
+      runAsUser: 65534
+    containerSecurityContext:
+      capabilities:
+        drop:
+          - ALL
+      allowPrivilegeEscalation: false
+      readOnlyRootFilesystem: true
+  serviceMonitor:
+    enabled: false
+  podMonitor:
+    enabled: false
+  podDisruptionBudget:
+    enabled: false
+  netpol:
+    enabled: false
