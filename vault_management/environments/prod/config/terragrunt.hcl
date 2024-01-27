@@ -78,5 +78,6 @@ inputs = {
   pki_database_max_ttl_seconds = 5184000 # 60*60*24*60 60 days
 
   ## SSO Database Certs
-  pki_database_sso_cert_role = "kubert-database-sso-cert-backend-role"
+  pki_database_sso_cert_role    = "kubert-database-sso-cert-backend-role"
+  pki_database_sso_service_name = "postgresql-sso"
 }

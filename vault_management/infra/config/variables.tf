@@ -139,3 +139,8 @@ variable "pki_database_sso_cert_role" {
   description = "SSO databases backend role name for PKI intermediate cert."
   type        = string
 }
+
+variable "pki_database_sso_service_name" {
+  description = "SSO database service name used for cert allow domain."
+  type        = string
+}
