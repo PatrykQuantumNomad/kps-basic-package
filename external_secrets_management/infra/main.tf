@@ -23,7 +23,7 @@ resource "kubernetes_manifest" "vault_pki_generator" {
       "path" = data.terraform_remote_state.vault_config.outputs.vault_pki_database_sso_issuer_role_path
       "parameters" = {
         "common_name" = local.database_sso_service_name
-        "alt_name" = join(", ",[
+        "uri_sans" = join(", ",[
           format("%s",local.database_sso_service_name),
           format("*.%s.%s.svc.cluster.local", local.database_sso_service_name,local.namespace_sso),
           format("%s.%s.svc.cluster.local", local.database_sso_service_name,local.namespace_sso),
