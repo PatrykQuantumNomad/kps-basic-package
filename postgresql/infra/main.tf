@@ -16,7 +16,22 @@ resource "helm_release" "replicator" {
 
   # helm values
   values = [
-    yamlencode({resources=var.resources})
+    "${file("values.yaml")}",
+    yamlencode({primary={resources=var.primary_resources}})
   ]
+
+  set {
+    name = "fullnameOverride"
+    value = data.terraform_remote_state.vault_config.outputs.pki_database_sso_service_name
+  }
+
+  set {
+    name = "primary.storageClass"
+    value = data.terraform_remote_state.gke_man.outputs.storageclass_standard_retain_wait
+  }
+  set {
+    name = "primary.size"
+    value = var.primary_storage_size
+  }
 
 }

@@ -44,18 +44,28 @@ inputs = {
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_gke_man_bucket_prefix = "gke/management/${local.environment}"
 
+  # Vault TF state config
+  data_vault_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_vault_bucket_prefix = "gke/security/vault/${local.environment}"
+
+  # Vault config TF state config
+  data_vault_config_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_vault_config_bucket_prefix = "gke/security/vault/${local.environment}/config"
+
   chart_version = "13.4.1"
   chart_release_name = "postgresql"
 
-  resources = {
+  primary_resources = {
     requests = {
-      cpu    = "100m"
-      memory = "128Mi"
+      cpu    = "250m"
+      memory = "256Mi"
     }
     limits = {
-      cpu    = "100m"
-      memory = "128Mi"
+      cpu    = ""
+      memory = ""
     }
   }
+
+  primary_storage_size = "10Gi"
 
 }

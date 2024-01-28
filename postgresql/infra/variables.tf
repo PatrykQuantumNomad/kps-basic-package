@@ -39,6 +39,26 @@ variable "data_gke_man_bucket_prefix" {
   type        = string
 }
 
+variable "data_vault_bucket" {
+  description = "TF state GCS bucket for Vault deployment."
+  type        = string
+}
+
+variable "data_vault_bucket_prefix" {
+  description = "Folder for the GCS bucket for Vault deployment."
+  type        = string
+}
+
+variable "data_vault_config_bucket" {
+  description = "TF state GCS bucket for Vault configuration."
+  type        = string
+}
+
+variable "data_vault_config_bucket_prefix" {
+  description = "Folder for the GCS bucket for Vault configuration."
+  type        = string
+}
+
 variable "chart_version" {
   description = "Helm chart version to deploy."
   type        = string
@@ -49,7 +69,7 @@ variable "chart_release_name" {
   description = "Helm chart release name"
 }
 
-variable "resources" {
+variable "primary_resources" {
   type = object({
     requests = object({
       cpu    = string
@@ -61,4 +81,9 @@ variable "resources" {
     })
   })
   description = "Compute Resources required by the container. CPU/RAM requests/limits"
+}
+
+variable "primary_storage_size" {
+  description = "Size of the disk for the primary database."
+  type        = string
 }
