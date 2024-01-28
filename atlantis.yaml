@@ -48,3 +48,8 @@ projects:
   workflow: kube-deploy
   autoplan:
     when_modified: ["*.hcl", "../*.hcl", "../../infra/*.tf","../../infra/*.yaml"]
+- name: postgresql-prod
+  dir: postgresql/environments/prod
+  workflow: kube-deploy
+  autoplan:
+    when_modified: ["*.hcl", "../*.hcl", "../../infra/*.tf","../../infra/*.yaml"]

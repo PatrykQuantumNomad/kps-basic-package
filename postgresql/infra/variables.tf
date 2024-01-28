@@ -59,6 +59,16 @@ variable "data_vault_config_bucket_prefix" {
   type        = string
 }
 
+variable "data_external_secret_management_bucket" {
+  description = "TF state GCS bucket for External Secret management."
+  type        = string
+}
+
+variable "data_external_secret_management_bucket_prefix" {
+  description = "Folder for the GCS bucket for External Secret management."
+  type        = string
+}
+
 variable "chart_version" {
   description = "Helm chart version to deploy."
   type        = string
@@ -86,4 +96,39 @@ variable "primary_resources" {
 variable "primary_storage_size" {
   description = "Size of the disk for the primary database."
   type        = string
+}
+
+variable "tls_config" {
+  type = object({
+    tls_key = string
+    tls_crt = string
+    tls_ca  = string
+  })
+  description = "TLS file names in the TLS secret."
+}
+
+variable "audit_config" {
+  type = object({
+    logHostname       = bool
+    logConnections    = bool
+    logDisconnections = bool
+    clientMinMessages = string
+    logTimezone       = string
+  })
+  description = "Audit logs configuration."
+}
+
+variable "backup_config" {
+  type = object({
+    enabled     = bool
+    schedule    = string
+    timeZone    = string
+    storageSize = string
+  })
+  description = "Backup configuration."
+}
+
+variable "auth_config_temp_password" {
+  type        = string
+  description = "Temporary password for the postgres user."
 }

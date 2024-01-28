@@ -35,3 +35,12 @@ data "terraform_remote_state" "vault_config" {
     prefix = var.data_vault_config_bucket_prefix
   }
 }
+
+# Retrieve ES management from TF state
+data "terraform_remote_state" "es_man" {
+  backend = "gcs"
+  config = {
+    bucket = var.data_external_secret_management_bucket
+    prefix = var.data_external_secret_management_bucket_prefix
+  }
+}

@@ -52,6 +52,10 @@ inputs = {
   data_vault_config_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_vault_config_bucket_prefix = "gke/security/vault/${local.environment}/config"
 
+  # External Secret management TF state config
+  data_external_secret_management_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_external_secret_management_bucket_prefix = "gke/security/external_secrets/management//${local.environment}"
+
   chart_version = "13.4.1"
   chart_release_name = "postgresql"
 
@@ -67,5 +71,28 @@ inputs = {
   }
 
   primary_storage_size = "10Gi"
+
+  tls_config = {
+    tls_key = "tls.key"
+    tls_crt = "tls.crt"
+    tls_ca  = "ca.crt"
+  }
+
+  audit_config = {
+    logHostname       = true
+    logConnections    = true
+    logDisconnections = true
+    clientMinMessages = "log"
+    logTimezone       = "America/Toronto"
+  }
+
+  backup_config = {
+    enabled     = true
+    schedule    = "0 2 * * *" # Daily CronJob at 2:00 AM
+    timeZone    = "America/Toronto"
+    storageSize = "10Gi"
+  }
+
+  auth_config_temp_password = "temp_password"
 
 }
