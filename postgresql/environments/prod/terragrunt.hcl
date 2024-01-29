@@ -65,8 +65,8 @@ inputs = {
       memory = "256Mi"
     }
     limits = {
-      cpu    = null
-      memory = null
+      cpu    = "500m"
+      memory = "1024Mi"
     }
   }
 
