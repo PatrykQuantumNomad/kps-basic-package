@@ -118,16 +118,6 @@ variable "audit_config" {
   description = "Audit logs configuration."
 }
 
-variable "backup_config" {
-  type = object({
-    enabled     = bool
-    schedule    = string
-    timeZone    = string
-    storageSize = string
-  })
-  description = "Backup configuration."
-}
-
 variable "auth_config_temp_password" {
   type        = string
   description = "Temporary password for the postgres user."

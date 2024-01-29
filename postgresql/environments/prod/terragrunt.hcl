@@ -86,13 +86,6 @@ inputs = {
     logTimezone       = "America/Toronto"
   }
 
-  backup_config = {
-    enabled     = true
-    schedule    = "0 2 * * *" # Daily CronJob at 2:00 AM
-    timeZone    = "America/Toronto"
-    storageSize = "10Gi"
-  }
-
   auth_config_temp_password = "temp_password"
 
 }

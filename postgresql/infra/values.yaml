@@ -76,44 +76,11 @@ primary:
   persistence:
     enabled: true
     mountPath: /bitnami/postgresql
+    subPath: ""
     accessModes:
       - ReadWriteOnce
 backup:
-  cronjob:
-    concurrencyPolicy: Allow
-    failedJobsHistoryLimit: 1
-    successfulJobsHistoryLimit: 3
-    startingDeadlineSeconds: ""
-    ttlSecondsAfterFinished: ""
-    restartPolicy: OnFailure
-    podSecurityContext:
-      enabled: true
-      fsGroupChangePolicy: Always
-      sysctls: []
-      supplementalGroups: []
-      fsGroup: 1001
-    containerSecurityContext:
-      enabled: true
-      seLinuxOptions: {}
-      runAsUser: 1001
-      runAsNonRoot: true
-      privileged: false
-      readOnlyRootFilesystem: false
-      allowPrivilegeEscalation: false
-      capabilities:
-        drop: ["ALL"]
-      seccompProfile:
-        type: "RuntimeDefault"
-    command:
-      - /bin/sh
-      - -c
-      - "pg_dumpall --clean --if-exists --load-via-partition-root --quote-all-identifiers --no-password --file=${PGDUMP_DIR}/pg_dumpall-$(date '+%Y-%m-%d-%H-%M').pgdump"
-    labels: {}
-    annotations: {}
-    storage:
-      accessModes:
-      - ReadWriteOnce
-      mountPath: /backup/pgdump
+  enabled: false
 volumePermissions:
   enabled: true
 networkPolicy:

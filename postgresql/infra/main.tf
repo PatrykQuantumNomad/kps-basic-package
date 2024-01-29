@@ -89,28 +89,6 @@ resource "helm_release" "postgresql" {
     value =  var.audit_config.logTimezone
   }
 
-  # Backup
-  set {
-    name  = "backup.enabled"
-    value = var.backup_config.enabled
-  }
-  set {
-    name  = "backup.cronjob.schedule"
-    value = var.backup_config.schedule
-  }
-  set {
-    name  = "backup.cronjob.timeZone"
-    value = var.backup_config.timeZone
-  }
-  set {
-    name  = "backup.cronjob.storage.storageClass"
-    value = data.terraform_remote_state.gke_man.outputs.storageclass_standard_retain_immediate
-  }
-  set {
-    name  = "backup.cronjob.storage.size"
-    value = var.backup_config.storageSize
-  }
-
   # Auth
   set {
     name  = "auth.postgresPassword"
