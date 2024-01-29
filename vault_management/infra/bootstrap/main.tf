@@ -9,14 +9,14 @@ locals {
   vault_terraform_script_config_map_name = "create-terraform-user-script"
   vault_terraform_script_name   = "create_terraform_user.sh"
   certs_path                    = "/certs"
-  vault_polcies_config_map_name = "vault-policies"
+  vault_polices_config_map_name = "vault-policies"
   admin_policy                  = "admin_policy"
   password_policy               = "password_policy"
   policies_path                 = "/policies"
 }
 
-# Create config map to store the terrafrom create user scripts
-resource "kubernetes_config_map" "terrafrom_user_create_script" {
+# Create config map to store the terraform create user scripts
+resource "kubernetes_config_map" "terraform_user_create_script" {
   metadata {
     name      = local.vault_terraform_script_config_map_name
     namespace = local.namespace
@@ -35,7 +35,7 @@ resource "kubernetes_config_map" "terrafrom_user_create_script" {
         admin_policy_path              = "${local.policies_path}/${local.admin_policy}"
         password_policy_path           = "${local.policies_path}/${local.password_policy}"
         terraform_user_secret_name     = var.terraform_user_secret_name
-        terraform_password_secert_name = var.terraform_password_secret_name
+        terraform_password_secret_name = var.terraform_password_secret_name
       })
   }
 }
@@ -44,7 +44,7 @@ resource "kubernetes_config_map" "terrafrom_user_create_script" {
 # create config map to store policies
 resource "kubernetes_config_map" "vault_policies" {
   metadata {
-    name      = local.vault_polcies_config_map_name
+    name      = local.vault_polices_config_map_name
     namespace = local.namespace
   }
   data = {
@@ -102,7 +102,7 @@ resource "kubernetes_job" "create_terraform_user" {
         volume {
           name = "policies"
           config_map {
-            name = local.vault_polcies_config_map_name
+            name = local.vault_polices_config_map_name
           }
         }
         restart_policy = "Never"

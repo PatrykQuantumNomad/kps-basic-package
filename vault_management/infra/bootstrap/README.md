@@ -25,8 +25,5 @@
 | Name | Description |
 |------|-------------|
 | password\_policy | Vault password policy. |
-| terraform\_user | Vault terrafrom user. |
-| terraform\_user\_sm | Vault terraform user secret manager name. |
-| terrafrom\_user\_password\_sm | Vault terraform user password secret manager name. |
 
 <!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->
