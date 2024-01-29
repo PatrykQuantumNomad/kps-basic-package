@@ -17,8 +17,8 @@ primary:
 EOF
 }
 
-# Deploy replicator chart
-resource "helm_release" "replicator" {
+# Deploy PostgreSQL chart
+resource "helm_release" "postgresql" {
   repository       = "oci://registry-1.docker.io/bitnamicharts"
   chart            = "postgresql"
 
