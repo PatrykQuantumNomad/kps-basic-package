@@ -6,6 +6,7 @@
 
 locals {
   namespace_sso = data.terraform_remote_state.gke_man.outputs.kubert_sso_namespace
+  namespace_security = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
   vault_sso_generator_name = "vault-database-sso-pki"
   database_sso_service_name = data.terraform_remote_state.vault_config.outputs.pki_database_sso_service_name
 }
@@ -32,7 +33,7 @@ resource "kubernetes_manifest" "vault_pki_generator" {
         ])
         "format" = "pem"
         "private_key_format" = "pem"
-        "ttl" = var.vault_databs_sso_tls_ttl
+        "ttl" = var.vault_database_sso_tls_ttl
       }
       "provider" = {
         "server" = data.terraform_remote_state.vault.outputs.vault_url
@@ -76,6 +77,12 @@ resource "kubernetes_manifest" "vault_pki_external_secret" {
         "name" = var.vault_database_sso_tls_secret_name
         "template" = {
           "type" = "kubernetes.io/tls"
+          "metadata" = {
+            "annotations" = {
+              "replicator.v1.mittwald.de/replication-allowed" = "true"
+              "replicator.v1.mittwald.de/replicate-to" = "${local.namespace_security}"
+            }
+          }
           "data" = {
             "tls.crt" = "{{ .certificate }}"
             "tls.key" = "{{ .private_key }}"
