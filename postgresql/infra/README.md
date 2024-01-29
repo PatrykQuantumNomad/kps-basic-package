@@ -5,7 +5,6 @@
 |------|-------------|------|---------|:--------:|
 | audit\_config | Audit logs configuration. | <pre>object({<br>    logHostname       = bool<br>    logConnections    = bool<br>    logDisconnections = bool<br>    clientMinMessages = string<br>    logTimezone       = string<br>  })</pre> | n/a | yes |
 | auth\_config\_temp\_password | Temporary password for the postgres user. | `string` | n/a | yes |
-| backup\_config | Backup configuration. | <pre>object({<br>    enabled     = bool<br>    schedule    = string<br>    timeZone    = string<br>    storageSize = string<br>  })</pre> | n/a | yes |
 | chart\_release\_name | Helm chart release name | `string` | n/a | yes |
 | chart\_version | Helm chart version to deploy. | `string` | n/a | yes |
 | cluster\_location | Cluster zone or region. | `string` | n/a | yes |
