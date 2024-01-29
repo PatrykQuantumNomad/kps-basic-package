@@ -64,7 +64,7 @@ variable "vault_database_sso_tls_secret_name" {
   type        = string
 }
 
-variable "vault_databs_sso_tls_ttl" {
+variable "vault_database_sso_tls_ttl" {
   description = "The time after which this certificate will no longer be valid."
   type        = string
 }
