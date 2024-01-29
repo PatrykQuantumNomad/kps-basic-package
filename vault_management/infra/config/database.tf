@@ -1,0 +1,65 @@
+/**
+ * Database resources for Vault config.
+ *
+ * Copyright 2024 Translucent Computing Inc.
+ */
+
+# Enable Database SSO secrets engine
+resource "vault_mount" "db" {
+  type        = "database"
+  path        = var.database_sso_path
+  description = "Database sso secrets engine."
+}
+
+# Creates a Database Secret Backend connection in Vault.
+resource "vault_database_secret_backend_connection" "postgres_sso" {
+  backend       = vault_mount.database_sso_path.path
+  name          = "postgres_sso"
+  allowed_roles = [var.database_sso_role_name, var.database_sso_keycloak_static_role]
+
+  postgresql {
+    connection_url = "postgres://username:password@host:port/database"
+    max_open_connections = 100
+    max_idle_connections = 10
+    max_connection_lifetime = 0
+    disable_escaping = true
+    username = "postgres"
+    password = "temp_password"
+  }
+}
+
+# create a role to manage dynamic credentials
+resource "vault_database_secret_backend_role" "postgresql_sso" {
+  backend    = vault_mount.database_sso_path.path
+  name       = var.database_sso_role_name
+  db_name    = vault_database_secret_backend_connection.postgres_sso.name
+  creation_statements = [
+    "CREATE ROLE \"{{name}}\" WITH LOGIN ENCRYPTED PASSWORD '{{password}}' VALID UNTIL '{{expiration}}'",
+    "GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO \"{{name}}\"",
+    "GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO \"{{name}}\"",
+    "GRANT ALL PRIVILEGES ON ALL FUNCTIONS IN SCHEMA public TO \"{{name}}\""
+  ]
+  revocation_statements = [
+    "ALTER ROLE \"{{name}}\" NOLOGIN"
+  ]
+  renew_statements = [
+    "ALTER ROLE \"{{name}}\" VALID UNTIL '{{expiration}}'"
+  ]
+  default_ttl = var.database_sso_role_default_ttl
+  max_ttl     = var.database_sso_role_max_ttl
+  credential_config = {
+    password = {
+      password_policy = var.
+    }
+  }
+}
+
+# create a role to manage static credentials for keycloak database user
+resource "vault_database_secret_backend_static_role" "postgresql_sso_keycloak" {
+  backend             = vault_mount.database_sso_path.path
+  name                = var.database_sso_keycloak_static_role
+  db_name             = vault_database_secret_backend_connection.postgres_sso.name
+  username            = data.terraform_remote_state.postgres-management.outputs.keycloak_database_username
+  rotation_period     = var.database_sso_static_role_rotation_period
+  rotation_statements = ["ALTER USER \"{{name}}\" WITH PASSWORD '{{password}}';"]
+}

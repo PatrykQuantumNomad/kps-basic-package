@@ -144,3 +144,39 @@ variable "pki_database_sso_service_name" {
   description = "SSO database service name used for cert allow domain."
   type        = string
 }
+
+variable "database_sso_path" {
+  description = "Vault SSO database mount path."
+  type        = string
+}
+
+variable "database_sso_role_name" {
+  description = "Vault SSO database role name."
+  type        = string
+}
+
+variable "database_sso_keycloak_static_role" {
+  description = "Name of the Keycloak static role"
+  type        = string
+}
+
+
+variable "database_sso_role_default_ttl" {
+  type        = number
+  description = "PostgreSQL dynamic role time to live."
+}
+
+variable "database_sso_role_max_ttl" {
+  type        = number
+  description = "PostgreSQL dynamic role max time to live."
+}
+
+variable "database_sso_static_role_rotation_period" {
+  type        = number
+  description = "PostgreSQL keycloak static role rotation period."
+}
+
+variable "password_policy" {
+  description = "Vault password policy."
+  type        = string
+}
