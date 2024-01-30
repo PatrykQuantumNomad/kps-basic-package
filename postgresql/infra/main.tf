@@ -19,8 +19,8 @@ EOF
   primary_pg_hba_configuration = <<EOF
 primary:
   pgHbaConfiguration: |-
-    hostssl     all             all             0.0.0.0/0               cert
-    hostssl     all             all             ::/0                    cert
+    hostssl     all             all             0.0.0.0/0               md5
+    hostssl     all             all             ::/0                    md5
     local    all             all                                     md5
 EOF
 }

@@ -31,6 +31,7 @@ resource "kubernetes_manifest" "vault_pki_generator" {
           format("*.%s-hl.%s.svc.cluster.local", local.database_sso_service_name,local.namespace_sso),
           format("%s-hl.%s.svc.cluster.local", local.database_sso_service_name,local.namespace_sso)
         ])
+        "ip_sans" = "127.0.0.1"
         "format" = "pem"
         "private_key_format" = "pem"
         "ttl" = var.vault_database_sso_tls_ttl
