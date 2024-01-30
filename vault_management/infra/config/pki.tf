@@ -135,5 +135,5 @@ resource "vault_pki_secret_backend_role" "intermediate_database_sso_role" {
       format("%s-hl.%s.svc.cluster.local", var.pki_database_sso_service_name,local.namespace_sso)
   ]
   server_flag                 = true
-  client_flag                 = false
+  client_flag                 = true
 }
