@@ -39,7 +39,7 @@ resource "helm_release" "postgresql" {
   values = [
     "${file("values.yaml")}",
     local.extra_env_vars,
-    #local.primary_pg_hba_configuration,
+    local.primary_pg_hba_configuration,
     yamlencode({primary={resources=var.primary_resources}})
   ]
 
