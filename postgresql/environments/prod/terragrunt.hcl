@@ -88,4 +88,5 @@ inputs = {
 
   auth_config_temp_password = "temp_password"
 
+  database_name = "keycloak"
 }
