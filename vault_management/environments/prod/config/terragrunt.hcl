@@ -52,6 +52,10 @@ inputs = {
   data_postgresql_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_postgresql_bucket_prefix = "gke/security/postgresql/${local.environment}"
 
+  # Vault bootstrap config TF state config
+  data_vault_bootstrap_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_vault_bootstrap_bucket_prefix = "gke/security/vault/${local.environment}/bootstrap"
+
   # Kube Auth
   kube_vault_auth_role_name = "pods"
   kube_auth_token_ttl = 7200 # Set it to 2h
@@ -92,5 +96,5 @@ inputs = {
   database_sso_role_default_ttl = 172800 # 60*60*48 2 days
   database_sso_role_max_ttl     = 604800 # 60*60*24*7 7 days
   password_policy = "kps-password-policy"
-  database_sso_static_role_rotation_period =
+  database_sso_static_role_rotation_period = 86400 # 60*60*24 every 24h
 }

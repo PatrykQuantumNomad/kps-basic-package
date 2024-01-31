@@ -45,3 +45,12 @@ data "terraform_remote_state" "postgresql" {
     prefix = var.data_postgresql_bucket_prefix
   }
 }
+
+# Retrieve Vault bootstrap from TF state
+data "terraform_remote_state" "vault_bootstrap" {
+  backend = "gcs"
+  config = {
+    bucket = var.data_vault_bootstrap_bucket
+    prefix = var.data_vault_bootstrap_bucket_prefix
+  }
+}

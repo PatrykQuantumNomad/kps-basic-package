@@ -34,6 +34,8 @@ variable "cluster_location" {
   type        = string
 }
 
+# TF data sources
+
 variable "data_gke_man_bucket" {
   description = "TF state GCS bucket for GKE management."
   type        = string
@@ -63,6 +65,17 @@ variable "data_postgresql_bucket_prefix" {
   description = "Folder for the GCS bucket for PostgreSQL deployment."
   type        = string
 }
+
+variable "data_vault_bootstrap_bucket" {
+  description = "TF state GCS bucket for Vault bootstrap config."
+  type        = string
+}
+
+variable "data_vault_bootstrap_bucket_prefix" {
+  description = "Folder for the GCS bucket for Vault bootstrap config."
+  type        = string
+}
+
 
 # Auth
 

@@ -7,6 +7,8 @@
 locals {
   database_host = format("%s.%s.svc.cluster.local", var.pki_database_sso_service_name,local.namespace_sso)
   database_name = data.terraform_remote_state.postgresql.outputs.database_name
+  database_sso_secret_mount_path = data.terraform_remote_state.vault.outputs.vault_mount_path_database_sso_secret
+  password_policy = data.terraform_remote_state.vault_bootstrap.outputs.password_policy
 }
 
 
@@ -24,7 +26,7 @@ resource "vault_database_secret_backend_connection" "postgres_sso" {
   allowed_roles = [var.database_sso_role_name, var.database_sso_keycloak_static_role]
 
   postgresql {
-    connection_url = "postgres://{{username}}:{{password}}@${local.database_host}:5432/${local.database_name}?sslmode=verify-full&sslrootcert=/vault/secrets/ca.crt&sslcert=/vault/secrets/tls.crt&sslkey=/vault/secrets/tls.key"
+    connection_url = "postgres://{{username}}:{{password}}@${local.database_host}:5432/${local.database_name}?sslmode=verify-full&sslrootcert=${local.database_sso_secret_mount_path}/ca.crt&sslcert=${local.database_sso_secret_mount_path}/tls.crt&sslkey=${local.database_sso_secret_mount_path}/tls.key"
     max_open_connections = 100
     max_idle_connections = 10
     max_connection_lifetime = 0
@@ -53,9 +55,10 @@ resource "vault_database_secret_backend_role" "postgresql_sso" {
   ]
   default_ttl = var.database_sso_role_default_ttl
   max_ttl     = var.database_sso_role_max_ttl
+  credential_type = "password"
   credential_config = {
     password = {
-      password_policy = var.
+      password_policy = local.password_policy
     }
   }
 }
