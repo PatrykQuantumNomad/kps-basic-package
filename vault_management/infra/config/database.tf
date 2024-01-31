@@ -4,6 +4,12 @@
  * Copyright 2024 Translucent Computing Inc.
  */
 
+locals {
+  database_host = format("%s.%s.svc.cluster.local", var.pki_database_sso_service_name,local.namespace_sso)
+  database_name = data.terraform_remote_state.postgresql.outputs.database_name
+}
+
+
 # Enable Database SSO secrets engine
 resource "vault_mount" "db" {
   type        = "database"
@@ -14,11 +20,11 @@ resource "vault_mount" "db" {
 # Creates a Database Secret Backend connection in Vault.
 resource "vault_database_secret_backend_connection" "postgres_sso" {
   backend       = vault_mount.database_sso_path.path
-  name          = "postgres_sso"
+  name          = "postgres-sso"
   allowed_roles = [var.database_sso_role_name, var.database_sso_keycloak_static_role]
 
   postgresql {
-    connection_url = "postgres://username:password@host:port/database"
+    connection_url = "postgres://{{username}}:{{password}}@${local.database_host}:5432/${local.database_name}?sslmode=verify-full&sslrootcert=/vault/secrets/ca.crt&sslcert=/vault/secrets/tls.crt&sslkey=/vault/secrets/tls.key"
     max_open_connections = 100
     max_idle_connections = 10
     max_connection_lifetime = 0

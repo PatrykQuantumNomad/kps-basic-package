@@ -46,7 +46,11 @@ inputs = {
 
   # Vault TF state config
   data_vault_bucket          = "tc-tekstack-kps-terraform-state-bucket"
-  data_vault_bucket_prefix = "gke/security/vault/${local.environment}"
+  data_vault_bucket_prefix   = "gke/security/vault/${local.environment}"
+
+  # PostgreSQL TF state config
+  data_postgresql_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_postgresql_bucket_prefix = "gke/security/postgresql/${local.environment}"
 
   # Kube Auth
   kube_vault_auth_role_name = "pods"

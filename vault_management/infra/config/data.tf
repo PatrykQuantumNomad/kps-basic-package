@@ -36,3 +36,12 @@ data "terraform_remote_state" "vault" {
     prefix = var.data_vault_bucket_prefix
   }
 }
+
+# Retrieve PostgreSQL from TF state
+data "terraform_remote_state" "postgresql" {
+  backend = "gcs"
+  config = {
+    bucket = var.data_postgresql_bucket
+    prefix = var.data_postgresql_bucket_prefix
+  }
+}

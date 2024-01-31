@@ -54,6 +54,18 @@ variable "data_vault_bucket_prefix" {
   type        = string
 }
 
+variable "data_postgresql_bucket" {
+  description = "TF state GCS bucket for PostgreSQL deployment."
+  type        = string
+}
+
+variable "data_postgresql_bucket_prefix" {
+  description = "Folder for the GCS bucket for PostgreSQL deployment."
+  type        = string
+}
+
+# Auth
+
 variable "kube_vault_auth_role_name" {
   type        = string
   description = "Generic Vault kubernetes auth role name"
@@ -145,6 +157,8 @@ variable "pki_database_sso_service_name" {
   type        = string
 }
 
+# Database Config
+
 variable "database_sso_path" {
   description = "Vault SSO database mount path."
   type        = string
@@ -159,7 +173,6 @@ variable "database_sso_keycloak_static_role" {
   description = "Name of the Keycloak static role"
   type        = string
 }
-
 
 variable "database_sso_role_default_ttl" {
   type        = number
