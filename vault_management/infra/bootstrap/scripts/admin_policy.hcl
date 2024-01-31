@@ -20,7 +20,7 @@ path "sys/auth"
 }
 # Allow creating tokens
 path "auth/token/create" {
-   capabilities = ["create", "read", "update", "delete", "list", "sudo"]
+  capabilities = ["create", "read", "update", "delete", "list", "sudo"]
 }
 # List existing policies
 path "sys/policies/acl"
@@ -47,10 +47,17 @@ path "sys/mounts/*"
 {
   capabilities = ["create", "read", "update", "delete", "list", "sudo"]
 }
-# List existing secret engines.
+path "sys/remount/*"
+{
+  capabilities = ["create", "read", "update", "delete", "list", "sudo"]
+}
 path "sys/mounts"
 {
-  capabilities = ["read"]
+  capabilities = ["read",""update""]
+}
+path "sys/remount"
+{
+  capabilities = ["read",""update""]
 }
 # Read health checks
 path "sys/health"
