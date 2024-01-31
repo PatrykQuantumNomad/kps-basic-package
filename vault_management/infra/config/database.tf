@@ -9,6 +9,7 @@ locals {
   database_name = data.terraform_remote_state.postgresql.outputs.database_name
   database_sso_secret_mount_path = data.terraform_remote_state.vault.outputs.vault_mount_path_database_sso_secret
   password_policy = data.terraform_remote_state.vault_bootstrap.outputs.password_policy
+  database_sso_keycloak_username = "keycloak"
 }
 
 
@@ -57,9 +58,7 @@ resource "vault_database_secret_backend_role" "postgresql_sso" {
   max_ttl     = var.database_sso_role_max_ttl
   credential_type = "password"
   credential_config = {
-    password = {
-      password_policy = local.password_policy
-    }
+    password_policy = local.password_policy
   }
 }
 
@@ -68,7 +67,7 @@ resource "vault_database_secret_backend_static_role" "postgresql_sso_keycloak" {
   backend             = vault_mount.database_sso.path
   name                = var.database_sso_keycloak_static_role
   db_name             = vault_database_secret_backend_connection.postgres_sso.name
-  username            = data.terraform_remote_state.postgres-management.outputs.keycloak_database_username
+  username            = local.database_sso_keycloak_username
   rotation_period     = var.database_sso_static_role_rotation_period
   rotation_statements = ["ALTER USER \"{{name}}\" WITH PASSWORD '{{password}}';"]
 }
