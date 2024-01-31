@@ -1,7 +1,7 @@
 /**
  * Main resources for postgresql deployment.
  *
- * Copyright 2023 Translucent Computing Inc.
+ * Copyright 2024 Translucent Computing Inc.
  */
 
 locals {
@@ -9,11 +9,19 @@ locals {
 
   service_name = data.terraform_remote_state.vault_config.outputs.pki_database_sso_service_name
 
-  primary_configuration = <<EOF
+  extra_env_vars = <<EOF
 primary:
-  name: primary
-  configuration: |-
-    timezone=${var.audit_config.logTimezone}
+  extraEnvVars:
+    - name: POSTGRESQL_TIMEZONE
+      value: "${var.audit_config.logTimezone}"
+EOF
+
+  primary_pg_hba_configuration = <<EOF
+primary:
+  pgHbaConfiguration: |-
+    hostssl     all             all             0.0.0.0/0               md5
+    hostssl     all             all             ::/0                    md5
+    local    all             all                                     md5
 EOF
 }
 
@@ -30,7 +38,8 @@ resource "helm_release" "postgresql" {
   # helm values
   values = [
     "${file("values.yaml")}",
-    local.primary_configuration,
+    local.extra_env_vars,
+    local.primary_pg_hba_configuration,
     yamlencode({primary={resources=var.primary_resources}})
   ]
 
@@ -94,5 +103,8 @@ resource "helm_release" "postgresql" {
     name  = "auth.postgresPassword"
     value = var.auth_config_temp_password
   }
-
+  set {
+    name  = "auth.database"
+    value = var.database_name
+  }
 }

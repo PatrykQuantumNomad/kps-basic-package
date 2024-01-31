@@ -17,6 +17,7 @@
 | data\_vault\_bucket\_prefix | Folder for the GCS bucket for Vault deployment. | `string` | n/a | yes |
 | data\_vault\_config\_bucket | TF state GCS bucket for Vault configuration. | `string` | n/a | yes |
 | data\_vault\_config\_bucket\_prefix | Folder for the GCS bucket for Vault configuration. | `string` | n/a | yes |
+| database\_name | The name of the database that will be created with helm install. | `string` | n/a | yes |
 | environment | The deployment environment. | `string` | n/a | yes |
 | impersonate\_account | The service account that TF used for Google provider. | `string` | n/a | yes |
 | primary\_resources | Compute Resources required by the container. CPU/RAM requests/limits | <pre>object({<br>    requests = object({<br>      cpu    = string<br>      memory = string<br>    })<br>    limits = object({<br>      cpu    = string<br>      memory = string<br>    })<br>  })</pre> | n/a | yes |
@@ -26,6 +27,9 @@
 
 ## Outputs
 
-No outputs.
+| Name | Description |
+|------|-------------|
+| database\_name | Name of the SSO database. |
+| temp\_password | Temporary root password for postgresql. |
 
 <!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->
