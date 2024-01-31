@@ -90,7 +90,7 @@ inputs = {
   pki_database_sso_service_name = "postgresql-sso"
 
   # Database config
-  database_sso_path = "database-sso"
+  database_path = "database"
   database_sso_role_name = "database-sso-role"
   database_sso_keycloak_static_role = "database-sso-keycloak-static-role"
   database_sso_role_default_ttl = 172800 # 60*60*48 2 days

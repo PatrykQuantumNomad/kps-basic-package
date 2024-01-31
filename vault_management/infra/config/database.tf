@@ -16,7 +16,7 @@ locals {
 # Enable Database SSO secrets engine
 resource "vault_mount" "database_sso" {
   type        = "database"
-  path        = var.database_sso_path
+  path        = var.database_path
   description = "Database sso secrets engine."
 }
 

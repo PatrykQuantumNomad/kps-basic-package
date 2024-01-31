@@ -172,8 +172,8 @@ variable "pki_database_sso_service_name" {
 
 # Database Config
 
-variable "database_sso_path" {
-  description = "Vault SSO database mount path."
+variable "database_path" {
+  description = "Vault database mount path."
   type        = string
 }
 
