@@ -47,6 +47,7 @@
 
 | Name | Description |
 |------|-------------|
+| database\_sso\_keycloak\_username | Database SSO Keycloak username |
 | generic\_kubernetes\_vault\_auth\_role\_name | Name of Vault Kubernetes Auth role. |
 | pki\_database\_sso\_service\_name | Database SSO service name |
 | vault\_kubernetes\_path | Vault Kubernetes auth mount path. |
