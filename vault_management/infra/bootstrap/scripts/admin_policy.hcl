@@ -53,11 +53,11 @@ path "sys/remount/*"
 }
 path "sys/mounts"
 {
-  capabilities = ["read",""update""]
+  capabilities = ["read","update", "sudo"]
 }
 path "sys/remount"
 {
-  capabilities = ["read",""update""]
+  capabilities = ["read","update", "sudo"]
 }
 # Read health checks
 path "sys/health"
