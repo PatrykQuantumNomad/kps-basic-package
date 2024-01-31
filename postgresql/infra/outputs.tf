@@ -6,10 +6,15 @@
 
 output "temp_password" {
   description = "Temporary root password for postgresql."
-  value       = var.auth_config_temp_password
+  value       = var.auth_config.postgresPassword
 }
 
 output "database_name" {
-  description = "Name of the SSO database."
-  value       = var.database_name
+  description = "Name of the Keycloak database."
+  value       = var.auth_config.database
+}
+
+output "database_username" {
+  description = "Name of the Keycloak user in the Keycloak database."
+  value       = var.auth_config.username
 }

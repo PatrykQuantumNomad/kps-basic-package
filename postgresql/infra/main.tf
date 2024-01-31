@@ -101,10 +101,18 @@ resource "helm_release" "postgresql" {
   # Auth
   set {
     name  = "auth.postgresPassword"
-    value = var.auth_config_temp_password
+    value = var.auth_config.postgresPassword
   }
   set {
     name  = "auth.database"
-    value = var.database_name
+    value = var.auth_config.database
+  }
+  set {
+    name  = "auth.username"
+    value = var.auth_config.username
+  }
+  set {
+    name  = "auth.password"
+    value = var.auth_config.password
   }
 }

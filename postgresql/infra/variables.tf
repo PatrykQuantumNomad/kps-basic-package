@@ -118,12 +118,12 @@ variable "audit_config" {
   description = "Audit logs configuration."
 }
 
-variable "auth_config_temp_password" {
-  type        = string
-  description = "Temporary password for the postgres user."
-}
-
-variable "database_name" {
-  description = "The name of the database that will be created with helm install."
-  type        = string
+variable "auth_config" {
+  type = object({
+    postgresPassword = string
+    username = string
+    password = string
+    database = string
+  })
+  description = "Initial database configuration."
 }

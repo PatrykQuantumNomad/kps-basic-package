@@ -86,7 +86,10 @@ inputs = {
     logTimezone       = "America/Toronto"
   }
 
-  auth_config_temp_password = "temp_password"
-
-  database_name = "keycloak"
+  auth_config = {
+    postgresPassword = "temp_password" # temp root password only used to deploy the database server
+    database = "keycloak"
+    username = "keycloak"
+    password = "keycloak_temp" # temp keycloak user password for the keycloak database, only used during deployment
+  }
 }
