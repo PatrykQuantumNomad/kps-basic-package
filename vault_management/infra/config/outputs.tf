@@ -28,3 +28,8 @@ output "pki_database_sso_service_name" {
   value = var.pki_database_sso_service_name
   description = "Database SSO service name"
 }
+
+# output "database_sso_keycloak_username" {
+#   value = local.database_sso_keycloak_username
+#   description = "Database SSO Keycloak username"
+# }

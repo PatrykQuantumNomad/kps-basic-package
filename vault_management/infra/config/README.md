@@ -12,13 +12,24 @@
 | cluster\_name | Cluster name. | `string` | n/a | yes |
 | data\_gke\_man\_bucket | TF state GCS bucket for GKE management. | `string` | n/a | yes |
 | data\_gke\_man\_bucket\_prefix | Folder for the GCS bucket for GKE management. | `string` | n/a | yes |
+| data\_postgresql\_bucket | TF state GCS bucket for PostgreSQL deployment. | `string` | n/a | yes |
+| data\_postgresql\_bucket\_prefix | Folder for the GCS bucket for PostgreSQL deployment. | `string` | n/a | yes |
+| data\_vault\_bootstrap\_bucket | TF state GCS bucket for Vault bootstrap config. | `string` | n/a | yes |
+| data\_vault\_bootstrap\_bucket\_prefix | Folder for the GCS bucket for Vault bootstrap config. | `string` | n/a | yes |
 | data\_vault\_bucket | TF state GCS bucket for Vault deployment. | `string` | n/a | yes |
 | data\_vault\_bucket\_prefix | Folder for the GCS bucket for Vault deployment. | `string` | n/a | yes |
+| database\_path | Vault database mount path. | `string` | n/a | yes |
+| database\_sso\_keycloak\_static\_role | Name of the Keycloak static role | `string` | n/a | yes |
+| database\_sso\_role\_default\_ttl | PostgreSQL dynamic role time to live. | `number` | n/a | yes |
+| database\_sso\_role\_max\_ttl | PostgreSQL dynamic role max time to live. | `number` | n/a | yes |
+| database\_sso\_role\_name | Vault SSO database role name. | `string` | n/a | yes |
+| database\_sso\_static\_role\_rotation\_period | PostgreSQL keycloak static role rotation period. | `number` | n/a | yes |
 | environment | The deployment environment. | `string` | n/a | yes |
 | impersonate\_account | The service account that TF used for Google provider. | `string` | n/a | yes |
 | kube\_auth\_token\_ttl | Time to live for Kube auth token in seconds. | `number` | n/a | yes |
 | kube\_vault\_auth\_role\_name | Generic Vault kubernetes auth role name | `string` | n/a | yes |
 | kv\_2\_path | Key/Value 2 path | `string` | n/a | yes |
+| password\_policy | Vault password policy. | `string` | n/a | yes |
 | pki\_database\_key\_bits | Specifies the number of bits to use. This must be changed to a valid value if the key\_type is ec, e.g., 224, 256, 384 or 521. | `string` | n/a | yes |
 | pki\_database\_key\_type | Specifies the desired key type; must be rsa, ed25519 or ec. | `string` | n/a | yes |
 | pki\_database\_max\_ttl\_seconds | Databases intermediate PKI max time to live in seconds. | `number` | n/a | yes |
@@ -36,6 +47,7 @@
 
 | Name | Description |
 |------|-------------|
+| database\_sso\_keycloak\_username | Database SSO Keycloak username |
 | generic\_kubernetes\_vault\_auth\_role\_name | Name of Vault Kubernetes Auth role. |
 | pki\_database\_sso\_service\_name | Database SSO service name |
 | vault\_kubernetes\_path | Vault Kubernetes auth mount path. |

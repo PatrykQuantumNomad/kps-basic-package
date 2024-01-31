@@ -34,6 +34,8 @@ variable "cluster_location" {
   type        = string
 }
 
+# TF data sources
+
 variable "data_gke_man_bucket" {
   description = "TF state GCS bucket for GKE management."
   type        = string
@@ -53,6 +55,29 @@ variable "data_vault_bucket_prefix" {
   description = "Folder for the GCS bucket for Vault deployment."
   type        = string
 }
+
+variable "data_postgresql_bucket" {
+  description = "TF state GCS bucket for PostgreSQL deployment."
+  type        = string
+}
+
+variable "data_postgresql_bucket_prefix" {
+  description = "Folder for the GCS bucket for PostgreSQL deployment."
+  type        = string
+}
+
+variable "data_vault_bootstrap_bucket" {
+  description = "TF state GCS bucket for Vault bootstrap config."
+  type        = string
+}
+
+variable "data_vault_bootstrap_bucket_prefix" {
+  description = "Folder for the GCS bucket for Vault bootstrap config."
+  type        = string
+}
+
+
+# Auth
 
 variable "kube_vault_auth_role_name" {
   type        = string
@@ -142,5 +167,42 @@ variable "pki_database_sso_cert_role" {
 
 variable "pki_database_sso_service_name" {
   description = "SSO database service name used for cert allow domain."
+  type        = string
+}
+
+# Database Config
+
+variable "database_path" {
+  description = "Vault database mount path."
+  type        = string
+}
+
+variable "database_sso_role_name" {
+  description = "Vault SSO database role name."
+  type        = string
+}
+
+variable "database_sso_keycloak_static_role" {
+  description = "Name of the Keycloak static role"
+  type        = string
+}
+
+variable "database_sso_role_default_ttl" {
+  type        = number
+  description = "PostgreSQL dynamic role time to live."
+}
+
+variable "database_sso_role_max_ttl" {
+  type        = number
+  description = "PostgreSQL dynamic role max time to live."
+}
+
+variable "database_sso_static_role_rotation_period" {
+  type        = number
+  description = "PostgreSQL keycloak static role rotation period."
+}
+
+variable "password_policy" {
+  description = "Vault password policy."
   type        = string
 }

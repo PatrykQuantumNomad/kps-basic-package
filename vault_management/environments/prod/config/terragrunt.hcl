@@ -46,7 +46,15 @@ inputs = {
 
   # Vault TF state config
   data_vault_bucket          = "tc-tekstack-kps-terraform-state-bucket"
-  data_vault_bucket_prefix = "gke/security/vault/${local.environment}"
+  data_vault_bucket_prefix   = "gke/security/vault/${local.environment}"
+
+  # PostgreSQL TF state config
+  data_postgresql_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_postgresql_bucket_prefix = "gke/security/postgresql/${local.environment}"
+
+  # Vault bootstrap config TF state config
+  data_vault_bootstrap_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_vault_bootstrap_bucket_prefix = "gke/security/vault/${local.environment}/bootstrap"
 
   # Kube Auth
   kube_vault_auth_role_name = "pods"
@@ -80,4 +88,13 @@ inputs = {
   ## SSO Database Certs
   pki_database_sso_cert_role    = "kubert-database-sso-cert-backend-role"
   pki_database_sso_service_name = "postgresql-sso"
+
+  # Database config
+  database_path = "database"
+  database_sso_role_name = "database-sso-role"
+  database_sso_keycloak_static_role = "database-sso-keycloak-static-role"
+  database_sso_role_default_ttl = 172800 # 60*60*48 2 days
+  database_sso_role_max_ttl     = 604800 # 60*60*24*7 7 days
+  password_policy = "kps-password-policy"
+  database_sso_static_role_rotation_period = 86400 # 60*60*24 every 24h
 }
