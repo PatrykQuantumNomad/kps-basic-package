@@ -50,12 +50,12 @@ resource "helm_release" "linkerd_control_plane" {
     "${file("values.yaml")}",
     yamlencode({proxy={resources=var.proxy_resources}}),
     yamlencode({proxyInit={resources=var.proxy_init_resources}}),
-    yamlencode({proxyInjectorResources={resource=var.proxy_injector_resources}}),
-    yamlencode({destinationResources={resource=var.destination_resources}}),
-    yamlencode({spValidatorResources={resource=var.sp_validator_resources}}),
-    yamlencode({policyController={resource=var.policy_controller_resources}}),
-    yamlencode({heartbeatResources={resource=var.heartbeat_resources}}),
-    yamlencode({identityResources={resource=var.identity_resources}})
+    yamlencode({policyController={resources=var.policy_controller_resources}}),
+    yamlencode({proxyInjectorResources=var.proxy_injector_resources}),
+    yamlencode({destinationResources=var.destination_resources}),
+    yamlencode({spValidatorResources=var.sp_validator_resources}),
+    yamlencode({heartbeatResources=var.heartbeat_resources}),
+    yamlencode({identityResources=var.identity_resources})
   ]
 
   set {

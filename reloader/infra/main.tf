@@ -55,7 +55,7 @@ resource "helm_release" "reloader" {
 
   values = [
     "${file("values.yaml")}",
-    yamlencode({resources=var.resources}),
+    yamlencode({reloader={deployment={resources=var.resources}}}),
     yamlencode(local.affinity),
     yamlencode(local.topologySpreadConstraints),
   ]
