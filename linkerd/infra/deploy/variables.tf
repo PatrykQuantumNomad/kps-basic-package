@@ -60,117 +60,148 @@ variable "chart_release_name_control_plane" {
   description = "Helm chart release name control plane."
 }
 
-
 variable "proxy_resources" {
   type = object({
-    requests = object({
-      cpu    = string
-      memory = string
+    cpu = object({
+      limit   = string
+      request = string
     })
-    limits = object({
-      cpu    = string
-      memory = string
+    memory = object({
+      limit   = string
+      request = string
+    })
+    ephemeral-storage = object({
+      limit   = string
+      request = string
     })
   })
-  description = "Compute Resources required by the container. CPU/RAM requests/limits"
+  description = "Compute Resources required by the container. CPU/RAM/ephemeral-storage requests/limits"
 }
 
 variable "proxy_init_resources" {
   type = object({
-    requests = object({
-      cpu    = string
-      memory = string
+    cpu = object({
+      limit   = string
+      request = string
     })
-    limits = object({
-      cpu    = string
-      memory = string
+    memory = object({
+      limit   = string
+      request = string
+    })
+    ephemeral-storage = object({
+      limit   = string
+      request = string
     })
   })
-  description = "Compute Resources required by the container. CPU/RAM requests/limits"
+  description = "Compute Resources required by the container. CPU/RAM/ephemeral-storage requests/limits"
 }
 
 variable "policy_controller_resources" {
   type = object({
-    requests = object({
-      cpu    = string
-      memory = string
+    cpu = object({
+      limit   = string
+      request = string
     })
-    limits = object({
-      cpu    = string
-      memory = string
+    memory = object({
+      limit   = string
+      request = string
+    })
+    ephemeral-storage = object({
+      limit   = string
+      request = string
     })
   })
-  description = "Compute Resources required by the container. CPU/RAM requests/limits"
+  description = "Compute Resources required by the container. CPU/RAM/ephemeral-storage requests/limits"
 }
 
 variable "destination_resources" {
   type = object({
-    requests = object({
-      cpu    = string
-      memory = string
+    cpu = object({
+      limit   = string
+      request = string
     })
-    limits = object({
-      cpu    = string
-      memory = string
+    memory = object({
+      limit   = string
+      request = string
+    })
+    ephemeral-storage = object({
+      limit   = string
+      request = string
     })
   })
-  description = "Compute Resources required by the container. CPU/RAM requests/limits"
+  description = "Compute Resources required by the container. CPU/RAM/ephemeral-storage requests/limits"
 }
 
 variable "sp_validator_resources" {
   type = object({
-    requests = object({
-      cpu    = string
-      memory = string
+    cpu = object({
+      limit   = string
+      request = string
     })
-    limits = object({
-      cpu    = string
-      memory = string
+    memory = object({
+      limit   = string
+      request = string
+    })
+    ephemeral-storage = object({
+      limit   = string
+      request = string
     })
   })
-  description = "Compute Resources required by the container. CPU/RAM requests/limits"
+  description = "Compute Resources required by the container. CPU/RAM/ephemeral-storage requests/limits"
 }
 
 variable "heartbeat_resources" {
   type = object({
-    requests = object({
-      cpu    = string
-      memory = string
+    cpu = object({
+      limit   = string
+      request = string
     })
-    limits = object({
-      cpu    = string
-      memory = string
+    memory = object({
+      limit   = string
+      request = string
+    })
+    ephemeral-storage = object({
+      limit   = string
+      request = string
     })
   })
-  description = "Compute Resources required by the container. CPU/RAM requests/limits"
+  description = "Compute Resources required by the container. CPU/RAM/ephemeral-storage requests/limits"
 }
 
 variable "identity_resources" {
   type = object({
-    requests = object({
-      cpu    = string
-      memory = string
+    cpu = object({
+      limit   = string
+      request = string
     })
-    limits = object({
-      cpu    = string
-      memory = string
+    memory = object({
+      limit   = string
+      request = string
+    })
+    ephemeral-storage = object({
+      limit   = string
+      request = string
     })
   })
-  description = "Compute Resources required by the container. CPU/RAM requests/limits"
+  description = "Compute Resources required by the container. CPU/RAM/ephemeral-storage requests/limits"
 }
 
 variable "proxy_injector_resources" {
   type = object({
-    requests = object({
-      cpu    = string
-      memory = string
+    cpu = object({
+      limit   = string
+      request = string
     })
-    limits = object({
-      cpu    = string
-      memory = string
+    memory = object({
+      limit   = string
+      request = string
+    })
+    ephemeral-storage = object({
+      limit   = string
+      request = string
     })
   })
-  description = "Compute Resources required by the container. CPU/RAM requests/limits"
+  description = "Compute Resources required by the container. CPU/RAM/ephemeral-storage requests/limits"
 }
 
 variable "cp_replicas" {

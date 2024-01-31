@@ -26,7 +26,7 @@ locals {
   zone1            = local.environment_vars.locals.zone1
   service_account  = local.environment_vars.locals.service_account
 
-   # This will get the directory name
+  # This will get the directory name
   environment = element(split("/",path_relative_to_include()), 0)
 }
 
@@ -50,90 +50,122 @@ inputs = {
   chart_release_name_control_plane = "linkerd-cp"
 
   proxy_resources = {
-    requests = {
-      cpu    = "100m"
-      memory = "20Mi"
+    cpu = {
+      limit =  ""
+      request = "100m"
     }
-    limits = {
-      cpu    = ""
-      memory = "250Mi"
+    memory = {
+      limit = "250Mi"
+      request = "20Mi"
+    }
+    ephemeral-storage = {
+      limit = ""
+      request = ""
     }
   }
 
   proxy_init_resources = {
-    requests = {
-      cpu    = "100m"
-      memory = "20Mi"
+    cpu = {
+      limit =  "100m"
+      request = "100m"
     }
-    limits = {
-      cpu    = "100m"
-      memory = "20Mi"
+    memory = {
+      limit = "20Mi"
+      request = "20Mi"
+    }
+    ephemeral-storage = {
+      limit = ""
+      request = ""
     }
   }
 
   policy_controller_resources = {
-    requests = {
-      cpu    = "100m"
-      memory = "50Mi"
+    cpu = {
+      limit =  ""
+      request = "100m"
     }
-    limits = {
-      cpu    = ""
-      memory = "250Mi"
+    memory = {
+      limit = "250Mi"
+      request = "50Mi"
+    }
+    ephemeral-storage = {
+      limit = ""
+      request = ""
     }
   }
 
   destination_resources = {
-    requests = {
-      cpu    = "100m"
-      memory = "50Mi"
+    cpu = {
+      limit =  ""
+      request = "100m"
     }
-    limits = {
-      cpu    = ""
-      memory = "250Mi"
+    memory = {
+      limit = "250Mi"
+      request = "50Mi"
+    }
+    ephemeral-storage = {
+      limit = ""
+      request = ""
     }
   }
 
   sp_validator_resources = {
-    requests = {
-      cpu    = "100m"
-      memory = "50Mi"
+    cpu = {
+      limit =  ""
+      request = "100m"
     }
-    limits = {
-      cpu    = ""
-      memory = "250Mi"
+    memory = {
+      limit = "250Mi"
+      request = "50Mi"
+    }
+    ephemeral-storage = {
+      limit = ""
+      request = ""
     }
   }
 
   heartbeat_resources = {
-    requests = {
-      cpu    = "100m"
-      memory = "50Mi"
+    cpu = {
+      limit =  ""
+      request = "100m"
     }
-    limits = {
-      cpu    = ""
-      memory = "250Mi"
+    memory = {
+      limit = "250Mi"
+      request = "50Mi"
+    }
+    ephemeral-storage = {
+      limit = ""
+      request = ""
     }
   }
 
   identity_resources = {
-    requests = {
-      cpu    = "100m"
-      memory = "10Mi"
+    cpu = {
+      limit =  ""
+      request = "100m"
     }
-    limits = {
-      cpu    = ""
-      memory = "250Mi"
+    memory = {
+      limit = "250Mi"
+      request = "50Mi"
+    }
+    ephemeral-storage = {
+      limit = ""
+      request = ""
     }
   }
 
   proxy_injector_resources ={
-    requests = {
-      cpu    = "100m"
-      memory = "50Mi"
+    cpu = {
+      limit =  ""
+      request = "100m"
     }
-    limits = {
-      cpu    = ""
-      memory = "250Mi"
+    memory = {
+      limit = "250Mi"
+      request = "50Mi"
+    }
+    ephemeral-storage = {
+      limit = ""
+      request = ""
     }
   }
 

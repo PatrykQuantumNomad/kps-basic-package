@@ -12,6 +12,8 @@
 | data\_atlantis\_bucket\_prefix | The GCS bucket prefix where the Atlantis configuration is stored. | `string` | n/a | yes |
 | data\_certs\_bucket | The GCS bucket where the Certs configuration is stored. | `string` | n/a | yes |
 | data\_certs\_bucket\_prefix | The GCS bucket prefix where the Certs configuration is stored. | `string` | n/a | yes |
+| data\_external\_secret\_management\_bucket | The GCS bucket where the External Secret management configuration is stored. | `string` | n/a | yes |
+| data\_external\_secret\_management\_bucket\_prefix | The GCS bucket prefix where the External Secret management configuration is stored. | `string` | n/a | yes |
 | data\_gke\_man\_bucket | TF state GCS bucket for GKE management | `string` | n/a | yes |
 | data\_gke\_man\_bucket\_prefix | Folder for the GCS bucket for GKE management | `string` | n/a | yes |
 | data\_ingress\_bucket | The GCS bucket where the Ingress configuration is stored. | `string` | n/a | yes |
@@ -20,6 +22,7 @@
 | data\_kms\_bucket\_prefix | The GCS bucket prefix where the KMS configuration is stored. | `string` | n/a | yes |
 | data\_vpc\_bucket | The GCS bucket where the VPC configuration is stored. | `string` | n/a | yes |
 | data\_vpc\_bucket\_prefix | The GCS bucket prefix where the VPC configuration is stored. | `string` | n/a | yes |
+| database\_sso\_volume\_mount\_path | Volume mount path for database SSO secret. | `string` | n/a | yes |
 | environment | The deployment environment. | `string` | n/a | yes |
 | fullname\_override | Name used to overrid the consul kube asset names. | `string` | n/a | yes |
 | impersonate\_account | The service account that TF used for Google provider. | `string` | n/a | yes |
@@ -57,6 +60,7 @@
 | vault\_injector\_namespace\_label\_selector\_key | Namespace lable key to allow Vault injector. |
 | vault\_injector\_namespace\_label\_selector\_value | Namespace lable value to allow Vault injector. |
 | vault\_internal\_ingress\_url | Vault URL for the internal load balancer. |
+| vault\_mount\_path\_database\_sso\_secret | Mount path for the database sso secret. |
 | vault\_root\_token\_secret\_name | Name of the secret in secert manager that stores the root token for Vault. |
 | vault\_target | Vault URL in the cluster without HTTP schema |
 | vault\_target\_active | Vault Active URL in the cluster without HTTP schema |

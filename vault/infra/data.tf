@@ -71,3 +71,12 @@ data "terraform_remote_state" "atlantis" {
     prefix = var.data_atlantis_bucket_prefix
   }
 }
+
+# Retrieve Atlantis from TF state
+data "terraform_remote_state" "es_man" {
+  backend = "gcs"
+  config = {
+    bucket = var.data_external_secret_management_bucket
+    prefix = var.data_external_secret_management_bucket_prefix
+  }
+}

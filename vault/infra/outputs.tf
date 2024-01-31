@@ -63,3 +63,8 @@ output "vault_internal_ingress_url" {
   value       = "https://${data.terraform_remote_state.vpc.outputs.gke_internal_ingress_ip.address}:8200"
   description = "Vault URL for the internal load balancer."
 }
+
+output "vault_mount_path_database_sso_secret" {
+  value = var.database_sso_volume_mount_path
+  description = "Mount path for the database sso secret."
+}
