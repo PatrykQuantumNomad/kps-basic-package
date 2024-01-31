@@ -68,6 +68,10 @@ inputs = {
   data_atlantis_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_atlantis_bucket_prefix = "atlantis/prod"
 
+  # External secret management TF state config
+  data_external_secret_management_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_external_secret_management_bucket_prefix = "gke/security/external_secrets/management/${local.environment}"
+
   chart_version      = "0.27.0"
   chart_release_name = "vault"
   fullname_override  = "vault"
@@ -138,4 +142,6 @@ inputs = {
     key   = "kubert-valut-injector"
     value = "true"
   }
+
+  database_sso_volume_mount_path = "/vault/database_sso"
 }

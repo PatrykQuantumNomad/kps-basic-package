@@ -79,6 +79,9 @@ server:
       configMap:
         name: "${local.vault_init_script_config_name}"
         defaultMode: 0777
+    - name: "database-sso"
+      secret:
+        secretName: "${data.terraform_remote_state.es_man.outputs.database_sso_tls_secret_name}"
   volumeMounts:
     - name: "certs"
       readOnly: true
@@ -88,6 +91,9 @@ server:
       mountPath: "/vault/kms"
     - name: "scripts"
       mountPath: "/vault/scripts"
+    - name: "database-sso"
+      readOnly: true
+      mountPath: "${var.database_sso_volume_mount_path}"
   extraEnvironmentVars:
     VAULT_CACERT: "${local.vault_cert_path}/ca.crt"
     VAULT_CLIENT_CERT: "${local.vault_cert_path}/tls.crt"

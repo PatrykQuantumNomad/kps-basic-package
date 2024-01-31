@@ -34,6 +34,8 @@ variable "cluster_location" {
   type        = string
 }
 
+# TF data source config
+
 variable "data_gke_man_bucket" {
   description = "TF state GCS bucket for GKE management"
   type        = string
@@ -93,6 +95,18 @@ variable "data_atlantis_bucket_prefix" {
   description = "The GCS bucket prefix where the Atlantis configuration is stored."
   type        = string
 }
+
+variable "data_external_secret_management_bucket_prefix" {
+  description = "The GCS bucket prefix where the External Secret management configuration is stored."
+  type        = string
+}
+
+variable "data_external_secret_management_bucket" {
+  description = "The GCS bucket where the External Secret management configuration is stored."
+  type        = string
+}
+
+# Helm config
 
 variable "chart_version" {
   description = "Helm chart version to deploy."
@@ -194,7 +208,6 @@ variable "vault_injector_namespace_label_selector" {
   description = "Label key/value to used for Namespaces and Namespace selectors to allow injection of Cert Manager cert."
 }
 
-
 variable "server_resources" {
   type = object({
     requests = object({
@@ -235,5 +248,10 @@ variable "vault_data_mount_path" {
 
 variable "vault_root_token_secret_name" {
   description = "Name of the secret in secert manager that stores the root token for Vault."
+  type        = string
+}
+
+variable "database_sso_volume_mount_path" {
+  description = "Volume mount path for database SSO secret."
   type        = string
 }
