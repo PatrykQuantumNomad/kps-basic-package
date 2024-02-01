@@ -29,7 +29,6 @@
 | Name | Description |
 |------|-------------|
 | database\_name | Name of the Keycloak database. |
-| database\_password | Password for the Keycloak user in the Keycloak database. |
 | database\_username | Name of the Keycloak user in the Keycloak database. |
 | temp\_password | Temporary root password for postgresql. |
 
