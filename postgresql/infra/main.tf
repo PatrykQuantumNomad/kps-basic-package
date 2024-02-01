@@ -16,12 +16,42 @@ primary:
       value: "${var.audit_config.logTimezone}"
 EOF
 
-  primary_pg_hba_configuration = <<EOF
+  # using temp password to create the database, the credentials will be immediately rotated after deployment.
+  initdb = <<EOF
 primary:
-  pgHbaConfiguration: |-
-    hostssl     all             all             0.0.0.0/0               md5
-    hostssl     all             all             ::/0                    md5
-    local    all             all                                     md5
+  initdb:
+    scripts:
+      create_keycloak_database.sh: |
+        #!/bin/bash
+        set -o errexit -o nounset -o pipefail -o xtrace
+        echo "Executing custom script."
+        export PGPASSWORD=${var.auth_config.postgresPassword}
+        USERNAME=${var.auth_config.username}
+        PASSWORD=${var.auth_config.password}
+        DATABASE=${var.auth_config.database}
+        psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -c "DO \$\$
+        BEGIN
+            IF NOT EXISTS (
+                SELECT FROM pg_catalog.pg_roles WHERE rolname = '$${USERNAME}') THEN
+                CREATE ROLE $${USERNAME} WITH LOGIN PASSWORD '$${PASSWORD}';
+            END IF;
+        END
+        \$\$;"
+        db_exists=$(psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -tAc "SELECT 1 FROM pg_database WHERE datname = '$${DATABASE}'")
+        if [ "$db_exists" != "1" ]; then
+            psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -c "CREATE DATABASE \"$${DATABASE}\""
+        fi
+        psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$DATABASE" -c "GRANT ALL PRIVILEGES ON DATABASE \"$${DATABASE}\" TO \"$${USERNAME}\";"
+
+        cat << EOT > "$${POSTGRESQL_PGHBA_FILE}"
+        local    all        all                     md5
+        hostssl  all        all       0.0.0.0/0     md5
+        hostssl  all        all       ::/0          md5
+        EOT
+
+        pg_ctl reload
+
+        echo "Keycloak database and user have been created and configured. Postgres user password has been updated."
 EOF
 }
 
@@ -39,7 +69,7 @@ resource "helm_release" "postgresql" {
   values = [
     "${file("values.yaml")}",
     local.extra_env_vars,
-    local.primary_pg_hba_configuration,
+    local.initdb,
     yamlencode({primary={resources=var.primary_resources}})
   ]
 
@@ -50,11 +80,11 @@ resource "helm_release" "postgresql" {
 
   # Storage config
   set {
-    name  = "primary.storageClass"
+    name  = "primary.persistence.storageClass"
     value = data.terraform_remote_state.gke_man.outputs.storageclass_standard_retain_wait
   }
   set {
-    name  = "primary.size"
+    name  = "primary.persistence.size"
     value = var.primary_storage_size
   }
 
@@ -102,17 +132,5 @@ resource "helm_release" "postgresql" {
   set {
     name  = "auth.postgresPassword"
     value = var.auth_config.postgresPassword
-  }
-  set {
-    name  = "auth.database"
-    value = var.auth_config.database
-  }
-  set {
-    name  = "auth.username"
-    value = var.auth_config.username
-  }
-  set {
-    name  = "auth.password"
-    value = var.auth_config.password
   }
 }
