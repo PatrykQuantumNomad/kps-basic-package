@@ -108,3 +108,44 @@ resource "kubernetes_manifest" "vault_pki_external_secret" {
     }
   }
 }
+
+resource "kubernetes_manifest" "vault_database_sso_static_role_generator" {
+  manifest = {
+    "apiVersion" = "generators.external-secrets.io/v1alpha1"
+    "kind" = "VaultDynamicSecret"
+    "metadata" = {
+      "name" = local.vault_sso_generator_name
+      "namespace" = local.namespace_sso
+    }
+    "spec" = {
+      "method" = "POST"
+      "path" = data.terraform_remote_state.vault_config.outputs.vault_pki_database_sso_issuer_role_path
+      "parameters" = {
+      }
+      "provider" = {
+        "server" = data.terraform_remote_state.vault.outputs.vault_url
+        "caProvider" = {
+          "name" = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
+          "key"  = "ca.crt"
+          "type" = "Secret"
+        }
+        "tls" = {
+          "certSecretRef" = {
+            "name" = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
+            "key"  = "tls.crt"
+          }
+          "keySecretRef" = {
+            "name" = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
+            "key"  = "tls.key"
+          }
+        }
+        "auth" = {
+          "kubernetes" = {
+            "role" = data.terraform_remote_state.vault_config.outputs.generic_kubernetes_vault_auth_role_name
+            "mountPath" = data.terraform_remote_state.vault_config.outputs.vault_kubernetes_path
+          }
+        }
+      }
+    }
+  }
+}
