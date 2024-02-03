@@ -8,6 +8,7 @@ locals {
   database_host = format("%s.%s.svc.cluster.local", var.pki_database_sso_service_name,local.namespace_sso)
   database_name = data.terraform_remote_state.postgresql.outputs.database_name
   database_username = data.terraform_remote_state.postgresql.outputs.database_username
+  database_temp_password = data.terraform_remote_state.postgresql.outputs.temp_password
   database_sso_secret_mount_path = data.terraform_remote_state.vault.outputs.vault_mount_path_database_sso_secret
   password_policy = data.terraform_remote_state.vault_bootstrap.outputs.password_policy
 }
@@ -33,7 +34,7 @@ resource "vault_database_secret_backend_connection" "postgres_sso" {
     max_connection_lifetime = 0
     disable_escaping = true
     username = "postgres"
-    password = "temp_password"
+    password = local.database_temp_password
   }
 }
 
