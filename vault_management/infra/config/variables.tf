@@ -206,3 +206,8 @@ variable "password_policy" {
   description = "Vault password policy."
   type        = string
 }
+
+variable "kube_job_image" {
+  description = "Docker image to use to execute Kube job."
+  type        = string
+}

@@ -30,6 +30,11 @@ output "pki_database_sso_service_name" {
 }
 
 output "vault_database_sso_keycloak_static_role_path" {
-  value = "database/static-creds/${vault_database_secret_backend_static_role.postgresql_sso_keycloak.name}"
+  value = "${vault_mount.database.path}/static-creds/${vault_database_secret_backend_static_role.postgresql_sso_keycloak.name}"
   description = "Database Keycloak static role REST path."
+}
+
+output "kv_keycloak_admin_cred" {
+  value = local.kv_keycloak_admin_name
+  description = "Name of the Keycloak Admin credentials in KV secret engine."
 }

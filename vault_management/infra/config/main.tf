@@ -6,6 +6,7 @@
 
 locals {
   namespace = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
+  password_policy = data.terraform_remote_state.vault_bootstrap.outputs.password_policy
 }
 
 # Configure Vault provider
@@ -66,7 +67,7 @@ resource "vault_policy" "generic_pod_policy" {
   policy = <<EOT
 # Allow access to KV
 path "${vault_mount.kv_v2.path}/*" {
-    capabilities = ["read"]
+  capabilities = ["read", "create", "update"]
 }
 # Access to metrics endpoint
 path "sys/metrics" {
@@ -75,6 +76,14 @@ path "sys/metrics" {
 # Access to Intermediate PKI issuer
 path "${vault_mount.pki_intermediate_databases.path}/*" {
   capabilities = ["read","update","create","list"]
+}
+# Rotate DB root password
+path "${vault_mount.database.path}/rotate-root/*" {
+  capabilities = ["read", "update"]
+}
+# Get static database role
+path "${vault_mount.database.path}/static-creds/*" {
+  capabilities = ["read", "update"]
 }
 EOT
 }
