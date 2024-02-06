@@ -85,6 +85,10 @@ path "${vault_mount.database.path}/rotate-root/*" {
 path "${vault_mount.database.path}/static-creds/*" {
   capabilities = ["read", "update"]
 }
+# Read password policy
+path "sys/policies/password/*" {
+  capabilities = ["read"]
+}
 EOT
 }
 
