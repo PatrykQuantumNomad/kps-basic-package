@@ -45,8 +45,8 @@ resource "kubernetes_job" "kv_keycloak_admin_password" {
           "vault.hashicorp.com/client-key" = "/vault/tls/tls.key"
           "vault.hashicorp.com/tls-secret" = "${local.vault_tls_secret_name}"
           "vault.hashicorp.com/agent-inject-token" = "true"
-          "vault.hashicorp.com/agent-inject-token-uid" = 10000
-          "vault.hashicorp.com/agent-inject-token-gid" = 10000
+          "vault.hashicorp.com/agent-run-as-user" = 10000
+          "vault.hashicorp.com/agent-run-as-group" = 10000
         }
       }
       spec {
