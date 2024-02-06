@@ -51,7 +51,8 @@ resource "kubernetes_job" "kv_keycloak_admin_password" {
         container {
           name  = "job"
           image = var.kube_job_image
-          args  = ["/bin/bash", "-c", "/scripts/${local.vault_kv_script_name}", "${local.kv_keycloak_admin_name}"]
+          command = ["/bin/bash", "-c"]
+          args  = ["/scripts/${local.vault_kv_script_name} ${local.kv_keycloak_admin_name}"]
           volume_mount {
             name = "certs"
             mount_path = local.certs_path
