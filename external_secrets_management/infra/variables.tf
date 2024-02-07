@@ -29,6 +29,8 @@ variable "cluster_location" {
   type        = string
 }
 
+# Data Sources
+
 variable "data_gke_man_bucket" {
   description = "TF state GCS bucket for GKE management"
   type        = string
@@ -59,6 +61,18 @@ variable "data_vault_config_bucket_prefix" {
   type        = string
 }
 
+variable "data_database_sso_bucket" {
+  description = "TF state GCS bucket for Database SSO deployment."
+  type        = string
+}
+
+variable "data_database_sso_bucket_prefix" {
+  description = "Folder for the GCS bucket for Database SSO deployment."
+  type        = string
+}
+
+# Secret properties
+
 variable "vault_database_sso_tls_secret_name" {
   description = "Name of the secret where the Vault certificated is stored."
   type        = string
@@ -71,5 +85,10 @@ variable "vault_database_sso_tls_ttl" {
 
 variable "vault_keycloak_database_secret_name" {
   description = "The name of the Kubernetes secret where Keycloak database data is stored."
+  type        = string
+}
+
+variable "vault_keycloak_admin_secret_name" {
+  description = "The secret name of Kubernetes secret that contains Keycloak admin user credentials."
   type        = string
 }
