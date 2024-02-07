@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+
+# This script automates the process of rotating the root password for a database
+# configured in HashiCorp Vault. It utilizes Vault's API to securely rotate the password,
+# leveraging Vault's dynamic secrets capabilities.
+
+# Bash safeties: exit on error, no unset variables, pipelines can't hide errors
+set -o errexit -o nounset -o pipefail
+
+# Configuration
+VAULT_ADDR="${vault_url}"
+VAULT_TLS_CA_FILE="${certs_path}/ca.crt"
+VAULT_TLS_CERT_FILE="${certs_path}/tls.crt"
+VAULT_TLS_KEY_FILE="${certs_path}/tls.key"
+DATABASE_MOUNT_PATH="${vault_database_mount_path}"
+DATABASE_CONNECTION_NAME="${database_connection_name}"
+
+# Vault token injected and created by Vault Agent
+VAULT_TOKEN=$(cat /vault/secrets/token)
+
+# Curl options to be used with curl to Vault
+curl_opts=("--location" "--silent" "--fail" "--cacert" "$${VAULT_TLS_CA_FILE}" "--cert" "$${VAULT_TLS_CERT_FILE}" "--key" "$${VAULT_TLS_KEY_FILE}")
+
+source /kubert/utils//helper.sh
+source /kubert/utils/vault_support.sh
+
+log "Rotating root database password."
+rotate_root_db_password "$${VAULT_TOKEN}" "$${VAULT_ADDR}" "$${DATABASE_MOUNT_PATH}" \
+    "$${DATABASE_CONNECTION_NAME}" "$${curl_opts[@]}" \
+    || error_exit "Failed to rotate root database password for connection $${DATABASE_CONNECTION_NAME}."

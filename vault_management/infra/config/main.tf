@@ -7,6 +7,7 @@
 locals {
   namespace = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
   password_policy = data.terraform_remote_state.vault_bootstrap.outputs.password_policy
+  vault_tls_secret_name  = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
 }
 
 # Configure Vault provider
