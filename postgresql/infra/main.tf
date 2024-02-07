@@ -98,6 +98,11 @@ resource "helm_release" "postgresql" {
     value = local.service_name
   }
 
+  set {
+   name  = "service.ports.postgresql"
+   value = var.database_port
+  }
+
   # Storage config
   set {
     name  = "primary.persistence.storageClass"
