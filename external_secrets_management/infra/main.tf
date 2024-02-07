@@ -156,7 +156,7 @@ resource "kubernetes_manifest" "keycloak_database_external_secret" {
     "apiVersion" = "external-secrets.io/v1beta1"
     "kind" = "ExternalSecret"
     "metadata" = {
-      "name" = local.vault_sso_generator_name
+      "name" = local.vault_keycloak_database_name
       "namespace" = local.namespace_sso
     }
     "spec" = {
