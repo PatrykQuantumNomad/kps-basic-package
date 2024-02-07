@@ -1,35 +1,34 @@
+/**
+ * Main resources for Vault Job module
+ *
+ * Copyright 2024 Translucent Computing Inc.
+ */
+
 locals {
   certs_path = "/certs"
-  vault_kv_script_config_map_name = "kv-script-config-map"
-  vault_kv_script_name   = "create_password_kv.sh"
-  vault_tls_secret_name  = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
-
-  kv_keycloak_admin_name = "keycloak-admin-cred"
+  config_map_script_name = "run.sh"
 }
 
-# Create config map to store the terraform create user scripts
-resource "kubernetes_config_map" "terraform_user_create_script" {
+resource "kubernetes_config_map" "script" {
   metadata {
-    name      = local.vault_kv_script_config_map_name
-    namespace = local.namespace
+    name      = "${var.name_prefix}-cm"
+    namespace = var.namespace
   }
+
   data = {
-      "${local.vault_kv_script_name}" = templatefile("${path.module}/scripts/create_password_kv.tftpl", {
-        vault_url                      = data.terraform_remote_state.vault.outputs.vault_url
+      "${local.config_map_script_name}" = templatefile(var.script_path, merge({
+        vault_url                      = var.vault_url
         certs_path                     = local.certs_path
-        vault_kv_mount_path            = vault_mount.kv_v2.path
-        password_policy_name           = local.password_policy
-      })
+      },var.script_args))
   }
 }
 
-
-# Create a job to create Terraform user in Vault
-resource "kubernetes_job" "kv_keycloak_admin_password" {
+resource "kubernetes_job" "script_job" {
   metadata {
-    name = "kv-keycloak-admin-password-job"
-    namespace = local.namespace
+    name      = "${var.name_prefix}-job"
+    namespace = var.namespace
   }
+
   spec {
     parallelism = 1
     completions = 1
@@ -39,11 +38,11 @@ resource "kubernetes_job" "kv_keycloak_admin_password" {
           "vault.hashicorp.com/agent-inject" = "true"
           "vault.hashicorp.com/agent-init-first" = "true"
           "vault.hashicorp.com/agent-pre-populate-only" = "true"
-          "vault.hashicorp.com/role" = "${vault_kubernetes_auth_backend_role.kube_role_config.role_name}"
+          "vault.hashicorp.com/role" = "${var.vault_kubernetes_auth_role}"
           "vault.hashicorp.com/ca-cert" = "/vault/tls/ca.crt"
           "vault.hashicorp.com/client-cert" = "/vault/tls/tls.crt"
           "vault.hashicorp.com/client-key" = "/vault/tls/tls.key"
-          "vault.hashicorp.com/tls-secret" = "${local.vault_tls_secret_name}"
+          "vault.hashicorp.com/tls-secret" = "${var.vault_tls_secret_name}"
           "vault.hashicorp.com/agent-inject-token" = "true"
           "vault.hashicorp.com/agent-run-as-user" = 10000
           "vault.hashicorp.com/agent-run-as-group" = 10000
@@ -55,10 +54,11 @@ resource "kubernetes_job" "kv_keycloak_admin_password" {
           run_as_group = 10000
         }
         container {
-          name  = "job"
-          image = var.kube_job_image
+          name    = "job"
+          image   = var.kube_job_image
           command = ["/bin/bash", "-c"]
-          args  = ["/scripts/${local.vault_kv_script_name} ${local.kv_keycloak_admin_name}"]
+          args    = ["/scripts/${local.config_map_script_name} ${join(" ", var.job_args_additional)}"]
+
           volume_mount {
             name = "certs"
             mount_path = local.certs_path
@@ -72,13 +72,13 @@ resource "kubernetes_job" "kv_keycloak_admin_password" {
         volume {
           name = "certs"
           secret {
-            secret_name = local.vault_tls_secret_name
+            secret_name = var.vault_tls_secret_name
           }
         }
         volume {
           name = "scripts"
           config_map {
-            name = local.vault_kv_script_config_map_name
+            name = kubernetes_config_map.script.metadata[0].name
             default_mode = "0777"
           }
         }
