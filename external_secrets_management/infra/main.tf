@@ -25,6 +25,8 @@ locals {
     user_key = "db-username"
     password_key = "db-password"
   }
+
+  kv_keycloak_admin_cred = data.terraform_remote_state.vault_config.outputs.kv_keycloak_admin_cred
 }
 
 resource "kubernetes_manifest" "vault_pki_generator" {
@@ -266,6 +268,13 @@ resource "kubernetes_manifest" "keycloak_admin_secret" {
           }
         }
       }
+      "data" = [{
+        "secretKey" = "password"
+        "remoteRef" = {
+          "key" = local.kv_keycloak_admin_cred
+          "property" = "password"
+        }
+      }]
     }
   }
 }
