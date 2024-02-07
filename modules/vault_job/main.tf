@@ -9,7 +9,7 @@ locals {
   config_map_script_name = "run.sh"
 }
 
-resource "kubernetes_config_map" "example" {
+resource "kubernetes_config_map" "script" {
   metadata {
     name      = "${var.name_prefix}-cm"
     namespace = var.namespace
@@ -23,7 +23,7 @@ resource "kubernetes_config_map" "example" {
   }
 }
 
-resource "kubernetes_job" "script" {
+resource "kubernetes_job" "script_job" {
   metadata {
     name      = "${var.name_prefix}-job"
     namespace = var.namespace
