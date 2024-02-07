@@ -61,16 +61,6 @@ variable "data_vault_config_bucket_prefix" {
   type        = string
 }
 
-variable "data_vault_bucket" {
-  description = "TF state GCS bucket for Vault deployment."
-  type        = string
-}
-
-variable "data_vault_bucket_prefix" {
-  description = "Folder for the GCS bucket for Vault deployment."
-  type        = string
-}
-
 variable "data_database_sso_bucket" {
   description = "TF state GCS bucket for Database SSO deployment."
   type        = string
