@@ -57,7 +57,7 @@ resource "kubernetes_job" "script_job" {
           name    = "job"
           image   = var.kube_job_image
           command = ["/bin/bash", "-c"]
-          args    = ["/scripts/${local.config_map_script_name} ${join(" ", var.job_args_additional)})"]
+          args    = ["/scripts/${local.config_map_script_name} ${join(" ", var.job_args_additional)}"]
 
           volume_mount {
             name = "certs"
