@@ -27,6 +27,7 @@
 | environment | The deployment environment. | `string` | n/a | yes |
 | impersonate\_account | The service account that TF used for Google provider. | `string` | n/a | yes |
 | kube\_auth\_token\_ttl | Time to live for Kube auth token in seconds. | `number` | n/a | yes |
+| kube\_job\_image | Docker image to use to execute Kube job. | `string` | n/a | yes |
 | kube\_vault\_auth\_role\_name | Generic Vault kubernetes auth role name | `string` | n/a | yes |
 | kv\_2\_path | Key/Value 2 path | `string` | n/a | yes |
 | password\_policy | Vault password policy. | `string` | n/a | yes |
@@ -48,9 +49,11 @@
 | Name | Description |
 |------|-------------|
 | generic\_kubernetes\_vault\_auth\_role\_name | Name of Vault Kubernetes Auth role. |
+| kv\_keycloak\_admin\_cred | Name of the Keycloak Admin credentials in KV secret engine. |
 | pki\_database\_sso\_service\_name | Database SSO service name |
+| vault\_database\_sso\_keycloak\_static\_role\_path | Database Keycloak static role REST path. |
 | vault\_kubernetes\_path | Vault Kubernetes auth mount path. |
 | vault\_kv\_2\_path | Vault Key/Value 2 path. |
-| vault\_pki\_database\_sso\_issuer\_role\_path | PKI Linkerd intermediate certificate issuer role path. |
+| vault\_pki\_database\_sso\_issuer\_role\_path | PKI database SSO intermediate certificate issuer role REST path. |
 
 <!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->

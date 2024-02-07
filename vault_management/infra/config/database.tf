@@ -8,13 +8,13 @@ locals {
   database_host = format("%s.%s.svc.cluster.local", var.pki_database_sso_service_name,local.namespace_sso)
   database_name = data.terraform_remote_state.postgresql.outputs.database_name
   database_username = data.terraform_remote_state.postgresql.outputs.database_username
+  database_temp_password = data.terraform_remote_state.postgresql.outputs.temp_password
   database_sso_secret_mount_path = data.terraform_remote_state.vault.outputs.vault_mount_path_database_sso_secret
-  password_policy = data.terraform_remote_state.vault_bootstrap.outputs.password_policy
 }
 
 
 # Enable Database SSO secrets engine
-resource "vault_mount" "database_sso" {
+resource "vault_mount" "database" {
   type        = "database"
   path        = var.database_path
   description = "Database secrets engine."
@@ -22,7 +22,7 @@ resource "vault_mount" "database_sso" {
 
 # Creates a Database Secret Backend connection in Vault.
 resource "vault_database_secret_backend_connection" "postgres_sso" {
-  backend       = vault_mount.database_sso.path
+  backend       = vault_mount.database.path
   name          = "postgres-sso"
   allowed_roles = [var.database_sso_role_name, var.database_sso_keycloak_static_role]
 
@@ -33,13 +33,13 @@ resource "vault_database_secret_backend_connection" "postgres_sso" {
     max_connection_lifetime = 0
     disable_escaping = true
     username = "postgres"
-    password = "temp_password"
+    password = local.database_temp_password
   }
 }
 
 # create a role to manage dynamic credentials
 resource "vault_database_secret_backend_role" "postgresql_sso" {
-  backend    = vault_mount.database_sso.path
+  backend    = vault_mount.database.path
   name       = var.database_sso_role_name
   db_name    = vault_database_secret_backend_connection.postgres_sso.name
   creation_statements = [
@@ -64,7 +64,7 @@ resource "vault_database_secret_backend_role" "postgresql_sso" {
 
 # create a role to manage static credentials for keycloak database user
 resource "vault_database_secret_backend_static_role" "postgresql_sso_keycloak" {
-  backend             = vault_mount.database_sso.path
+  backend             = vault_mount.database.path
   name                = var.database_sso_keycloak_static_role
   db_name             = vault_database_secret_backend_connection.postgres_sso.name
   username            = local.database_username
