@@ -68,3 +68,8 @@ variable "vault_database_sso_tls_ttl" {
   description = "The time after which this certificate will no longer be valid."
   type        = string
 }
+
+variable "vault_keycloak_database_secret_name" {
+  description = "The name of the Kubernetes secret where Keycloak database data is stored."
+  type        = string
+}

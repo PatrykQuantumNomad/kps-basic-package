@@ -5,10 +5,13 @@
  */
 
 locals {
+  database_sso_service_name = data.terraform_remote_state.vault_config.outputs.pki_database_sso_service_name
+
   namespace_sso = data.terraform_remote_state.gke_man.outputs.kubert_sso_namespace
   namespace_security = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
+
   vault_sso_generator_name = "vault-database-sso-pki"
-  database_sso_service_name = data.terraform_remote_state.vault_config.outputs.pki_database_sso_service_name
+  vault_keycloak_database_name = "vault-keycloak-database-role"
 }
 
 resource "kubernetes_manifest" "vault_pki_generator" {
@@ -114,14 +117,12 @@ resource "kubernetes_manifest" "vault_database_sso_static_role_generator" {
     "apiVersion" = "generators.external-secrets.io/v1alpha1"
     "kind" = "VaultDynamicSecret"
     "metadata" = {
-      "name" = local.vault_sso_generator_name
+      "name" = local.vault_keycloak_database_name
       "namespace" = local.namespace_sso
     }
     "spec" = {
-      "method" = "POST"
-      "path" = data.terraform_remote_state.vault_config.outputs.vault_pki_database_sso_issuer_role_path
-      "parameters" = {
-      }
+      "method" = "GET"
+      "path" = data.terraform_remote_state.vault_config.outputs.vault_database_sso_keycloak_static_role_path
       "provider" = {
         "server" = data.terraform_remote_state.vault.outputs.vault_url
         "caProvider" = {
@@ -146,6 +147,43 @@ resource "kubernetes_manifest" "vault_database_sso_static_role_generator" {
           }
         }
       }
+    }
+  }
+}
+
+resource "kubernetes_manifest" "keycloak_database_external_secret" {
+  manifest = {
+    "apiVersion" = "external-secrets.io/v1beta1"
+    "kind" = "ExternalSecret"
+    "metadata" = {
+      "name" = local.vault_sso_generator_name
+      "namespace" = local.namespace_sso
+    }
+    "spec" = {
+      "refreshInterval" = "24h" # once a day
+      "target" = {
+        "name" = var.vault_keycloak_database_secret_name
+        "template" = {
+          "type" = "Opaque"
+          "metadata" = {}
+          "data" = {
+            "db-name" = "keycloak"
+            "db-username" = "{{ .username }}"
+            "db-password" = "{{ .password }}"
+            "db-host" = format("*.%s.%s.svc.cluster.local", local.database_sso_service_name,local.namespace_sso)
+            "db-port" = "5432"
+          }
+        }
+      }
+      "dataFrom" = [{
+        "sourceRef" = {
+          "generatorRef" = {
+            "apiVersion" = "generators.external-secrets.io/v1alpha1"
+            "kind" = "VaultDynamicSecret"
+            "name" = local.vault_keycloak_database_name
+          }
+        }
+      }]
     }
   }
 }

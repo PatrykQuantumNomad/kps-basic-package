@@ -54,4 +54,6 @@ inputs = {
 
   vault_database_sso_tls_secret_name = "database-sso-tls"
   vault_database_sso_tls_ttl = "10d"
+
+  vault_keycloak_database_secret_name = "keycloak-database-data"
 }
