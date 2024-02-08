@@ -92,4 +92,6 @@ inputs = {
     username = "keycloak"
     password = "keycloak_temp" # temp keycloak user password for the keycloak database, only used during deployment
   }
+
+  database_port = 5432
 }

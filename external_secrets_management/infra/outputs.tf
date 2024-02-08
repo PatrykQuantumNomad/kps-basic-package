@@ -6,5 +6,20 @@
 
 output "database_sso_tls_secret_name" {
   value = var.vault_database_sso_tls_secret_name
-  description = "Name of the secret that contians the TLS for PostgreSQL in SSO namespace."
+  description = "Name of the secret that contains the TLS for PostgreSQL in SSO namespace."
+}
+
+output "keycloak_database_secret_name" {
+  value = var.vault_keycloak_database_secret_name
+  description = "Name of the secret that contains database data for Keycloak."
+}
+
+output "keycloak_admin_secret_name" {
+  value = var.vault_keycloak_admin_secret_name
+  description = "Name of the secret that contains Keycloak user admin credentials."
+}
+
+output "keycloak_database_secret_keys" {
+  value = local.database_sso_data_keys
+  description = "Secret key names for the database keycloak secret."
 }

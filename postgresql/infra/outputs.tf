@@ -18,3 +18,8 @@ output "database_username" {
   description = "Name of the Keycloak user in the Keycloak database."
   value       = var.auth_config.username
 }
+
+output "database_port" {
+  description = "Database port number."
+  value       = var.database_port
+}

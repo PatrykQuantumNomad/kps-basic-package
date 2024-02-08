@@ -43,3 +43,12 @@ data "terraform_remote_state" "vault_config" {
     prefix = var.data_vault_config_bucket_prefix
   }
 }
+
+# Retrieve Database SSO config from TF state
+data "terraform_remote_state" "database_sso" {
+  backend = "gcs"
+  config = {
+    bucket = var.data_database_sso_bucket
+    prefix = var.data_database_sso_bucket_prefix
+  }
+}

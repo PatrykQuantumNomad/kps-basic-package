@@ -127,3 +127,8 @@ variable "auth_config" {
   })
   description = "Initial database configuration."
 }
+
+variable "database_port" {
+  description = "PostgreSQL port to access the database."
+  type        = number
+}

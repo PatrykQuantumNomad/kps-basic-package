@@ -21,10 +21,20 @@ output "vault_kv_2_path" {
 
 output "vault_pki_database_sso_issuer_role_path" {
   value = "${vault_mount.pki_intermediate_databases.path}/issuer/${vault_pki_secret_backend_issuer.intermediate_database.issuer_ref}/issue/${vault_pki_secret_backend_role.intermediate_database_sso_role.name}"
-  description = "PKI Linkerd intermediate certificate issuer role path."
+  description = "PKI database SSO intermediate certificate issuer role REST path."
 }
 
 output "pki_database_sso_service_name" {
   value = var.pki_database_sso_service_name
   description = "Database SSO service name"
+}
+
+output "vault_database_sso_keycloak_static_role_path" {
+  value = "${vault_mount.database.path}/static-creds/${vault_database_secret_backend_static_role.postgresql_sso_keycloak.name}"
+  description = "Database Keycloak static role REST path."
+}
+
+output "kv_keycloak_admin_cred" {
+  value = local.kv_keycloak_admin_name
+  description = "Name of the Keycloak Admin credentials in KV secret engine."
 }

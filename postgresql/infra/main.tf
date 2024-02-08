@@ -14,6 +14,15 @@ primary:
   extraEnvVars:
     - name: POSTGRESQL_TIMEZONE
       value: "${var.audit_config.logTimezone}"
+
+EOF
+
+  primary_pg_hba_configuration = <<EOF
+primary:
+  pgHbaConfiguration: |-
+    hostssl     all             all             0.0.0.0/0               md5
+    hostssl     all             all             ::/0                    md5
+    local    all             all                                     md5
 EOF
 
   # using temp password to create the database, the credentials will be immediately rotated after deployment.
@@ -25,6 +34,15 @@ primary:
         #!/bin/bash
         set -o errexit -o nounset -o pipefail -o xtrace
         echo "Executing custom script."
+
+        cat << EOT > "$${POSTGRESQL_PGHBA_FILE}"
+        local    all        all                     trust
+        hostssl  all        all       0.0.0.0/0     trust
+        hostssl  all        all       ::/0          trust
+        EOT
+
+        pg_ctl reload
+
         export PGPASSWORD=${var.auth_config.postgresPassword}
         USERNAME=${var.auth_config.username}
         PASSWORD=${var.auth_config.password}
@@ -42,6 +60,7 @@ primary:
             psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -c "CREATE DATABASE \"$${DATABASE}\""
         fi
         psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$DATABASE" -c "GRANT ALL PRIVILEGES ON DATABASE \"$${DATABASE}\" TO \"$${USERNAME}\";"
+        psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -c "ALTER ROLE postgres WITH PASSWORD '${var.auth_config.postgresPassword}'"
 
         cat << EOT > "$${POSTGRESQL_PGHBA_FILE}"
         local    all        all                     md5
@@ -70,12 +89,18 @@ resource "helm_release" "postgresql" {
     "${file("values.yaml")}",
     local.extra_env_vars,
     local.initdb,
+    local.primary_pg_hba_configuration,
     yamlencode({primary={resources=var.primary_resources}})
   ]
 
   set {
     name  = "fullnameOverride"
     value = local.service_name
+  }
+
+  set {
+   name  = "service.ports.postgresql"
+   value = var.database_port
   }
 
   # Storage config

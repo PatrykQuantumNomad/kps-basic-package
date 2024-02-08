@@ -71,8 +71,6 @@ primary:
   extraVolumes: []
   service:
     type: ClusterIP
-    ports:
-      postgresql: 5432
   persistence:
     enabled: true
     mountPath: /bitnami/postgresql
