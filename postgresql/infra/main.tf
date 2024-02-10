@@ -60,6 +60,9 @@ primary:
             psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -c "CREATE DATABASE \"$${DATABASE}\""
         fi
         psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$DATABASE" -c "GRANT ALL PRIVILEGES ON DATABASE \"$${DATABASE}\" TO \"$${USERNAME}\";"
+        psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$DATABASE" -c "GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO \"$${USERNAME}\";"
+        psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$DATABASE" -c "GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO \"$${USERNAME}\";"
+        psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$DATABASE" -c "GRANT ALL PRIVILEGES ON ALL FUNCTIONS IN SCHEMA public TO \"$${USERNAME}\";"
         psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -c "ALTER ROLE postgres WITH PASSWORD '${var.auth_config.postgresPassword}'"
 
         cat << EOT > "$${POSTGRESQL_PGHBA_FILE}"
