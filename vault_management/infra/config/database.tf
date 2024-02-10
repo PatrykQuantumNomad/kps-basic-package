@@ -44,6 +44,7 @@ resource "vault_database_secret_backend_role" "postgresql_sso" {
   db_name    = vault_database_secret_backend_connection.postgres_sso.name
   creation_statements = [
     "CREATE ROLE \"{{name}}\" WITH LOGIN ENCRYPTED PASSWORD '{{password}}' VALID UNTIL '{{expiration}}'",
+    "GRANT ALL ON SCHEMA public TO \"{{name}}\"",
     "GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO \"{{name}}\"",
     "GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO \"{{name}}\"",
     "GRANT ALL PRIVILEGES ON ALL FUNCTIONS IN SCHEMA public TO \"{{name}}\""
