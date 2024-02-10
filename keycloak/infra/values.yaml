@@ -93,4 +93,4 @@ cache:
   stackFile: ""
 logging:
   output: default
-  level: DEBUG
+  level: INFO
