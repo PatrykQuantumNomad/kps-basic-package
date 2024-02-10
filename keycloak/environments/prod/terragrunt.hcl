@@ -44,17 +44,32 @@ inputs = {
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_gke_man_bucket_prefix = "gke/management/${local.environment}"
 
-  chart_version = "18.3.1"
+  # TF state for external secrets management
+  data_es_man_bucket = "tc-tekstack-kps-terraform-state-bucket"
+  data_es_man_bucket_prefix = "gke/security/external_secrets/management/${local.environment}"
+
+  # Ingress TF state config
+  data_ingress_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_ingress_bucket_prefix = "gke/ingress/nginx_ingress/${local.environment}"
+
+  # Certs TF state config
+  data_certs_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_certs_bucket_prefix = "gke/ingress/cert-manager/certs/${local.environment}"
+
+  chart_version = "18.3.4"
   chart_release_name = "keycloak"
 
   resources = {
     requests = {
-      cpu    = "50m"
-      memory = "128Mi"
+      cpu    = "500m"
+      memory = "512Mi"
     }
     limits = {
-      cpu    = "50m"
-      memory = "128Mi"
+      cpu    = "750m"
+      memory = "512Mi"
     }
   }
+
+  admin_username = "keycloak"
+  keycloak_domain = "login.kubert.tekstackapps.com"
 }

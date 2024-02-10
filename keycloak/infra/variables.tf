@@ -29,6 +29,8 @@ variable "cluster_location" {
   type        = string
 }
 
+# Data Sources
+
 variable "data_gke_man_bucket" {
   description = "TF state GCS bucket for GKE management"
   type        = string
@@ -38,6 +40,38 @@ variable "data_gke_man_bucket_prefix" {
   description = "Folder for the GCS bucket for GKE management"
   type        = string
 }
+
+variable "data_es_man_bucket" {
+  description = "TF state GCS bucket for external secrets management"
+  type        = string
+}
+
+variable "data_es_man_bucket_prefix" {
+  description = "Folder for the GCS bucket for external secrets management"
+  type        = string
+}
+
+variable "data_ingress_bucket" {
+  description = "The GCS bucket where the Ingress configuration is stored."
+  type        = string
+}
+
+variable "data_ingress_bucket_prefix" {
+  description = "The GCS bucket prefix where the Ingress configuration is stored."
+  type        = string
+}
+
+variable "data_certs_bucket" {
+  description = "The GCS bucket where the Certs configuration is stored."
+  type        = string
+}
+
+variable "data_certs_bucket_prefix" {
+  description = "The GCS bucket prefix where the Certs configuration is stored."
+  type        = string
+}
+
+# Helm chart
 
 variable "chart_version" {
   description = "Helm chart version to deploy."
@@ -61,4 +95,14 @@ variable "resources" {
     })
   })
   description = "Compute Resources required by the container. CPU/RAM requests/limits"
+}
+
+variable "admin_username" {
+  description = "Keycloak admin username."
+  type        = string
+}
+
+variable "keycloak_domain" {
+  type        = string
+  description = "Keycloak Ingress domain."
 }

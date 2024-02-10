@@ -6,11 +6,84 @@
 
 locals {
   namespace = data.terraform_remote_state.gke_man.outputs.kubert_sso_namespace
+
+  ingress = <<EOF
+ingress:
+  enabled: true
+  pathType: ImplementationSpecific
+  path: "{{ .Values.httpRelativePath }}"
+  ingressClassName: "${data.terraform_remote_state.ingress.outputs.ingress_class_name}"
+  tls: true
+  servicePort: http
+  hostname: "${var.keycloak_domain}"
+  annotations:
+    "nginx.ingress.kubernetes.io/proxy-buffer-size": "128k"
+    "external-dns.alpha.kubernetes.io/hostname": "${var.keycloak_domain}."
+    "cert-manager.io/cluster-issuer": ${data.terraform_remote_state.certs.outputs.letsencrypt_cluster_issuer_prod}
+    "nginx.ingress.kubernetes.io/server-snippet": |
+        location ~* /auth/realms/[^/]+/metrics {
+            return 444;
+        }
+    "nginx.ingress.kubernetes.io/limit-rps": "15"
+    "nginx.ingress.kubernetes.io/enable-cors": "true"
+    "nginx.ingress.kubernetes.io/cors-allow-methods": "*"
+    "nginx.ingress.kubernetes.io/cors-allow-origin": "https://${var.keycloak_domain}"
+    "nginx.ingress.kubernetes.io/cors-allow-credentials": "true"
+    "nginx.ingress.kubernetes.io/configuration-snippet": |
+        more_clear_headers "Server";
+        more_clear_headers "X-Powered-By";
+        more_set_headers "X-Frame-Options SAMEORIGIN";
+        more_set_headers "X-Xss-Protection: 1; mode=block";
+        more_set_headers "X-Content-Type-Options: nosniff";
+        more_set_headers "X-Permitted-Cross-Domain-Policies: none";
+        more_set_headers "Referrer-Policy: no-referrer";
+        more_set_headers "Content-Security-Policy: img-src 'self' data:; font-src 'self' data:; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline' 'self'; default-src https://${var.keycloak_domain}";
+        more_set_headers "Permissions-Policy: accelerometer=(),autoplay=(),camera=(),display-capture=(),document-domain=(),encrypted-media=(),fullscreen=(),geolocation=(),gyroscope=(),magnetometer=(),microphone=(),midi=(),payment=(),picture-in-picture=(),publickey-credentials-get=(),screen-wake-lock=(),sync-xhr=(self),usb=(),web-share=(self),xr-spatial-tracking=()";
+EOF
+
+  extra_vars = <<EOF
+extraEnvVars:
+  - name: KEYCLOAK_DATABASE_VENDOR
+    value: postgresql
+  - name: "KEYCLOAK_JDBC_PARAMS"
+    value: "&ssl=true&sslmode=verify-ca&sslrootcert=/certs/ca.crt"
+  - name: KEYCLOAK_HOSTNAME
+    value: "${var.keycloak_domain}"
+  - name: KEYCLOAK_ENABLE_HEALTH_ENDPOINTS
+    value: "true"
+  - name: KEYCLOAK_ROOT_LOG_LEVEL
+    value: "INFO"
+
+extraVolumeMounts:
+  - name: database-sso-tls
+    mountPath: /certs
+extraVolumes:
+  - name: database-sso-tls
+    secret:
+      secretName: "${data.terraform_remote_state.es_man.outputs.database_sso_tls_secret_name}"
+EOF
+
+  topologySpreadConstraints = {
+    "topologySpreadConstraints": [
+      {
+        "maxSkew": 1
+        "topologyKey": "topology.kubernetes.io/zone"
+        "whenUnsatisfiable": "DoNotSchedule"
+        "labelSelector": {
+          "matchLabels": {
+            "app.kubernetes.io/component": "keycloak"
+            "app.kubernetes.io/name": var.chart_release_name
+            "app.kubernetes.io/instance": var.chart_release_name
+          }
+        }
+      }
+    ]
+  }
 }
 
 # Deploy keycloak chart
 resource "helm_release" "keycloak" {
-  repository       = "https://charts.external-secrets.io"
+  repository       = "oci://registry-1.docker.io/bitnamicharts"
   chart            = "keycloak"
 
   name             = var.chart_release_name
@@ -20,5 +93,48 @@ resource "helm_release" "keycloak" {
   values = [
     "${file("values.yaml")}",
     yamlencode({resources=var.resources}),
+    local.ingress,
+    yamlencode(local.topologySpreadConstraints),
+    local.extra_vars
   ]
+
+  # Database config
+  set {
+    name = "externalDatabase.existingSecret"
+    value = data.terraform_remote_state.es_man.outputs.keycloak_database_secret_name
+  }
+  set {
+    name = "externalDatabase.existingSecretHostKey"
+    value = data.terraform_remote_state.es_man.outputs.keycloak_database_secret_keys.host_key
+  }
+  set {
+    name = "externalDatabase.existingSecretPortKey"
+    value = data.terraform_remote_state.es_man.outputs.keycloak_database_secret_keys.port_key
+  }
+  set {
+    name = "externalDatabase.existingSecretUserKey"
+    value = data.terraform_remote_state.es_man.outputs.keycloak_database_secret_keys.user_key
+  }
+  set {
+    name = "externalDatabase.existingSecretDatabaseKey"
+    value = data.terraform_remote_state.es_man.outputs.keycloak_database_secret_keys.database_key
+  }
+  set {
+    name = "externalDatabase.existingSecretPasswordKey"
+    value = data.terraform_remote_state.es_man.outputs.keycloak_database_secret_keys.password_key
+  }
+
+  # Admin user config
+  set {
+    name = "auth.adminUser"
+    value = var.admin_username
+  }
+  set {
+    name = "auth.existingSecret"
+    value = data.terraform_remote_state.es_man.outputs.keycloak_admin_secret_name
+  }
+  set {
+    name = "auth.passwordSecretKey"
+    value = "admin-password"
+  }
 }
