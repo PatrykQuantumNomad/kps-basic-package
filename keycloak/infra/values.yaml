@@ -4,17 +4,10 @@ tls:
 production: true
 proxy: edge
 httpRelativePath: "/"
-configuration: ""
-existingConfigmap: ""
-extraStartupArgs: ""
-extraEnvVars: []
-extraEnvVarsCM: ""
-extraEnvVarsSecret: ""
 containerPorts:
   http: 8080
   https: 8443
   infinispan: 7800
-extraContainerPorts: []
 podSecurityContext:
   enabled: true
   fsGroupChangePolicy: Always
@@ -50,14 +43,10 @@ readinessProbe:
 startupProbe:
   enabled: false
 automountServiceAccountToken: true
-podLabels: {}
-podAnnotations: {}
 podAntiAffinityPreset: hard
 updateStrategy:
   type: RollingUpdate
   rollingUpdate: {}
-extraVolumes: []
-extraVolumeMounts: []
 service:
   type: ClusterIP
   http:
@@ -92,5 +81,5 @@ cache:
   stackName: kubernetes
   stackFile: ""
 logging:
-  output: default
+  output: json
   level: INFO

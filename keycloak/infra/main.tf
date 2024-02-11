@@ -53,6 +53,8 @@ extraEnvVars:
     value: "true"
   - name: KEYCLOAK_ROOT_LOG_LEVEL
     value: "INFO"
+  - name: KEYCLOAK_EXTRA_ARGS_PREPENDED
+    value: "--spi-events-listener-jboss-logging-success-level=info --spi-events-listener-jboss-logging-error-level=info --spi-events-store-jpa-max-field-length=2500"
 
 extraVolumeMounts:
   - name: database-sso-tls
@@ -79,6 +81,11 @@ EOF
       }
     ]
   }
+
+  reloader = <<EOF
+commonAnnotations:
+  reloader.stakater.com/reload: "${data.terraform_remote_state.es_man.outputs.database_sso_tls_secret_name},${data.terraform_remote_state.es_man.outputs.keycloak_database_secret_name},${data.terraform_remote_state.es_man.outputs.keycloak_admin_secret_name}"
+EOF
 }
 
 # Deploy keycloak chart
@@ -95,7 +102,8 @@ resource "helm_release" "keycloak" {
     yamlencode({resources=var.resources}),
     local.ingress,
     yamlencode(local.topologySpreadConstraints),
-    local.extra_vars
+    local.extra_vars,
+    local.reloader
   ]
 
   # Database config
