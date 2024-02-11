@@ -59,10 +59,11 @@ primary:
         if [ "$db_exists" != "1" ]; then
             psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -c "CREATE DATABASE \"$${DATABASE}\""
         fi
-        psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$DATABASE" -c "GRANT ALL PRIVILEGES ON DATABASE \"$${DATABASE}\" TO \"$${USERNAME}\";"
-        psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$DATABASE" -c "GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO \"$${USERNAME}\";"
-        psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$DATABASE" -c "GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO \"$${USERNAME}\";"
-        psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$DATABASE" -c "GRANT ALL PRIVILEGES ON ALL FUNCTIONS IN SCHEMA public TO \"$${USERNAME}\";"
+        psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT ALL PRIVILEGES ON DATABASE \"$${DATABASE}\" TO \"$${USERNAME}\";"
+        psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT ALL ON SCHEMA public TO \"$${USERNAME}\";",
+        psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO \"$${USERNAME}\";"
+        psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO \"$${USERNAME}\";"
+        psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT ALL PRIVILEGES ON ALL FUNCTIONS IN SCHEMA public TO \"$${USERNAME}\";"
         psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -c "ALTER ROLE postgres WITH PASSWORD '${var.auth_config.postgresPassword}'"
 
         cat << EOT > "$${POSTGRESQL_PGHBA_FILE}"
@@ -74,6 +75,12 @@ primary:
         pg_ctl reload
 
         echo "Keycloak database and user have been created and configured. Postgres user password has been updated."
+EOF
+
+  reloader = <<EOF
+primary:
+  annotations:
+    reloader.stakater.com/reload: "${data.terraform_remote_state.es_man.outputs.database_sso_tls_secret_name}"
 EOF
 }
 
@@ -93,7 +100,8 @@ resource "helm_release" "postgresql" {
     local.extra_env_vars,
     local.initdb,
     local.primary_pg_hba_configuration,
-    yamlencode({primary={resources=var.primary_resources}})
+    yamlencode({primary={resources=var.primary_resources}}),
+    local.reloader
   ]
 
   set {

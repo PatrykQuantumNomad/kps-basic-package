@@ -61,9 +61,6 @@ primary:
   hostAliases: []
   hostNetwork: false
   hostIPC: false
-  labels: {}
-  annotations:
-    reloader.stakater.com/match: "true"
   podLabels: {}
   podAnnotations: {}
   podAntiAffinityPreset: soft
