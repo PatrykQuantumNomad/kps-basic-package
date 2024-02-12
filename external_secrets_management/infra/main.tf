@@ -175,7 +175,7 @@ resource "kubernetes_manifest" "keycloak_database_external_secret" {
       "namespace" = local.namespace_sso
     }
     "spec" = {
-      "refreshInterval" = "6h" # 4 times a day
+      "refreshInterval" = "20m" # every 20 minutes
       "target" = {
         "name" = var.vault_keycloak_database_secret_name
         "template" = {
