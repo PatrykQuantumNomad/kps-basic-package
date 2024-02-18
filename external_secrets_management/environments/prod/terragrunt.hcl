@@ -56,7 +56,7 @@ inputs = {
   data_database_sso_bucket_prefix = "gke/security/postgresql/${local.environment}"
 
   vault_database_sso_tls_secret_name = "database-sso-tls"
-  vault_database_sso_tls_ttl = "10d"
+  vault_database_sso_tls_ttl = "2d"
 
   vault_keycloak_database_secret_name = "keycloak-database-data"
   vault_keycloak_admin_secret_name = "keycloak-admin-user"
