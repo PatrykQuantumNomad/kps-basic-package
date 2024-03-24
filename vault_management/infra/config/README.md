@@ -37,6 +37,7 @@
 | pki\_database\_sso\_cert\_role | SSO databases backend role name for PKI intermediate cert. | `string` | n/a | yes |
 | pki\_database\_sso\_service\_name | SSO database service name used for cert allow domain. | `string` | n/a | yes |
 | pki\_database\_ttl\_seconds | Databases intermediate PKI time to live in seconds. | `number` | n/a | yes |
+| pki\_intermediate\_cert\_signed\_ttl\_seconds | TTL for the signed intermediate certificate | `number` | n/a | yes |
 | pki\_key\_bits | Specifies the number of bits to use. This must be changed to a valid value if the key\_type is ec, e.g., 224, 256, 384 or 521. | `string` | n/a | yes |
 | pki\_key\_type | Specifies the desired key type; must be rsa, ed25519 or ec. | `string` | n/a | yes |
 | pki\_max\_ttl\_seconds | Root PKI max time to live in seconds. | `number` | n/a | yes |
