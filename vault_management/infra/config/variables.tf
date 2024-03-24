@@ -170,6 +170,11 @@ variable "pki_database_sso_service_name" {
   type        = string
 }
 
+variable "pki_intermediate_cert_signed_ttl_seconds" {
+  description = "TTL for the signed intermediate certificate"
+  type        = number
+}
+
 # Database Config
 
 variable "database_path" {

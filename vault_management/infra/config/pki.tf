@@ -1,14 +1,22 @@
 /**
- * PKI resources for Vault config.
+ * Terraform configuration for setting up PKI (Public Key Infrastructure) in Vault.
+ *
+ * This setup creates and manages a root CA (Certificate Authority) and an intermediate CA
+ * specifically for database connections within a Kubernetes environment named Kubert.
+ *
+ * The configuration includes the creation of CAs, issuing certificates, and setting up roles
+ * for certificate issuance with specific constraints and configurations tailored for the database
+ * and SSO (Single Sign-On) service.
  *
  * Copyright 2024 Translucent Computing Inc.
  */
 
 locals {
+  # Fetch namespace for SSO from Terraform remote state
   namespace_sso = data.terraform_remote_state.gke_man.outputs.kubert_sso_namespace
 }
 
-# Create Linkerd root PKI backend
+# Create the root PKI backend on Vault for issuing root certificates
 resource "vault_mount" "pki" {
   type                      = "pki"
   path                      = "pki-root"
@@ -17,7 +25,7 @@ resource "vault_mount" "pki" {
   max_lease_ttl_seconds     = var.pki_max_ttl_seconds
 }
 
-# Create Intermediate PKI backend
+# Create an intermediate PKI backend on Vault for database certificates
 resource "vault_mount" "pki_intermediate_databases" {
   type                      =  vault_mount.pki.type
   path                      = "pki-intermediate-databases"
@@ -26,26 +34,26 @@ resource "vault_mount" "pki_intermediate_databases" {
   max_lease_ttl_seconds     = var.pki_database_max_ttl_seconds
 }
 
-# Create Kubert root cert
+# Generate the root certificate for the PKI
 resource "vault_pki_secret_backend_root_cert" "root_cert" {
   backend               = vault_mount.pki.path
   type                  = "internal"
   common_name           = "Kubert Root Certificate"
-  exclude_cn_from_sans  = true
-  ttl                   = var.pki_max_ttl_seconds
+  exclude_cn_from_sans  = true # Exclude the CN from the SANs to avoid conflicts
+  ttl                   = var.pki_max_ttl_seconds # TTL for the root certificate
   format                = "pem"
   private_key_format    = "der"
   key_type              = var.pki_key_type
   key_bits              = var.pki_key_bits
-  ou                    = var.cert_ou
+  ou                    = var.cert_ou # Organizational Unit
   organization          = var.cert_organization
   country               = var.cert_country
   locality              = var.cert_locality
   province              = var.cert_province
-  issuer_name           = "kubert-root-issuer"
+  issuer_name           = "kubert-root-issuer" # Issuer name for identification
 }
 
-# vault root pki urls
+# Configuration of URLs for the root CA
 resource "vault_pki_secret_backend_config_urls" "pkirootca" {
   backend                 = vault_mount.pki.path
   issuing_certificates    = ["${data.terraform_remote_state.vault.outputs.vault_url}/v1/${vault_mount.pki.path}/ca"]
@@ -53,7 +61,7 @@ resource "vault_pki_secret_backend_config_urls" "pkirootca" {
 }
 
 
-# Request Intermedieate Cert from Int PKI backend
+# Request an intermediate certificate for the databases from the intermediate PKI backend
 resource "vault_pki_secret_backend_intermediate_cert_request" "cert_request_database" {
   backend              = vault_mount.pki_intermediate_databases.path
   type                 = vault_pki_secret_backend_root_cert.root_cert.type
@@ -70,12 +78,12 @@ resource "vault_pki_secret_backend_intermediate_cert_request" "cert_request_data
   province             = var.cert_province
 }
 
-# Create Intermediate Cert signed with Root CA cert
+# Sign the intermediate certificate with the root CA
 resource "vault_pki_secret_backend_root_sign_intermediate" "sign_database" {
   backend              = vault_mount.pki.path
   csr                  = vault_pki_secret_backend_intermediate_cert_request.cert_request_database.csr
   common_name          = vault_pki_secret_backend_intermediate_cert_request.cert_request_database.common_name
-  ttl                  = var.pki_database_ttl_seconds
+  ttl                  = var.pki_intermediate_cert_signed_ttl_seconds # TTL for the signed intermediate certificate
   format               = "pem"
   exclude_cn_from_sans = true
   ou                   = var.cert_ou
@@ -85,26 +93,27 @@ resource "vault_pki_secret_backend_root_sign_intermediate" "sign_database" {
   province             = var.cert_province
 }
 
-# Submit the signed CA cert to PKI intermediate backend
+# Submit the signed intermediate CA certificate back to the intermediate backend
 resource "vault_pki_secret_backend_intermediate_set_signed" "intermediate_database" {
   backend     = vault_mount.pki_intermediate_databases.path
   certificate = vault_pki_secret_backend_root_sign_intermediate.sign_database.certificate_bundle
 }
 
-# intermediate  pki urls
+# Configure URLs for the intermediate PKI backend
 resource "vault_pki_secret_backend_config_urls" "pki" {
   backend                 = vault_mount.pki_intermediate_databases.path
   issuing_certificates    = ["${data.terraform_remote_state.vault.outputs.vault_url}/v1/${vault_mount.pki_intermediate_databases.path}/ca"]
   crl_distribution_points = ["${data.terraform_remote_state.vault.outputs.vault_url}/v1/${vault_mount.pki_intermediate_databases.path}/crl"]
 }
 
-# manage the intermediate database issuer
+# Establish the intermediate database issuer within the intermediate backend
 resource "vault_pki_secret_backend_issuer" "intermediate_database" {
   backend     = vault_mount.pki_intermediate_databases.path
   issuer_ref  = vault_pki_secret_backend_intermediate_set_signed.intermediate_database.imported_issuers[0]
   issuer_name = "kubert-intermediate-database-issuer"
 }
 
+# Configure a role for issuing database SSO certificates
 resource "vault_pki_secret_backend_role" "intermediate_database_sso_role" {
   backend          = vault_mount.pki_intermediate_databases.path
   issuer_ref       = vault_pki_secret_backend_issuer.intermediate_database.issuer_ref

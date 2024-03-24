@@ -1,5 +1,15 @@
 /**
- * Main resources for postgresql deployment.
+ * Terraform configuration for deploying PostgreSQL in Kubernetes.
+ *
+ * This setup includes configurations for:
+ * - TLS for secure connections.
+ * - Initial database and user setup for Keycloak, with immediate password rotation for security.
+ * - pg_hba.conf for managing connection authentication.
+ * - Resource allocations for the PostgreSQL pod.
+ * - Integration with reloader for automatic reloads on secret changes.
+ *
+ * The deployment leverages Helm for managing the PostgreSQL chart within the specified Kubernetes namespace,
+ * ensuring secure and efficient database operations tailored for the Kubert SSO environment.
  *
  * Copyright 2024 Translucent Computing Inc.
  */
@@ -9,6 +19,7 @@ locals {
 
   service_name = data.terraform_remote_state.vault_config.outputs.pki_database_sso_service_name
 
+  // Custom environment variables for the PostgreSQL Helm chart.
   extra_env_vars = <<EOF
 primary:
   extraEnvVars:
@@ -17,6 +28,7 @@ primary:
 
 EOF
 
+  // Custom pg_hba.conf configuration for PostgreSQL.
   primary_pg_hba_configuration = <<EOF
 primary:
   pgHbaConfiguration: |-
@@ -84,7 +96,7 @@ primary:
 EOF
 }
 
-# Deploy PostgreSQL chart
+# Deploy PostgreSQL using the Helm chart with custom configurations for security and efficiency.
 resource "helm_release" "postgresql" {
   repository       = "oci://registry-1.docker.io/bitnamicharts"
   chart            = "postgresql"
@@ -94,7 +106,7 @@ resource "helm_release" "postgresql" {
   namespace        = local.namespace
   timeout          = 600
 
-  # helm values
+  // Compilation of values for the Helm chart, including custom configurations and resource allocations.
   values = [
     "${file("values.yaml")}",
     local.extra_env_vars,
@@ -104,14 +116,16 @@ resource "helm_release" "postgresql" {
     local.reloader
   ]
 
+  // Additional configurations set directly, including service name and TLS setup.
+
   set {
     name  = "fullnameOverride"
     value = local.service_name
   }
 
   set {
-   name  = "service.ports.postgresql"
-   value = var.database_port
+    name  = "service.ports.postgresql"
+    value = var.database_port
   }
 
   # Storage config
