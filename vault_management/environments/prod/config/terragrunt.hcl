@@ -79,6 +79,9 @@ inputs = {
   pki_ttl_seconds     = 25920000 # 60*60*24*365 300 days
   pki_max_ttl_seconds = 31536000 # 60*60*24*365 365 days
 
+  ## Intermediate certificate
+  pki_intermediate_cert_signed_ttl_seconds = 25920000 # 60*60*24*365 300 days
+
   ## database intermediate Cert
   pki_database_key_type        = "ec"
   pki_database_key_bits        = "256"
