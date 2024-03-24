@@ -1,23 +1,35 @@
 /**
- * Main resource for external secrets configuration.
+ * Terraform configuration for managing external secrets in Kubernetes,
+ * leveraging Vault for dynamic secret generation and static secret retrieval.
+ * This setup facilitates secure access to database credentials and TLS certificates for SSO,
+ * as well as Keycloak database credentials, within a Kubernetes environment named Kubert.
+ *
+ * External secrets are dynamically generated for database SSO and statically retrieved for Keycloak,
+ * ensuring credentials are securely managed and rotated according to policies defined in Vault.
  *
  * Copyright 2024 Translucent Computing Inc.
  */
 
 locals {
+  # Retrieve the database SSO service name from the Vault Terraform state
   database_sso_service_name = data.terraform_remote_state.vault_config.outputs.pki_database_sso_service_name
 
+  # Namespaces from the GKE management Terraform state, used to deploy secrets
   namespace_sso = data.terraform_remote_state.gke_man.outputs.kubert_sso_namespace
   namespace_security = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
 
+  # Names for the dynamic secret generators
   vault_sso_generator_name = "vault-database-sso-pki"
   vault_keycloak_database_name = "vault-keycloak-database-role"
 
+  # Database service details, fetched from the database SSO Terraform state
   database_sso_name = data.terraform_remote_state.database_sso.outputs.database_name
   database_sso_port = data.terraform_remote_state.database_sso.outputs.database_port
 
+  # The name of the SecretStore custom resource representing Vault
   vault_secret_store_name = "vault-backend"
 
+  # Key mappings for database connection details in the generated Kubernetes secret
   database_sso_data_keys = {
     host_key = "db-host"
     port_key = "db-port"
@@ -26,62 +38,12 @@ locals {
     password_key = "db-password"
   }
 
+  # Keycloak admin credentials key, retrieved from the Vault Terraform state
   kv_keycloak_admin_cred = data.terraform_remote_state.vault_config.outputs.kv_keycloak_admin_cred
 }
 
-resource "kubernetes_manifest" "vault_pki_generator" {
-  manifest = {
-    "apiVersion" = "generators.external-secrets.io/v1alpha1"
-    "kind" = "VaultDynamicSecret"
-    "metadata" = {
-      "name" = local.vault_sso_generator_name
-      "namespace" = local.namespace_sso
-    }
-    "spec" = {
-      "method" = "POST"
-      "path" = data.terraform_remote_state.vault_config.outputs.vault_pki_database_sso_issuer_role_path
-      "parameters" = {
-        "common_name" = local.database_sso_service_name
-        "alt_names" = join(", ",[
-          format("%s",local.database_sso_service_name),
-          format("*.%s.%s.svc.cluster.local", local.database_sso_service_name,local.namespace_sso),
-          format("%s.%s.svc.cluster.local", local.database_sso_service_name,local.namespace_sso),
-          format("*.%s-hl.%s.svc.cluster.local", local.database_sso_service_name,local.namespace_sso),
-          format("%s-hl.%s.svc.cluster.local", local.database_sso_service_name,local.namespace_sso)
-        ])
-        "ip_sans" = "127.0.0.1"
-        "format" = "pem"
-        "private_key_format" = "pem"
-        "ttl" = var.vault_database_sso_tls_ttl
-      }
-      "provider" = {
-        "server" = data.terraform_remote_state.vault.outputs.vault_url
-        "caProvider" = {
-          "name" = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
-          "key"  = "ca.crt"
-          "type" = "Secret"
-        }
-        "tls" = {
-          "certSecretRef" = {
-            "name" = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
-            "key"  = "tls.crt"
-          }
-          "keySecretRef" = {
-            "name" = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
-            "key"  = "tls.key"
-          }
-        }
-        "auth" = {
-          "kubernetes" = {
-            "role" = data.terraform_remote_state.vault_config.outputs.generic_kubernetes_vault_auth_role_name
-            "mountPath" = data.terraform_remote_state.vault_config.outputs.vault_kubernetes_path
-          }
-        }
-      }
-    }
-  }
-}
-
+# External secret for SSO database credentials
+# Utilizes the dynamic secret generator to create and manage TLS certificates for secure database access.
 resource "kubernetes_manifest" "vault_pki_external_secret" {
   manifest = {
     "apiVersion" = "external-secrets.io/v1beta1"
@@ -127,45 +89,9 @@ resource "kubernetes_manifest" "vault_pki_external_secret" {
   }
 }
 
-resource "kubernetes_manifest" "vault_database_sso_static_role_generator" {
-  manifest = {
-    "apiVersion" = "generators.external-secrets.io/v1alpha1"
-    "kind" = "VaultDynamicSecret"
-    "metadata" = {
-      "name" = local.vault_keycloak_database_name
-      "namespace" = local.namespace_sso
-    }
-    "spec" = {
-      "method" = "GET"
-      "path" = data.terraform_remote_state.vault_config.outputs.vault_database_sso_keycloak_static_role_path
-      "provider" = {
-        "server" = data.terraform_remote_state.vault.outputs.vault_url
-        "caProvider" = {
-          "name" = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
-          "key"  = "ca.crt"
-          "type" = "Secret"
-        }
-        "tls" = {
-          "certSecretRef" = {
-            "name" = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
-            "key"  = "tls.crt"
-          }
-          "keySecretRef" = {
-            "name" = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
-            "key"  = "tls.key"
-          }
-        }
-        "auth" = {
-          "kubernetes" = {
-            "role" = data.terraform_remote_state.vault_config.outputs.generic_kubernetes_vault_auth_role_name
-            "mountPath" = data.terraform_remote_state.vault_config.outputs.vault_kubernetes_path
-          }
-        }
-      }
-    }
-  }
-}
-
+# External secret for Keycloak database credentials
+# Leverages a static role generator for retrieving consistent database credentials for Keycloak,
+# managed and rotated by Vault.
 resource "kubernetes_manifest" "keycloak_database_external_secret" {
   manifest = {
     "apiVersion" = "external-secrets.io/v1beta1"
@@ -203,47 +129,9 @@ resource "kubernetes_manifest" "keycloak_database_external_secret" {
   }
 }
 
-resource "kubernetes_manifest" "vault_secret_store" {
-  manifest = {
-    "apiVersion" = "external-secrets.io/v1beta1"
-    "kind" = "SecretStore"
-    "metadata" = {
-      "name" = local.vault_secret_store_name
-      "namespace" = local.namespace_sso
-    }
-    "spec" = {
-      "provider" = {
-        "vault" = {
-          "server" = data.terraform_remote_state.vault.outputs.vault_url
-          "path" = data.terraform_remote_state.vault_config.outputs.vault_kv_2_path
-          "version" = "v2"
-          "caProvider" = {
-            "name" = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
-            "key"  = "ca.crt"
-            "type" = "Secret"
-          }
-          "tls" = {
-            "certSecretRef" = {
-              "name" = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
-              "key"  = "tls.crt"
-            }
-            "keySecretRef" = {
-              "name" = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
-              "key"  = "tls.key"
-            }
-          }
-          "auth" = {
-            "kubernetes" = {
-              "role" = data.terraform_remote_state.vault_config.outputs.generic_kubernetes_vault_auth_role_name
-              "mountPath" = data.terraform_remote_state.vault_config.outputs.vault_kubernetes_path
-            }
-          }
-        }
-      }
-    }
-  }
-}
-
+# External secret for Keycloak admin credentials
+# Manages the retrieval of Keycloak admin credentials, ensuring secure and controlled access to
+# administrative functions.
 resource "kubernetes_manifest" "keycloak_admin_secret" {
   manifest = {
     "apiVersion" = "external-secrets.io/v1beta1"
