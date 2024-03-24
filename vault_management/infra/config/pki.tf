@@ -1,5 +1,6 @@
 /**
  * Terraform configuration for setting up PKI (Public Key Infrastructure) in Vault.
+ *
  * This setup creates and manages a root CA (Certificate Authority) and an intermediate CA
  * specifically for database connections within a Kubernetes environment named Kubert.
  *
