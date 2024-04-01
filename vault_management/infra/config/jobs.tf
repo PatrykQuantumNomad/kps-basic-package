@@ -33,5 +33,4 @@ module "vault_job_database_sso_rotate_root" {
         vault_database_mount_path = vault_mount.database.path
         database_connection_name  = vault_database_secret_backend_connection.postgres_sso.name
       }
-  job_args_additional = [local.kv_keycloak_admin_name]
 }
