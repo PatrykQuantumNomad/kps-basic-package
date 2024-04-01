@@ -44,4 +44,13 @@ inputs = {
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_gke_man_bucket_prefix = "gke/management/${local.environment}"
 
+  # Vault TF state config
+  data_vault_bucket          = "tc-tekstack-kps-terraform-state-bucket"
+  data_vault_bucket_prefix = "gke/security/vault/${local.environment}"
+
+  # Vault config TF state config
+  data_vault_config_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_vault_config_bucket_prefix = "gke/security/vault/${local.environment}/config"
+
+  kube_job_image = "northamerica-northeast2-docker.pkg.dev/tcinc-dev/tc-tekstack-kps-na-ne2-docker-images/kube-job:314ffd1"
 }
