@@ -66,7 +66,27 @@ variable "data_vault_config_bucket_prefix" {
   type        = string
 }
 
+variable "data_keycloak_bucket" {
+  description = "TF state GCS bucket for Keycloak deployment."
+  type        = string
+}
+
+variable "data_keycloak_bucket_prefix" {
+  description = "Folder for the GCS bucket for Keycloak deployment."
+  type        = string
+}
+
 variable "kube_job_image" {
   description = "Docker image to use to execute Kube job."
+  type        = string
+}
+
+variable "terraform_client_id" {
+  description = "Keycloak Terraform client Id"
+  type        = string
+}
+
+variable "keycloak_client_terraform_path" {
+  description = "Vault KV path for Keycloak Terraform client secret."
   type        = string
 }

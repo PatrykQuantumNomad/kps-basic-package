@@ -9,6 +9,7 @@
 | namespace | The namespace to deploy the ConfigMap and Job. | `string` | n/a | yes |
 | script\_args | Additional script arguments. | `map(string)` | n/a | yes |
 | script\_path | Local path to the script template that will be saved in the config map as a bash script. | `string` | n/a | yes |
+| use\_linkerd\_await | Whether to use linkerd-await utility to gracefully shutdown the Linkerd proxy. | `bool` | `false` | no |
 | vault\_kubernetes\_auth\_role | The Vault Kubernetes auth role name used by Vault Agent. | `string` | n/a | yes |
 | vault\_tls\_secret\_name | The Vault TLS Kubernetes secret name to be used by Vault Agent. | `string` | n/a | yes |
 | vault\_url | The Vault URL to the Vault service deployed in Kubernetes. | `string` | n/a | yes |

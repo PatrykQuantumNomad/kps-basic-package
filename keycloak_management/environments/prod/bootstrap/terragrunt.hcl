@@ -52,5 +52,12 @@ inputs = {
   data_vault_config_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_vault_config_bucket_prefix = "gke/security/vault/${local.environment}/config"
 
-  kube_job_image = "northamerica-northeast2-docker.pkg.dev/tcinc-dev/tc-tekstack-kps-na-ne2-docker-images/kube-job:314ffd1"
+  # Keycloak TF state config
+  data_keycloak_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_keycloak_bucket_prefix = "gke/security/keycloak/${local.environment}"
+
+  kube_job_image = "northamerica-northeast2-docker.pkg.dev/tcinc-dev/tc-tekstack-kps-na-ne2-docker-images/kube-job:f86c8c4"
+
+  terraform_client_id            = "terraform-admin"
+  keycloak_client_terraform_path = "client/keycloak/terraform"
 }

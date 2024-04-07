@@ -28,3 +28,5 @@ log "Rotating root database password."
 rotate_root_db_password "$${VAULT_TOKEN}" "$${VAULT_ADDR}" "$${DATABASE_MOUNT_PATH}" \
     "$${DATABASE_CONNECTION_NAME}" "$${curl_opts[@]}" \
     || error_exit "Failed to rotate root database password for connection $${DATABASE_CONNECTION_NAME}."
+
+echo "Main job completed" > /tmp/job-complete
