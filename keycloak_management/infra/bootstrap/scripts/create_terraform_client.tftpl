@@ -1,0 +1,154 @@
+#!/usr/bin/env bash
+
+# This script automates the creation and configuration of a Keycloak client
+# for managing Keycloak settings via Terraform. It securely retrieves necessary
+# credentials from Vault, creates the Keycloak client, and stores the client
+# secret back in Vault.
+#
+# Copyright 2022 Translucent Computing Inc
+
+# Bash safeties: exit on error, no unset variables, pipelines can't hide errors
+set -o errexit -o nounset -o pipefail
+
+# Configuration variables: customize these as needed for your environment
+VAULT_ADDR="${vault_url}"
+VAULT_TLS_CA_FILE="${certs_path}/ca.crt"
+VAULT_TLS_CERT_FILE="${certs_path}/tls.crt"
+VAULT_TLS_KEY_FILE="${certs_path}/tls.key"
+
+KEYCLOAK_ADDR="${keycloak_url}"
+KEYCLOAK_ADMIN_USERNAME="${keycloak_admin_user}"
+KEYCLOAK_REALM="${keycloak_realm}"
+
+KV_PATH="${vault_kv_mount_path}"
+KEYCLOAK_ADMIN_PASSWORD_PATH="${vault_kv_keycloak_admin_path}"
+
+TERRAFORM_CLIENT_ID="${terraform_client_id}"
+KEYCLOAK_CLIENT_TERRAFORM_PATH="${keycloak_client_terraform_path}"
+
+# Vault token injected and created by Vault Agent
+VAULT_TOKEN=$(cat /vault/secrets/token)
+
+# Curl options to be used with curl to Vault
+curl_opts=("--location" "--silent" "--fail" "--cacert" "$${VAULT_TLS_CA_FILE}" "--cert" "$${VAULT_TLS_CERT_FILE}" "--key" "$${VAULT_TLS_KEY_FILE}")
+
+# Source utility scripts for additional functionality
+source /kubert/utils//helper.sh
+source /kubert/utils/vault_support.sh
+source /kubert/utils/keycloak_support.sh
+
+# Get keycloak password from vault
+log "Read KV Keycload Admin password"
+KEYCLOAK_ADMIN_PASSWORD=$(read_kv2_secret "$${VAULT_TOKEN}" "$${VAULT_ADDR}" "$${KV_PATH}" \
+    "$${KEYCLOAK_ADMIN_PASSWORD_PATH}" "-" "$${curl_opts[@]}" | jq -r '.password')
+
+# Retrieve the access token for Keycloak
+log "Retrieving Access Token"
+ACCESS_TOKEN=$(get_access_token "$${KEYCLOAK_ADDR}" "$${KEYCLOAK_REALM}" "$${KEYCLOAK_ADMIN_USERNAME}" \
+    "$${KEYCLOAK_ADMIN_PASSWORD}")
+
+# JSON configuration for the Keycloak client
+client_config_json='{
+    "enabled": true,
+    "clientId": "'"$${TERRAFORM_CLIENT_ID}"'",
+    "name": "Terraform Admin",
+    "description": "Client to manage Keycloak from terraform.",
+    "protocol": "openid-connect",
+    "rootUrl": "",
+    "adminUrl": "",
+    "baseUrl": "",
+    "webOrigins": [],
+    "redirectUris": [],
+    "consentRequired": false,
+    "alwaysDisplayInConsole": false,
+    "clientAuthenticatorType": "client-secret",
+    "publicClient": false,
+    "bearerOnly": false,
+    "standardFlowEnabled": false,
+    "implicitFlowEnabled": false,
+    "directAccessGrantsEnabled": false,
+    "serviceAccountsEnabled": true,
+    "frontchannelLogout": false,
+    "fullScopeAllowed": true,
+    "notBefore": 0,
+    "nodeReRegistrationTimeout": -1,
+    "defaultClientScopes": ["web-origins", "role_list", "profile", "roles", "email"],
+    "optionalClientScopes": ["address", "phone", "offline_access", "microprofile-jwt"],
+    "protocolMappers": [
+        {
+            "name": "Client IP Address",
+            "protocol": "openid-connect",
+            "protocolMapper": "oidc-usersessionmodel-note-mapper",
+            "config": {
+                "user.session.note": "clientAddress",
+                "id.token.claim": "true",
+                "access.token.claim": "true",
+                "claim.name": "clientAddress",
+                "jsonType.label": "String"
+            }
+        },
+        {
+            "name": "Client Host",
+            "protocol": "openid-connect",
+            "protocolMapper": "oidc-usersessionmodel-note-mapper",
+            "config": {
+                "user.session.note": "clientHost",
+                "id.token.claim": "true",
+                "access.token.claim": "true",
+                "claim.name": "clientHost",
+                "jsonType.label": "String"
+            }
+        },
+        {
+            "name": "Client ID",
+            "protocol": "openid-connect",
+            "protocolMapper": "oidc-usersessionmodel-note-mapper",
+            "config": {
+                "user.session.note": "clientId",
+                "id.token.claim": "true",
+                "access.token.claim": "true",
+                "claim.name": "clientId",
+                "jsonType.label": "String"
+            }
+        }
+    ],
+    "access": {
+        "view": true,
+        "configure": true,
+        "manage": true
+    }
+}'
+
+# Create Keycloak client
+log "Creating Terraform Client"
+create_keycloak_client "$${KEYCLOAK_ADDR}" "$${KEYCLOAK_REALM}" "$${ACCESS_TOKEN}" "$${client_config_json}"
+
+# Get Terraform client ID
+log "Retrieving Terraform client keycloak ID"
+CLIENT_ID=$(get_client_id "$${KEYCLOAK_ADDR}" "$${KEYCLOAK_REALM}" "$${ACCESS_TOKEN}" "$${TERRAFORM_CLIENT_ID}")
+
+# Get Terraform service account ID
+log "Retrieving Terraform service account keycloak ID"
+SERVICE_ACCOUNT_ID=$(get_service_account_user_id "$${KEYCLOAK_ADDR}" "$${KEYCLOAK_REALM}" "$${ACCESS_TOKEN}" "$${CLIENT_ID}")
+
+# Assign admin role to Terraform service account
+log "Assign Keycloak Admin role"
+assign_admin_role "$${KEYCLOAK_ADDR}" "$${KEYCLOAK_REALM}" "$${ACCESS_TOKEN}" "$${SERVICE_ACCOUNT_ID}"
+
+# Get Terraform client secret
+log "Retrieve Client Secret For Terraform Client"
+CLIENT_SECRET=$(get_client_secret "$${KEYCLOAK_ADDR}" "$${KEYCLOAK_REALM}" "$${ACCESS_TOKEN}" "$${CLIENT_ID}")
+
+# Store Keycloak client secret in Vault
+log "Creating KV2 payload"
+secret_data=$(jq --null-input \
+    --arg client_id "$${TERRAFORM_CLIENT_ID}" \
+    --arg client_secret "$${CLIENT_SECRET}" \
+    '{"options": {}, "data": { "client_id": $client_id, "client_secret": $client_secret}}')
+
+log "Store credentials in Vault"
+store_kv2_secret "$${VAULT_TOKEN}" "$${VAULT_ADDR}" "$${KV_PATH}" \
+    "$${KEYCLOAK_CLIENT_TERRAFORM_PATH}" "$${secret_data}" "$${curl_opts[@]}" \
+    || error_exit "Failed to store kv2 data."
+
+echo "Main job completed" > /tmp/job-complete

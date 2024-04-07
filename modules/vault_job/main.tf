@@ -7,6 +7,10 @@
 locals {
   certs_path = "/certs"
   config_map_script_name = "run.sh"
+  linkerd_await_args = var.use_linkerd_await ? ["/kubert/linkerd-await", "--shutdown", "--"] : []
+  script_with_args = ["/scripts/${local.config_map_script_name}${
+                              length(var.job_args_additional) > 0 ? " ${join(" ", var.job_args_additional)}" : ""
+                            }"]
 }
 
 resource "kubernetes_config_map" "script" {
@@ -53,11 +57,37 @@ resource "kubernetes_job" "script_job" {
           run_as_user = 10000
           run_as_group = 10000
         }
+        init_container {
+          name = "create-log-file"
+          image = "busybox:1.36.1"
+          command = ["/bin/sh", "-c"]
+          args = ["touch /tmp/logfile.log"]
+          volume_mount {
+            name = "logs"
+            mount_path = "/tmp"
+          }
+        }
         container {
-          name    = "job"
-          image   = var.kube_job_image
-          command = ["/bin/bash", "-c"]
-          args    = ["/scripts/${local.config_map_script_name} ${join(" ", var.job_args_additional)}"]
+          name = "job-logs"
+          image = "busybox:1.36.1"
+          args = [
+            "/bin/sh",
+            "-c",
+            "tail -f /tmp/logfile.log & tail_pid=$!; while true; do if test -f /tmp/job-complete; then echo 'Job complete file found, exiting...'; kill $tail_pid; wait $tail_pid; exit 0; else sleep 1; fi; done"
+          ]
+          volume_mount {
+            name = "logs"
+            mount_path = "/tmp"
+          }
+        }
+        container {
+          name   = "job"
+          image = var.kube_job_image
+          args  = concat(local.linkerd_await_args, local.script_with_args)
+          env {
+            name = "LOG_FILE"
+            value = "/tmp/logfile.log"
+          }
 
           volume_mount {
             name = "certs"
@@ -67,6 +97,10 @@ resource "kubernetes_job" "script_job" {
           volume_mount {
             name = "scripts"
             mount_path = "/scripts"
+          }
+          volume_mount {
+            name = "logs"
+            mount_path = "/tmp"
           }
         }
         volume {
@@ -81,6 +115,10 @@ resource "kubernetes_job" "script_job" {
             name = kubernetes_config_map.script.metadata[0].name
             default_mode = "0777"
           }
+        }
+        volume {
+          name = "logs"
+          empty_dir {}
         }
         restart_policy = "Never"
       }

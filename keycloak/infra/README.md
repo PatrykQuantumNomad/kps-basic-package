@@ -24,6 +24,9 @@
 
 ## Outputs
 
-No outputs.
+| Name | Description |
+|------|-------------|
+| keycloak\_admin\_username | Keycloak admin username |
+| keycloak\_domain | Keycloak public domain |
 
 <!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->

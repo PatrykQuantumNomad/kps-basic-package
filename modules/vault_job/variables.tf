@@ -49,3 +49,9 @@ variable "vault_url" {
   description = "The Vault URL to the Vault service deployed in Kubernetes."
   type        = string
 }
+
+variable "use_linkerd_await" {
+  description = "Whether to use linkerd-await utility to gracefully shutdown the Linkerd proxy."
+  type        = bool
+  default     = false
+}
