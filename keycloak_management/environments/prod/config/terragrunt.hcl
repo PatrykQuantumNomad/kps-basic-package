@@ -43,4 +43,58 @@ inputs = {
   # TF state for GKE management
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_gke_man_bucket_prefix = "gke/management/${local.environment}"
+
+  # Vault TF state config
+  data_vault_bucket          = "tc-tekstack-kps-terraform-state-bucket"
+  data_vault_bucket_prefix = "gke/security/vault/${local.environment}"
+
+  # Vault config TF state config
+  data_vault_config_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_vault_config_bucket_prefix = "gke/security/vault/${local.environment}/config"
+
+  # Keycloak TF state config
+  data_keycloak_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_keycloak_bucket_prefix = "gke/security/keycloak/${local.environment}"
+
+  # Admin users
+  admin_users = [
+    "patryk@translucentcomputing.com"
+  ]
+
+  # Ops users
+  ops_users = [
+    "robert@translucentcomputing.com",
+    "patryk@translucentcomputing.com"
+  ]
+
+  # Google provider
+  hosted_domain            = "translucentcomputing.com"
+  google_vault_client_path = "client/google"
+
+  # Ops realm
+  realm_ops                                         = "ops"
+  realm_ops_display_name                            = "Ops"
+  realm_ops_display_name_html                       = "<div class=\"kc-logo-text\"><span>Ops</span></div>"
+  realm_ops_access_token_lifespan                   = "1m"
+  realm_ops_access_token_lifespan_for_implicit_flow = "15m"
+  realm_ops_sso_session_idle_timeout                = "30m"
+  realm_ops_sso_session_max_lifespan                = "10h"
+
+  # Ops role
+  role_ops_name        = "ops"
+  role_ops_description = "Realm role assgined to Ops users."
+
+  # Ops group
+  group_ops_name = "ops"
+
+  # Clients
+  client_grafana_client_id         = "grafana"
+  client_grafana_name              = "Grafana Login"
+  client_grafana_description       = "Login config for Grafana dashboard for TEKStack Dev cluster."
+  client_grafana_redirect_url      = "https://grafana.tekstack-dev-cluster.tekstackapps.com/login/generic_oauth"
+  client_grafana_role_claim_name   = "roles"
+  client_grafana_role_admin        = "Admin"
+  client_grafana_role_editor       = "Editor"
+  client_grafana_role_viewer       = "Viewer"
+  client_grafana_vault_client_path = "client/keycloak/grafana"
 }

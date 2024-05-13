@@ -63,3 +63,8 @@ projects:
   workflow: kube-deploy
   autoplan:
     when_modified: ["*.hcl", "../*.hcl", "../../../infra/bootstrap/*.tf", "../../../infra/bootstrap/scripts/*.tftpl"]
+- name: keycloak-management-config-prod
+  dir: keycloak_management/environments/prod/config
+  workflow: kube-deploy-with-vault-keycloak
+  autoplan:
+    when_modified: ["*.hcl", "../*.hcl", "../../../infra/config/*.tf"]
