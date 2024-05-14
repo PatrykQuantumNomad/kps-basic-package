@@ -167,7 +167,7 @@ resource "keycloak_authentication_execution" "automatically_set_existing_user" {
 
 # Retrieve google credentials
 data "vault_generic_secret" "google_ops" {
-  path = "${data.terraform_remote_state.vault-management.outputs.vault_kv_2_path}/${var.google_vault_client_path}"
+  path = "${data.terraform_remote_state.vault_config.outputs.vault_kv_2_path}/${var.google_vault_client_path}"
 }
 
 # Configure Google provider
