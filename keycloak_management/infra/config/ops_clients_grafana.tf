@@ -69,7 +69,7 @@ resource "keycloak_role" "client_role_grafana_viewer" {
 
 # save grafana client secret into Vault
 resource "vault_generic_secret" "kv_grafana" {
-  path = "${data.terraform_remote_state.vault-management.outputs.vault_kv_2_path}/${var.client_grafana_vault_client_path}"
+  path = "${data.terraform_remote_state.vault_config.outputs.vault_kv_2_path}/${var.client_grafana_vault_client_path}"
 
   data_json = <<EOT
 {
