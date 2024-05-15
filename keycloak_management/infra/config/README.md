@@ -1,10 +1,56 @@
 <!-- BEGINNING OF PRE-COMMIT-TERRAFORM DOCS HOOK -->
 ## Inputs
 
-No inputs.
+| Name | Description | Type | Default | Required |
+|------|-------------|------|---------|:--------:|
+| admin\_users | List of admin usernames | `list(string)` | n/a | yes |
+| client\_grafana\_client\_id | The Client ID for this client, referenced in the URI during authentication and in issued tokens. | `string` | n/a | yes |
+| client\_grafana\_description | The description of this client in the GUI. | `string` | n/a | yes |
+| client\_grafana\_name | The display name of this client in the GUI. | `string` | n/a | yes |
+| client\_grafana\_redirect\_url | Redirect URL to Grafana after login. | `string` | n/a | yes |
+| client\_grafana\_role\_admin | Admin Grafana role | `string` | n/a | yes |
+| client\_grafana\_role\_claim\_name | The name of the claim to insert into a token. | `string` | n/a | yes |
+| client\_grafana\_role\_editor | Editor Grafana role | `string` | n/a | yes |
+| client\_grafana\_role\_viewer | Viewer Grafana role | `string` | n/a | yes |
+| client\_grafana\_vault\_client\_path | KV secret path to Grafana client in Vault. | `string` | n/a | yes |
+| cluster\_location | Cluster zone or region. | `string` | n/a | yes |
+| cluster\_name | Cluster name. | `string` | n/a | yes |
+| data\_gke\_man\_bucket | TF state GCS bucket for GKE management. | `string` | n/a | yes |
+| data\_gke\_man\_bucket\_prefix | Folder for the GCS bucket for GKE management. | `string` | n/a | yes |
+| data\_keycloak\_bucket | TF state GCS bucket for Keycloak deployment. | `string` | n/a | yes |
+| data\_keycloak\_bucket\_prefix | Folder for the GCS bucket for Keycloak deployment. | `string` | n/a | yes |
+| data\_vault\_bucket | TF state GCS bucket for Vault deployment. | `string` | n/a | yes |
+| data\_vault\_bucket\_prefix | Folder for the GCS bucket for Vault deployment. | `string` | n/a | yes |
+| data\_vault\_config\_bucket | TF state GCS bucket for Vault configuration. | `string` | n/a | yes |
+| data\_vault\_config\_bucket\_prefix | Folder for the GCS bucket for Vault configuration. | `string` | n/a | yes |
+| environment | The deployment environment. | `string` | n/a | yes |
+| google\_vault\_client\_path | KV secret path to Google provider credentials in Vault. | `string` | n/a | yes |
+| group\_ops\_name | Name of Ops group | `string` | n/a | yes |
+| hosted\_domain | Domain that Google will only list accounts for. | `string` | n/a | yes |
+| impersonate\_account | The service account that TF used for Google provider. | `string` | n/a | yes |
+| ops\_users | List of Ops usernames | `list(string)` | n/a | yes |
+| project\_id | Project ID. | `string` | n/a | yes |
+| realm\_ops | Name of Ops realm | `string` | n/a | yes |
+| realm\_ops\_access\_token\_lifespan | The amount of time an access token can be used before it expires. | `string` | n/a | yes |
+| realm\_ops\_access\_token\_lifespan\_for\_implicit\_flow | The amount of time an access token issued with the OpenID Connect Implicit Flow can be used before it expires. | `string` | n/a | yes |
+| realm\_ops\_display\_name | Realm Ops name of the realm that is shown when logging into admin console. | `string` | n/a | yes |
+| realm\_ops\_display\_name\_html | Realm Ops name of the realm that is rendered as HTML when logging into admin console. | `string` | n/a | yes |
+| realm\_ops\_sso\_session\_idle\_timeout | The amount of time a session can be idle before it expires. | `string` | n/a | yes |
+| realm\_ops\_sso\_session\_max\_lifespan | The maximum amount of time before a session expires regardless of activity. | `string` | n/a | yes |
+| region | Project default region. | `string` | n/a | yes |
+| role\_ops\_description | Description of Ops role | `string` | n/a | yes |
+| role\_ops\_name | Name of Ops role | `string` | n/a | yes |
 
 ## Outputs
 
-No outputs.
+| Name | Description |
+|------|-------------|
+| client\_grafana\_role\_admin | Grafana Admin role name |
+| client\_grafana\_role\_editor | Grafana Editor role name |
+| client\_grafana\_role\_viewer | Grafana Viewer role name |
+| client\_grafana\_token\_role\_claim\_name | Grafana JSON JWT field for roles. |
+| client\_grafana\_vault\_kv\_path | Grafana Vault KV path to credentials |
+| keycloak\_ops\_realm | Keycloak Ops realm name |
+| trusted\_domain | Keycloak domain trusted for Google provider. |
 
 <!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->

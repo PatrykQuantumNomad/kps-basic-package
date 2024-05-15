@@ -1,0 +1,197 @@
+/*
+    Copyright 2022 Translucent Computing Inc
+
+    Variable definitions.
+*/
+
+variable "impersonate_account" {
+  type        = string
+  description = "The service account that TF used for Google provider."
+}
+
+variable "environment" {
+  description = "The deployment environment."
+  type        = string
+}
+
+variable "project_id" {
+  description = "Project ID."
+  type        = string
+}
+
+variable "region" {
+  description = "Project default region."
+  type        = string
+}
+
+variable "cluster_name" {
+  description = "Cluster name."
+  type        = string
+}
+
+variable "cluster_location" {
+  description = "Cluster zone or region."
+  type        = string
+}
+
+# TF data sources
+
+variable "data_gke_man_bucket" {
+  description = "TF state GCS bucket for GKE management."
+  type        = string
+}
+
+variable "data_gke_man_bucket_prefix" {
+  description = "Folder for the GCS bucket for GKE management."
+  type        = string
+}
+
+variable "data_vault_bucket" {
+  description = "TF state GCS bucket for Vault deployment."
+  type        = string
+}
+
+variable "data_vault_bucket_prefix" {
+  description = "Folder for the GCS bucket for Vault deployment."
+  type        = string
+}
+
+variable "data_vault_config_bucket" {
+  description = "TF state GCS bucket for Vault configuration."
+  type        = string
+}
+
+variable "data_vault_config_bucket_prefix" {
+  description = "Folder for the GCS bucket for Vault configuration."
+  type        = string
+}
+
+variable "data_keycloak_bucket" {
+  description = "TF state GCS bucket for Keycloak deployment."
+  type        = string
+}
+
+variable "data_keycloak_bucket_prefix" {
+  description = "Folder for the GCS bucket for Keycloak deployment."
+  type        = string
+}
+
+
+variable "hosted_domain" {
+  type        = string
+  description = "Domain that Google will only list accounts for."
+}
+
+variable "google_vault_client_path" {
+  type        = string
+  description = "KV secret path to Google provider credentials in Vault."
+}
+
+variable "admin_users" {
+  type        = list(string)
+  description = "List of admin usernames"
+}
+
+variable "realm_ops" {
+  type        = string
+  description = "Name of Ops realm"
+}
+
+variable "realm_ops_display_name" {
+  type        = string
+  description = "Realm Ops name of the realm that is shown when logging into admin console."
+}
+
+variable "realm_ops_display_name_html" {
+  type        = string
+  description = "Realm Ops name of the realm that is rendered as HTML when logging into admin console."
+}
+
+variable "realm_ops_access_token_lifespan" {
+  type        = string
+  description = "The amount of time an access token can be used before it expires."
+}
+
+variable "realm_ops_access_token_lifespan_for_implicit_flow" {
+  type        = string
+  description = "The amount of time an access token issued with the OpenID Connect Implicit Flow can be used before it expires."
+}
+
+variable "realm_ops_sso_session_idle_timeout" {
+  type        = string
+  description = "The amount of time a session can be idle before it expires."
+}
+
+variable "realm_ops_sso_session_max_lifespan" {
+  type        = string
+  description = "The maximum amount of time before a session expires regardless of activity."
+}
+
+variable "ops_users" {
+  type        = list(string)
+  description = "List of Ops usernames"
+}
+
+variable "role_ops_name" {
+  type        = string
+  description = "Name of Ops role"
+}
+
+variable "role_ops_description" {
+  type        = string
+  description = "Description of Ops role"
+}
+
+variable "group_ops_name" {
+  type        = string
+  description = "Name of Ops group"
+}
+
+####################
+# Clients Variables
+####################
+
+variable "client_grafana_client_id" {
+  type        = string
+  description = "The Client ID for this client, referenced in the URI during authentication and in issued tokens."
+}
+
+variable "client_grafana_name" {
+  type        = string
+  description = "The display name of this client in the GUI."
+}
+
+variable "client_grafana_description" {
+  type        = string
+  description = "The description of this client in the GUI."
+}
+
+variable "client_grafana_redirect_url" {
+  type        = string
+  description = "Redirect URL to Grafana after login."
+}
+
+variable "client_grafana_role_claim_name" {
+  type        = string
+  description = "The name of the claim to insert into a token."
+}
+
+variable "client_grafana_role_admin" {
+  type        = string
+  description = "Admin Grafana role"
+}
+
+variable "client_grafana_role_editor" {
+  type        = string
+  description = "Editor Grafana role"
+}
+
+variable "client_grafana_role_viewer" {
+  type        = string
+  description = "Viewer Grafana role"
+}
+
+variable "client_grafana_vault_client_path" {
+  type        = string
+  description = "KV secret path to Grafana client in Vault."
+}

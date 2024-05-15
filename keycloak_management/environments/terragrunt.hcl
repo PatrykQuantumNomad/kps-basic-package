@@ -21,6 +21,7 @@ locals {
   provider_google_version     = local.environment_vars.locals.provider_google_version
   provider_kubernetes_version = local.environment_vars.locals.provider_kubernetes_version
   provider_keycloak_version   = local.environment_vars.locals.provider_keycloak_version
+  provider_vault_version      = local.environment_vars.locals.provider_vault_version
 }
 
 
@@ -65,6 +66,10 @@ terraform {
     keycloak = {
       source  = "mrparkers/keycloak"
       version = "${local.provider_keycloak_version}"
+    }
+    vault = {
+      source = "hashicorp/vault"
+      version = "${local.provider_vault_version}"
     }
   }
 }
