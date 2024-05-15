@@ -43,6 +43,14 @@
 
 ## Outputs
 
-No outputs.
+| Name | Description |
+|------|-------------|
+| client\_grafana\_role\_admin | Grafana Admin role name |
+| client\_grafana\_role\_editor | Grafana Editor role name |
+| client\_grafana\_role\_viewer | Grafana Viewer role name |
+| client\_grafana\_token\_role\_claim\_name | Grafana JSON JWT field for roles. |
+| client\_grafana\_vault\_kv\_path | Grafana Vault KV path to credentials |
+| keycloak\_ops\_realm | Keycloak Ops realm name |
+| trusted\_domain | Keycloak domain trusted for Google provider. |
 
 <!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->

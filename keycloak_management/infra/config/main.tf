@@ -1,7 +1,7 @@
 /**
 *  Main resources for managing Keycloak
 *
-*  Copyright 2022 Translucent Computing Inc
+*  Copyright 2024 Translucent Computing Inc
 */
 
 # Configure Vault provider
@@ -154,6 +154,21 @@ resource "keycloak_group_roles" "group_admin_roles" {
     keycloak_role.client_role_grafana_editor.id,
     keycloak_role.client_role_grafana_viewer.id,
   ]
+}
+
+# Create Keycloak TC user to link with Google provider users
+resource "keycloak_user" "users-admin" {
+  for_each = toset(var.admin_users)
+
+  realm_id = data.keycloak_realm.realm_master.id
+  username = each.value
+  email    = each.value
+  enabled  = true
+  lifecycle {
+    ignore_changes = [
+      federated_identity
+    ]
+  }
 }
 
 # add users to admin group

@@ -1,0 +1,40 @@
+/*
+    Copyright 2024 Translucent Computing Inc
+
+    Outputs for managing Keycloak
+*/
+
+output "keycloak_ops_realm" {
+  value       = var.realm_ops
+  description = "Keycloak Ops realm name"
+}
+
+output "trusted_domain" {
+  value       = var.hosted_domain
+  description = "Keycloak domain trusted for Google provider."
+}
+
+output "client_grafana_role_admin" {
+  value       = var.client_grafana_role_admin
+  description = "Grafana Admin role name"
+}
+
+output "client_grafana_role_editor" {
+  value       = var.client_grafana_role_editor
+  description = "Grafana Editor role name"
+}
+
+output "client_grafana_role_viewer" {
+  value       = var.client_grafana_role_viewer
+  description = "Grafana Viewer role name"
+}
+
+output "client_grafana_vault_kv_path" {
+  value       = var.client_grafana_vault_client_path
+  description = "Grafana Vault KV path to credentials"
+}
+
+output "client_grafana_token_role_claim_name" {
+  value       = var.client_grafana_role_claim_name
+  description = "Grafana JSON JWT field for roles."
+}
