@@ -169,11 +169,6 @@ resource "keycloak_user" "users-admin" {
     user_id           = each.value
     user_name         = each.value
   }
-  lifecycle {
-    ignore_changes = [
-      federated_identity
-    ]
-  }
 }
 
 # add users to admin group
