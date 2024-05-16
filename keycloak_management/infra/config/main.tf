@@ -164,6 +164,11 @@ resource "keycloak_user" "users-admin" {
   username = each.value
   email    = each.value
   enabled  = true
+  federated_identity = {
+    identity_provider = keycloak_oidc_google_identity_provider.google.alias
+    user_id           = each.value
+    user_name         = each.value
+  }
   lifecycle {
     ignore_changes = [
       federated_identity
