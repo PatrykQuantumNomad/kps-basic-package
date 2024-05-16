@@ -147,6 +147,29 @@ data "vault_generic_secret" "google_ops" {
   path = "${data.terraform_remote_state.vault_config.outputs.vault_kv_2_path}/${var.google_vault_client_path}"
 }
 
+# create custom flow
+resource "keycloak_authentication_flow" "flow_kubert_ops" {
+  realm_id = keycloak_realm.realm_ops.id
+  alias    = "kubert-first-login"
+}
+
+# first step in the google login flow is to create user if it does not exist
+resource "keycloak_authentication_execution" "create_user_if_unique_ops" {
+  realm_id          = keycloak_realm.realm_ops.id
+  parent_flow_alias = keycloak_authentication_flow.flow_kubert.alias
+  authenticator     = "idp-create-user-if-unique"
+  requirement       = "ALTERNATIVE"
+}
+
+# OR link google user to keycloak user
+resource "keycloak_authentication_execution" "automatically_set_existing_user_ops" {
+  depends_on        = [keycloak_authentication_execution.create_user_if_unique]
+  realm_id          = keycloak_realm.realm_ops.id
+  parent_flow_alias = keycloak_authentication_flow.flow_kubert.alias
+  authenticator     = "idp-auto-link"
+  requirement       = "ALTERNATIVE"
+}
+
 # Configure Google provider
 resource "keycloak_oidc_google_identity_provider" "google_ops" {
   realm                         = keycloak_realm.realm_ops.id
@@ -157,7 +180,7 @@ resource "keycloak_oidc_google_identity_provider" "google_ops" {
   hosted_domain                 = var.hosted_domain
   use_user_ip_param             = true
   sync_mode                     = "IMPORT"
-  first_broker_login_flow_alias = keycloak_authentication_flow.flow_kubert.alias
+  first_broker_login_flow_alias = keycloak_authentication_flow.flow_kubert_ops.alias
   client_id                     = data.vault_generic_secret.google_ops.data["client_id"]
   client_secret                 = data.vault_generic_secret.google_ops.data["client_secret"]
 }

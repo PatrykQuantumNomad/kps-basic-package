@@ -118,13 +118,13 @@ data "vault_generic_secret" "google" {
 
 # create custom flow
 resource "keycloak_authentication_flow" "flow_kubert" {
-  realm_id = keycloak_realm.realm_ops.id
+  realm_id = data.keycloak_realm.realm_master.id
   alias    = "kubert-first-login"
 }
 
 # first step in the google login flow is to create user if it does not exist
 resource "keycloak_authentication_execution" "create_user_if_unique" {
-  realm_id          = keycloak_realm.realm_ops.id
+  realm_id          = data.keycloak_realm.realm_master.id
   parent_flow_alias = keycloak_authentication_flow.flow_kubert.alias
   authenticator     = "idp-create-user-if-unique"
   requirement       = "ALTERNATIVE"
@@ -133,7 +133,7 @@ resource "keycloak_authentication_execution" "create_user_if_unique" {
 # OR link google user to keycloak user
 resource "keycloak_authentication_execution" "automatically_set_existing_user" {
   depends_on        = [keycloak_authentication_execution.create_user_if_unique]
-  realm_id          = keycloak_realm.realm_ops.id
+  realm_id          = data.keycloak_realm.realm_master.id
   parent_flow_alias = keycloak_authentication_flow.flow_kubert.alias
   authenticator     = "idp-auto-link"
   requirement       = "ALTERNATIVE"
