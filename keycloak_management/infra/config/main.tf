@@ -157,14 +157,15 @@ resource "keycloak_group_roles" "group_admin_roles" {
 }
 
 # Create Keycloak TC user to link with Google provider users
-resource "keycloak_user" "users-admin" {
+resource "keycloak_user" "users_admin" {
   for_each = toset(var.admin_users)
 
   realm_id = data.keycloak_realm.realm_master.id
   username = each.value
   email    = each.value
   enabled  = true
-  federated_identity = {
+
+  federated_identity {
     identity_provider = keycloak_oidc_google_identity_provider.google.alias
     user_id           = each.value
     user_name         = each.value
