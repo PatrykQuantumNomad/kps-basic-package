@@ -63,8 +63,7 @@ inputs = {
 
   # Ops users
   ops_users = [
-    "robert@translucentcomputing.com",
-    "patryk@translucentcomputing.com"
+    "robert@translucentcomputing.com"
   ]
 
   # Google provider
