@@ -142,29 +142,6 @@ resource "keycloak_realm_events" "realm_events_ops" {
   ]
 }
 
-# create custom flow
-resource "keycloak_authentication_flow" "flow_kubert" {
-  realm_id = keycloak_realm.realm_ops.id
-  alias    = "kubert-first-login"
-}
-
-# first step in the google login flow is to create user if it does not exist
-resource "keycloak_authentication_execution" "create_user_if_unique" {
-  realm_id          = keycloak_realm.realm_ops.id
-  parent_flow_alias = keycloak_authentication_flow.flow_kubert.alias
-  authenticator     = "idp-create-user-if-unique"
-  requirement       = "ALTERNATIVE"
-}
-
-# OR link google user to keycloak user
-resource "keycloak_authentication_execution" "automatically_set_existing_user" {
-  depends_on        = [keycloak_authentication_execution.create_user_if_unique]
-  realm_id          = keycloak_realm.realm_ops.id
-  parent_flow_alias = keycloak_authentication_flow.flow_kubert.alias
-  authenticator     = "idp-auto-link"
-  requirement       = "ALTERNATIVE"
-}
-
 # Retrieve google credentials
 data "vault_generic_secret" "google_ops" {
   path = "${data.terraform_remote_state.vault_config.outputs.vault_kv_2_path}/${var.google_vault_client_path}"
@@ -196,7 +173,7 @@ resource "keycloak_openid_client_scope" "client_scope_group" {
 
 # Create Keycloak TC user to link with Google provider users
 resource "keycloak_user" "users_ops" {
-  for_each = toset(var.ops_users)
+  for_each = toset(concat(var.ops_users, var.admin_users))
 
   realm_id = keycloak_realm.realm_ops.id
   username = each.value
