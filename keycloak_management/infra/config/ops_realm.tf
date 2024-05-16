@@ -156,16 +156,16 @@ resource "keycloak_authentication_flow" "flow_kubert_ops" {
 # first step in the google login flow is to create user if it does not exist
 resource "keycloak_authentication_execution" "create_user_if_unique_ops" {
   realm_id          = keycloak_realm.realm_ops.id
-  parent_flow_alias = keycloak_authentication_flow.flow_kubert.alias
+  parent_flow_alias = keycloak_authentication_flow.flow_kubert_ops.alias
   authenticator     = "idp-create-user-if-unique"
   requirement       = "ALTERNATIVE"
 }
 
 # OR link google user to keycloak user
 resource "keycloak_authentication_execution" "automatically_set_existing_user_ops" {
-  depends_on        = [keycloak_authentication_execution.create_user_if_unique]
+  depends_on        = [keycloak_authentication_execution.create_user_if_unique_ops]
   realm_id          = keycloak_realm.realm_ops.id
-  parent_flow_alias = keycloak_authentication_flow.flow_kubert.alias
+  parent_flow_alias = keycloak_authentication_flow.flow_kubert_ops.alias
   authenticator     = "idp-auto-link"
   requirement       = "ALTERNATIVE"
 }
