@@ -32,7 +32,7 @@ resource "keycloak_group" "group_admin_ops" {
 
 # add users to ops group
 resource "keycloak_group_memberships" "group_admin_members_ops" {
-  depends_on = [ keycloak_user.users_admin ]
+  depends_on = [ keycloak_user.users_admin, keycloak_user.users_ops ]
   realm_id = keycloak_realm.realm_ops.id
   group_id = keycloak_group.group_admin_ops.id
   members  = concat(var.ops_users, var.admin_users)

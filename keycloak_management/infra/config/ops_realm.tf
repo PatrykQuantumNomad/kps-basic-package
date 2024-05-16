@@ -185,22 +185,6 @@ resource "keycloak_oidc_google_identity_provider" "google_ops" {
   client_secret                 = data.vault_generic_secret.google_ops.data["client_secret"]
 }
 
-# Create Keycloak user to link with Google provider users
-resource "keycloak_user" "users_ops" {
-  for_each = toset(var.ops_users)
-
-  realm_id       = keycloak_realm.realm_ops.id
-  username       = each.value
-  email          = each.value
-  enabled        = true
-  email_verified = true
-  lifecycle {
-    ignore_changes = [
-      federated_identity
-    ]
-  }
-}
-
 # Create client scope to add group to token
 resource "keycloak_openid_client_scope" "client_scope_group" {
   realm_id               = keycloak_realm.realm_ops.id
@@ -208,4 +192,21 @@ resource "keycloak_openid_client_scope" "client_scope_group" {
   description            = "When requested, this scope will map a user's group memberships to a claim"
   include_in_token_scope = true
   gui_order              = 1
+}
+
+# Create Keycloak TC user to link with Google provider users
+resource "keycloak_user" "users_ops" {
+  for_each = toset(var.ops_users)
+
+  realm_id = keycloak_realm.realm_ops.id
+  username = each.value
+  email    = each.value
+  enabled  = true
+  email_verified = true
+
+  federated_identity {
+    identity_provider = keycloak_oidc_google_identity_provider.google.alias
+    user_id           = each.value
+    user_name         = each.value
+  }
 }
