@@ -150,7 +150,7 @@ data "vault_generic_secret" "google_ops" {
 # create custom flow
 resource "keycloak_authentication_flow" "flow_kubert_ops" {
   realm_id = keycloak_realm.realm_ops.id
-  alias    = "kubert-first-login"
+  alias    = "kubert-first-login-ops"
 }
 
 # first step in the google login flow is to create user if it does not exist
