@@ -30,23 +30,6 @@ resource "keycloak_group" "group_admin_ops" {
   name     = var.group_ops_name
 }
 
-# Create Keycloak TC user to link with Google provider users
-resource "keycloak_user" "users_ops" {
-  for_each = toset(var.ops_users)
-
-  realm_id = keycloak_realm.realm_ops.id
-  username = each.value
-  email    = each.value
-  enabled  = true
-  email_verified = true
-
-  federated_identity {
-    identity_provider = keycloak_oidc_google_identity_provider.google.alias
-    user_id           = each.value
-    user_name         = each.value
-  }
-}
-
 # add users to ops group
 resource "keycloak_group_memberships" "group_admin_members_ops" {
   depends_on = [ keycloak_user.users_admin, keycloak_user.users_ops ]
