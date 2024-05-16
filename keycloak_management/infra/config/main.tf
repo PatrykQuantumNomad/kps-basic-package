@@ -164,6 +164,7 @@ resource "keycloak_user" "users_admin" {
   username = each.value
   email    = each.value
   enabled  = true
+  email_verified = true
 
   federated_identity {
     identity_provider = keycloak_oidc_google_identity_provider.google.alias
@@ -173,7 +174,8 @@ resource "keycloak_user" "users_admin" {
 }
 
 # add users to admin group
-resource "keycloak_group_memberships" "group_admin-members" {
+resource "keycloak_group_memberships" "group_admin_members" {
+  depends_on = [ keycloak_user.users_admin ]
   realm_id = data.keycloak_realm.realm_master.id
   group_id = keycloak_group.group_admin.id
   members  = var.admin_users
