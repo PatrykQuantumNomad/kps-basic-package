@@ -194,7 +194,7 @@ resource "keycloak_openid_client_scope" "client_scope_group" {
   gui_order              = 1
 }
 
-# Create Keycloak TC user to link with Google provider users
+# Create Keycloak TC user
 resource "keycloak_user" "users_ops" {
   for_each = toset(concat(var.ops_users, var.admin_users))
 
@@ -203,10 +203,4 @@ resource "keycloak_user" "users_ops" {
   email    = each.value
   enabled  = true
   email_verified = true
-
-  federated_identity {
-    identity_provider = keycloak_oidc_google_identity_provider.google.alias
-    user_id           = each.value
-    user_name         = each.value
-  }
 }
