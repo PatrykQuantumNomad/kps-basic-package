@@ -180,7 +180,7 @@ resource "keycloak_group_roles" "group_admin_roles" {
   ]
 }
 
-# Create Keycloak TC user to link with Google provider users
+# Create Keycloak TC user
 resource "keycloak_user" "users_admin" {
   for_each = toset(var.admin_users)
 
@@ -189,12 +189,6 @@ resource "keycloak_user" "users_admin" {
   email    = each.value
   enabled  = true
   email_verified = true
-
-  federated_identity {
-    identity_provider = keycloak_oidc_google_identity_provider.google.alias
-    user_id           = each.value
-    user_name         = each.value
-  }
 }
 
 # add users to admin group
