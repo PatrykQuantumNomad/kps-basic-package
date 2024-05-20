@@ -90,6 +90,10 @@ path "${vault_mount.database.path}/static-creds/*" {
 path "sys/policies/password/*" {
   capabilities = ["read"]
 }
+# Access to metrics endpoint
+path "sys/metrics" {
+  capabilities = ["read", "list"]
+}
 EOT
 }
 
