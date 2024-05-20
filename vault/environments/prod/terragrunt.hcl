@@ -144,4 +144,6 @@ inputs = {
   }
 
   database_sso_volume_mount_path = "/vault/database_sso"
+
+  prometheus_retention_time = "24h"
 }

@@ -28,6 +28,7 @@
 | impersonate\_account | The service account that TF used for Google provider. | `string` | n/a | yes |
 | injector\_resources | Compute Resources required by the container. CPU/RAM requests/limits | <pre>object({<br>    requests = object({<br>      cpu    = string<br>      memory = string<br>    })<br>    limits = object({<br>      cpu    = string<br>      memory = string<br>    })<br>  })</pre> | n/a | yes |
 | project\_id | Project ID. | `string` | n/a | yes |
+| prometheus\_retention\_time | Specifies the amount of time that Prometheus metrics are retained in memory. | `string` | n/a | yes |
 | region | Project default region. | `string` | n/a | yes |
 | server\_resources | Compute Resources required by the container. CPU/RAM requests/limits | <pre>object({<br>    requests = object({<br>      cpu    = string<br>      memory = string<br>    })<br>    limits = object({<br>      cpu    = string<br>      memory = string<br>    })<br>  })</pre> | n/a | yes |
 | vault\_cert\_namespace\_label\_selector | Label key/value to used for Namespaces and Namespace selectors to allow replication of Vault certs. | <pre>object({<br>    key   = string<br>    value = string<br>  })</pre> | n/a | yes |
