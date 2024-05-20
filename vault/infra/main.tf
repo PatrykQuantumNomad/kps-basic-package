@@ -40,9 +40,9 @@ server:
             tls_require_and_verify_client_cert = "true"
             tls_client_ca_file = "${local.vault_cert_path}/ca.crt"
 
-            # Enable unauthenticated metrics access
             telemetry {
-              unauthenticated_metrics_access = "true"
+              prometheus_retention_time = "${var.prometheus_retention_time}"
+              disable_hostname          = true
             }
           }
 
