@@ -50,6 +50,7 @@
 | Name | Description |
 |------|-------------|
 | generic\_kubernetes\_vault\_auth\_role\_name | Name of Vault Kubernetes Auth role. |
+| kv\_grafana\_admin\_cred | Name of the Grafana Admin credentials in KV secret engine. |
 | kv\_keycloak\_admin\_cred | Name of the Keycloak Admin credentials in KV secret engine. |
 | pki\_database\_sso\_service\_name | Database SSO service name |
 | vault\_database\_sso\_keycloak\_static\_role\_path | Database Keycloak static role REST path. |
