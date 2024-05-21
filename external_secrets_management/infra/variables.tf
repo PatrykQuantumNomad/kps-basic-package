@@ -92,3 +92,23 @@ variable "vault_keycloak_admin_secret_name" {
   description = "The secret name of Kubernetes secret that contains Keycloak admin user credentials."
   type        = string
 }
+
+variable "vault_grafana_admin_secret_name" {
+  description = "The secret name of Kubernetes secret that contains Grafana admin user credentials."
+  type        = string
+}
+
+variable "grafana_admin_secret_user_value" {
+  description = "Grafana admin username."
+  type        = string
+}
+
+variable "grafana_admin_secret_user_key" {
+  description = "Grafana admin username secret key."
+  type        = string
+}
+
+variable "grafana_admin_secret_password_key" {
+  description = "Grafana admin password secret key."
+  type        = string
+}

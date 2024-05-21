@@ -17,6 +17,7 @@ locals {
   # Namespaces from the GKE management Terraform state, used to deploy secrets
   namespace_sso = data.terraform_remote_state.gke_man.outputs.kubert_sso_namespace
   namespace_security = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
+  namespace_observability = data.terraform_remote_state.gke_man.outputs.kubert_observability_namespace
 
   # Names for the dynamic secret generators
   vault_sso_generator_name = "vault-database-sso-pki"
@@ -40,6 +41,9 @@ locals {
 
   # Keycloak admin credentials key, retrieved from the Vault Terraform state
   kv_keycloak_admin_cred = data.terraform_remote_state.vault_config.outputs.kv_keycloak_admin_cred
+
+  # Grafana admin credentials key, retrieved from the Vault Terraform state
+  kv_grafana_admin_cred = data.terraform_remote_state.vault_config.outputs.kv_grafana_admin_cred
 }
 
 # External secret for SSO database credentials
@@ -160,6 +164,43 @@ resource "kubernetes_manifest" "keycloak_admin_secret" {
         "secretKey" = "password"
         "remoteRef" = {
           "key" = local.kv_keycloak_admin_cred
+          "property" = "password"
+        }
+      }]
+    }
+  }
+}
+
+# External secret for Grafana admin credentials
+resource "kubernetes_manifest" "grafana_admin_secret" {
+  manifest = {
+    "apiVersion" = "external-secrets.io/v1beta1"
+    "kind" = "ExternalSecret"
+    "metadata" = {
+      "name" = "grafana-admin-user"
+      "namespace" = local.namespace_observability
+    }
+    "spec" = {
+      "refreshInterval" = "48h" # every 2 days
+      "secretStoreRef" = {
+        "name" = local.vault_secret_store_name
+        "kind" = "SecretStore"
+      }
+      "target" = {
+        "name" = var.vault_grafana_admin_secret_name
+        "template" = {
+          "type" = "Opaque"
+          "metadata" = {}
+          "data" = {
+            "${var.grafana_admin_secret_password_key}" = "{{ .password }}",
+            "${var.grafana_admin_secret_user_key}" = "${var.grafana_admin_secret_user_value}"
+          }
+        }
+      }
+      "data" = [{
+        "secretKey" = "password"
+        "remoteRef" = {
+          "key" = local.kv_grafana_admin_cred
           "property" = "password"
         }
       }]

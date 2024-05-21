@@ -23,3 +23,18 @@ output "keycloak_database_secret_keys" {
   value = local.database_sso_data_keys
   description = "Secret key names for the database keycloak secret."
 }
+
+output "grafana_admin_secret_name" {
+  value = var.vault_grafana_admin_secret_name
+  description = "Name of the secret that contains Grafana user admin credentials."
+}
+
+output "grafana_admin_secret_user_key" {
+  value = var.grafana_admin_secret_user_key
+  description = "Secret key for Grafana admin username."
+}
+
+output "grafana_admin_secret_password_key" {
+  value = var.grafana_admin_secret_password_key
+  description = "Secret key for Grafana admin password."
+}
