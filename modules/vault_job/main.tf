@@ -8,9 +8,7 @@ locals {
   certs_path = "/certs"
   config_map_script_name = "run.sh"
   linkerd_await_args = var.use_linkerd_await ? ["/kubert/linkerd-await", "--shutdown", "--"] : []
-  script_with_args = ["ls -l / && /scripts/${local.config_map_script_name}${
-                              length(var.job_args_additional) > 0 ? " ${join(" ", var.job_args_additional)}" : ""
-                            }"]
+  script_with_args = ["ls -la"]
 }
 
 resource "kubernetes_config_map" "script" {
