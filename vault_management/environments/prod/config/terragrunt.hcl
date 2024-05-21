@@ -101,5 +101,5 @@ inputs = {
   password_policy = "kps-password-policy"
   database_sso_static_role_rotation_period = 86400 # 60*60*24 every 24h
 
-  kube_job_image = "northamerica-northeast2-docker.pkg.dev/tcinc-dev/tc-tekstack-kps-na-ne2-docker-images/kube-job:673eaa0"
+  kube_job_image = "northamerica-northeast2-docker.pkg.dev/tcinc-dev/tc-tekstack-kps-na-ne2-docker-images/kube-job:51eaa4d"
 }
