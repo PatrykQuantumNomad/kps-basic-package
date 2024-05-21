@@ -38,3 +38,8 @@ output "kv_keycloak_admin_cred" {
   value = local.kv_keycloak_admin_name
   description = "Name of the Keycloak Admin credentials in KV secret engine."
 }
+
+output "kv_grafana_admin_cred" {
+  value = local.kv_grafana_admin_name
+  description = "Name of the Grafana Admin credentials in KV secret engine."
+}
