@@ -74,7 +74,7 @@ module "vault_job_kv_slack_api_info" {
   source = "../../../../../../../modules/vault_job"
   for_each = local.kv_slack_api
 
-  name_prefix = "${each.key}"
+  name_prefix = replace(lower(each.key), "_", "-")
   kube_job_image = var.kube_job_image
   namespace = local.namespace
   vault_url = data.terraform_remote_state.vault.outputs.vault_url
