@@ -229,3 +229,16 @@ variable "slack_api_critical" {
   description = "Slack Webhook URL for CRITICAL messages."
   type        = string
 }
+
+variable "kv_slack_api_info" {
+  description = "KV path for Slack INFO webhook"
+  type        = string
+}
+variable "kv_slack_api_warning" {
+  description = "KV path for Slack WARNING webhook"
+  type        = string
+}
+variable "kv_slack_api_critical" {
+  description = "KV path for Slack CRITICAL webhook"
+  type        = string
+}

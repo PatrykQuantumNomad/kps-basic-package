@@ -43,3 +43,16 @@ output "kv_grafana_admin_cred" {
   value = local.kv_grafana_admin_name
   description = "Name of the Grafana Admin credentials in KV secret engine."
 }
+
+output "kv_path_slack_webhook_info" {
+  value = var.kv_slack_api_info
+  description = "KV secret engine path for Slack webhook INFO."
+}
+output "kv_path_slack_webhook_warning" {
+  value = var.kv_slack_api_warning
+  description = "KV secret engine path for Slack webhook WARNING."
+}
+output "kv_path_slack_webhook_critical" {
+  value = var.kv_slack_api_critical
+  description = "KV secret engine path for Slack webhook CRITICAL."
+}
