@@ -52,3 +52,12 @@ data "terraform_remote_state" "database_sso" {
     prefix = var.data_database_sso_bucket_prefix
   }
 }
+
+#Retrieve Keycloak management from TF state
+data "terraform_remote_state" "kc_man" {
+  backend = "gcs"
+  config = {
+    bucket = var.data_kc_man_bucket
+    prefix = var.data_kc_man_bucket_prefix
+  }
+}

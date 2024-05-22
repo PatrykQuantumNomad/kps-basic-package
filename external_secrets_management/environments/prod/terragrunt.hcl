@@ -55,6 +55,10 @@ inputs = {
   data_database_sso_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_database_sso_bucket_prefix = "gke/security/postgresql/${local.environment}"
 
+  # TF state for Keycloak management
+  data_kc_man_bucket = "tc-tekstack-kps-terraform-state-bucket"
+  data_kc_man_bucket_prefix = "gke/security/keycloak/management/${local.environment}/config"
+
   vault_database_sso_tls_secret_name = "database-sso-tls"
   vault_database_sso_tls_ttl = "2d"
 
@@ -65,4 +69,6 @@ inputs = {
   grafana_admin_secret_user_value   = "kubert-admin"
   grafana_admin_secret_user_key     = "admin-user"
   grafana_admin_secret_password_key = "admin-password"
+
+  alertmanager_secret_name = "alertmanager-oauth"
 }
