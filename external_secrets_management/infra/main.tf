@@ -210,6 +210,7 @@ resource "kubernetes_manifest" "grafana_admin_secret" {
   }
 }
 
+# Valid 32 Byte Base64 URL encoding set that will decode to 24 []byte AES-192 secret
 resource "random_password" "cookie_secret_alert_manager" {
   length           = 32
   override_special = "-_"
@@ -237,8 +238,8 @@ resource "kubernetes_manifest" "alertmanager_oauth_secret" {
           "metadata" = {}
           "data" = {
             "cookie-secret" = "${random_password.cookie_secret_alert_manager.result}",
-            "${data.terraform_remote_state.kc_man.outputs.kc_client_client_id_key}" = "{{ .client_id }}",
-            "${data.terraform_remote_state.kc_man.outputs.kc_client_client_secret_key}" = "{{ .client_secret }}",
+            "client-id"     = "{{ .client_id }}",
+            "client-secret" = "{{ .client_secret }}",
           }
         }
       }
@@ -246,13 +247,13 @@ resource "kubernetes_manifest" "alertmanager_oauth_secret" {
         "secretKey" = "client_id"
         "remoteRef" = {
           "key" = local.alertmanager_secret_path
-          "property" = "client_id"
+          "property" = "${data.terraform_remote_state.kc_man.outputs.kc_client_client_id_key}"
         }
       },{
         "secretKey" = "client_secret"
         "remoteRef" = {
           "key" = local.alertmanager_secret_path
-          "property" = "client_secret"
+          "property" = "${data.terraform_remote_state.kc_man.outputs.kc_client_client_secret_key}"
         }
       }]
     }
