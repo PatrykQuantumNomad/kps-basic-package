@@ -44,6 +44,8 @@ locals {
 
   # Grafana admin credentials key, retrieved from the Vault Terraform state
   kv_grafana_admin_cred = data.terraform_remote_state.vault_config.outputs.kv_grafana_admin_cred
+
+  alertmanager_secret_path = data.terraform_remote_state.kc_man.outputs.client_alertmanager_vault_kv_path
 }
 
 # External secret for SSO database credentials
@@ -202,6 +204,56 @@ resource "kubernetes_manifest" "grafana_admin_secret" {
         "remoteRef" = {
           "key" = local.kv_grafana_admin_cred
           "property" = "password"
+        }
+      }]
+    }
+  }
+}
+
+# Valid 32 Byte Base64 URL encoding set that will decode to 24 []byte AES-192 secret
+resource "random_password" "cookie_secret_alert_manager" {
+  length           = 32
+  override_special = "-_"
+}
+
+# External secret for Alertmanager Keycloak Client credentials
+resource "kubernetes_manifest" "alertmanager_oauth_secret" {
+  manifest = {
+    "apiVersion" = "external-secrets.io/v1beta1"
+    "kind" = "ExternalSecret"
+    "metadata" = {
+      "name" = "alertmanager-client"
+      "namespace" = local.namespace_observability
+    }
+    "spec" = {
+      "refreshInterval" = "0"
+      "secretStoreRef" = {
+        "name" = local.vault_secret_store_name
+        "kind" = "SecretStore"
+      }
+      "target" = {
+        "name" = var.alertmanager_secret_name
+        "template" = {
+          "type" = "Opaque"
+          "metadata" = {}
+          "data" = {
+            "cookie-secret" = "${random_password.cookie_secret_alert_manager.result}",
+            "client-id"     = "{{ .client_id }}",
+            "client-secret" = "{{ .client_secret }}",
+          }
+        }
+      }
+      "data" = [{
+        "secretKey" = "client_id"
+        "remoteRef" = {
+          "key" = local.alertmanager_secret_path
+          "property" = "${data.terraform_remote_state.kc_man.outputs.kc_client_client_id_key}"
+        }
+      },{
+        "secretKey" = "client_secret"
+        "remoteRef" = {
+          "key" = local.alertmanager_secret_path
+          "property" = "${data.terraform_remote_state.kc_man.outputs.kc_client_client_secret_key}"
         }
       }]
     }
