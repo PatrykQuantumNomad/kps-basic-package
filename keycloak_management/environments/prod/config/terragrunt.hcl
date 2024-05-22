@@ -86,17 +86,25 @@ inputs = {
   # Ops group
   group_ops_name = "ops"
 
-  # Clients
+  client_id_key     = "client_id"
+  client_secret_key = "client_secret"
+
+  # Grafana Client
   client_grafana_client_id         = "grafana"
   client_grafana_name              = "Grafana Login"
-  client_grafana_description       = "Login config for Grafana dashboard for TEKStack Dev cluster."
-  client_grafana_redirect_url      = "https://grafana.tekstack-dev-cluster.tekstackapps.com/login/generic_oauth"
+  client_grafana_description       = "Login config for Grafana dashboard for Kubert cluster."
+  client_grafana_redirect_url      = "https://grafana.kubert.tekstackapps.com/login/generic_oauth"
   client_grafana_role_claim_name   = "roles"
   client_grafana_role_admin        = "Admin"
   client_grafana_role_editor       = "Editor"
   client_grafana_role_viewer       = "Viewer"
   client_grafana_vault_client_path = "client/keycloak/grafana"
 
-  client_id_key     = "client_id"
-  client_secret_key = "client_secret"
+  # Alertmanager Client
+  client_am_client_id         = "alertmanager"
+  client_am_name              = "Alertmanager Login"
+  client_am_description       = "Login config for Alertmanager for for Kubert cluster."
+  client_am_redirect_url      = "https://alerts.kubert.tekstackapps.com/oauth2/callback"
+  client_am_role_admin        = "Admin"
+  client_am_vault_client_path = "client/keycloak/alertmanager"
 }

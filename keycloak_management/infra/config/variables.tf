@@ -205,3 +205,33 @@ variable "client_secret_key" {
   description = "Client Secret key use to store the Client Secret"
   type        = string
 }
+
+variable "client_am_client_id" {
+  type        = string
+  description = "The Client ID for this client, referenced in the URI during authentication and in issued tokens."
+}
+
+variable "client_am_name" {
+  type        = string
+  description = "The display name of this client in the GUI."
+}
+
+variable "client_am_description" {
+  type        = string
+  description = "The description of this client in the GUI."
+}
+
+variable "client_am_redirect_url" {
+  type        = string
+  description = "Redirect URL"
+}
+
+variable "client_am_role_admin" {
+  type        = string
+  description = "Admin Alertmanager role"
+}
+
+variable "client_am_vault_client_path" {
+  type        = string
+  description = "KV secret path to Alertmanager client in Vault."
+}
