@@ -96,4 +96,7 @@ inputs = {
   client_grafana_role_editor       = "Editor"
   client_grafana_role_viewer       = "Viewer"
   client_grafana_vault_client_path = "client/keycloak/grafana"
+
+  client_id_key     = "client_id"
+  client_secret_key = "client_secret"
 }

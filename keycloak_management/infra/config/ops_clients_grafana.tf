@@ -73,8 +73,8 @@ resource "vault_generic_secret" "kv_grafana" {
 
   data_json = <<EOT
 {
-  "client_id": "${var.client_grafana_client_id}",
-  "client_secret": "${keycloak_openid_client.openid_client_grafana.client_secret}"
+  "${var.client_id_key}": "${var.client_grafana_client_id}",
+  "${var.client_secret_key}": "${keycloak_openid_client.openid_client_grafana.client_secret}"
 }
 EOT
 }

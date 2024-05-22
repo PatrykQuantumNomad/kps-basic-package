@@ -38,3 +38,13 @@ output "client_grafana_token_role_claim_name" {
   value       = var.client_grafana_role_claim_name
   description = "Grafana JSON JWT field for roles."
 }
+
+output "kc_client_client_id_key" {
+  value = var.client_id_key
+  description = "Keycloak client's client Id key"
+}
+
+output "kc_client_client_secret_key" {
+  value = var.client_id_key
+  description = "Keycloak client's client secret key"
+}

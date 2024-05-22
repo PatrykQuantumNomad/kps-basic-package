@@ -195,3 +195,13 @@ variable "client_grafana_vault_client_path" {
   type        = string
   description = "KV secret path to Grafana client in Vault."
 }
+
+variable "client_id_key" {
+  description = "Client Id key use to store the Client Id"
+  type        = string
+}
+
+variable "client_secret_key" {
+  description = "Client Secret key use to store the Client Secret"
+  type        = string
+}
