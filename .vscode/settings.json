@@ -35,5 +35,9 @@
     ],
     "yaml.schemas": {
         "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json": "*.tmGrammar.yml"
-    }
+    },
+    "cSpell.words": [
+        "Alertmanager",
+        "alertmanger"
+    ]
 }

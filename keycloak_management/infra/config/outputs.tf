@@ -48,3 +48,8 @@ output "kc_client_client_secret_key" {
   value = var.client_id_key
   description = "Keycloak client's client secret key"
 }
+
+output "client_alertmanager_vault_kv_path" {
+  value       = var.client_am_vault_client_path
+  description = "Alertmanager Vault KV path to credentials"
+}
