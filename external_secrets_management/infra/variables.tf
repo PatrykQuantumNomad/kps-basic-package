@@ -71,6 +71,16 @@ variable "data_database_sso_bucket_prefix" {
   type        = string
 }
 
+variable "data_kc_man_bucket" {
+  description = "TF state GCS bucket for Keycloak management"
+  type        = string
+}
+
+variable "data_kc_man_bucket_prefix" {
+  description = "Folder for the GCS bucket for Keycloak management"
+  type        = string
+}
+
 # Secret properties
 
 variable "vault_database_sso_tls_secret_name" {
@@ -111,4 +121,9 @@ variable "grafana_admin_secret_user_key" {
 variable "grafana_admin_secret_password_key" {
   description = "Grafana admin password secret key."
   type        = string
+}
+
+variable "alertmanager_secret_name" {
+  type        = string
+  description = "Name of existing secret"
 }
