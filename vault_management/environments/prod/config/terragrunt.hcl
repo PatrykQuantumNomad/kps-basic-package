@@ -107,4 +107,8 @@ inputs = {
   slack_api_info="https://hooks.slack.com/services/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"
   slack_api_warning="https://hooks.slack.com/services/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"
   slack_api_critical="https://hooks.slack.com/services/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"
+
+  kv_slack_api_info     = "api/slack/info"
+  kv_slack_api_warning  = "api/slack/warning"
+  kv_slack_api_critical = "api/slack/critical"
 }
