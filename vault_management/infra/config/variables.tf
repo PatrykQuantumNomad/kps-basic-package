@@ -216,3 +216,16 @@ variable "kube_job_image" {
   description = "Docker image to use to execute Kube job."
   type        = string
 }
+
+variable "slack_api_info" {
+  description = "Slack Webhook URL for INFO messages."
+  type        = string
+}
+variable "slack_api_warning" {
+  description = "Slack Webhook URL for WARNING messages."
+  type        = string
+}
+variable "slack_api_critical" {
+  description = "Slack Webhook URL for CRITICAL messages."
+  type        = string
+}
