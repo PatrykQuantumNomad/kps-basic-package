@@ -2,16 +2,20 @@ locals {
   kv_keycloak_admin_name = "keycloak-admin-cred"
   kv_grafana_admin_name = "grafana-admin-password"
 
+  kv_slack_api_info     = "api/slack/info"
+  kv_slack_api_warning  = "api/slack/warning"
+  kv_slack_api_critical = "api/slack/critical"
+
   kv_slack_api = {
-    kv_slack_api_info     = "api/slack/info"
-    kv_slack_api_warning  = "api/slack/warning"
-    kv_slack_api_critical = "api/slack/critical"
+    slack_api_info      = local.kv_slack_api_info,
+    slack_api_warning   = local.kv_slack_api_warning,
+    slack_api_critical  = local.kv_slack_api_critical
   }
 
   slack_api_vars = {
     slack_api_info      = var.slack_api_info,
     slack_api_warning   = var.slack_api_warning,
-    slack_api_critical  = var.slack_api_critical,
+    slack_api_critical  = var.slack_api_critical
   }
 }
 
