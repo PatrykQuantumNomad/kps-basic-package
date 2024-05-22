@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+
+# This script is designed to securely interact with HashiCorp Vault to generate and store credentials.
+# It utilizes Vault's API to store the generated API Keys in Vault's KV (Key-Value) version 2 secrets engine.
+# It's configured to work with TLS certificates for secure communication with Vault.
+
+# Bash safeties: exit on error, no unset variables, pipelines can't hide errors
+set -o errexit -o nounset -o pipefail
+
+# Read the path from the command line arg
+SECRET_PATH="$${1}"
+API_KEY="$${2}"
+DATA_KEY="$${3:-api_key}"  # Use the second argument as DATA_KEY, default to 'api_key' if not set
+
+if [[ -z "$${SECRET_PATH}" ]]; then
+    echo "Usage: $0 <secret-path> <api-key> [data-key]"
+    exit 1
+fi
+
+if [[ -z "$$API_KEY" ]]; then
+    echo "API Key must be provided."
+    exit 1
+fi
+
+# Configuration
+VAULT_ADDR="${vault_url}"
+VAULT_TLS_CA_FILE="${certs_path}/ca.crt"
+VAULT_TLS_CERT_FILE="${certs_path}/tls.crt"
+VAULT_TLS_KEY_FILE="${certs_path}/tls.key"
+KV_MOUNT_PATH="${vault_kv_mount_path}"
+
+# Vault token injected and created by Vault Agent
+VAULT_TOKEN=$(cat /vault/secrets/token)
+
+# Curl options to be used with curl to Vault
+curl_opts=("--location" "--silent" "--fail" "--cacert" "$${VAULT_TLS_CA_FILE}" "--cert" "$${VAULT_TLS_CERT_FILE}" "--key" "$${VAULT_TLS_KEY_FILE}")
+
+source /kubert/utils/helper.sh
+source /kubert/utils/vault_support.sh
+
+log "Creating KV2 payload"
+SECRET_DATA=$(jq --null-input \
+    --arg name "$${DATA_KEY}" \
+    --arg value "$${API_KEY}" \
+    '{"options": {}, "data": {($name): ($value)}}')
+
+log "Store credentials in Vault"
+store_kv2_secret "$${VAULT_TOKEN}" "$${VAULT_ADDR}" "$${KV_MOUNT_PATH}" \
+    "$${SECRET_PATH}" "$${SECRET_DATA}" "$${curl_opts[@]}" \
+    || error_exit "Failed to store kv2 data."
+
+echo "Main job completed" > /tmp/job-complete

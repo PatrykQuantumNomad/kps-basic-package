@@ -1,6 +1,18 @@
 locals {
   kv_keycloak_admin_name = "keycloak-admin-cred"
   kv_grafana_admin_name = "grafana-admin-password"
+
+  kv_slack_api = {
+    kv_slack_api_info     = "api/slack/info"
+    kv_slack_api_warning  = "api/slack/warning"
+    kv_slack_api_critical = "api/slack/critical"
+  }
+
+  slack_api_vars = {
+    slack_api_info      = var.slack_api_info,
+    slack_api_warning   = var.slack_api_warning,
+    slack_api_critical  = var.slack_api_critical,
+  }
 }
 
 # Execute a job to create and store password for Keycloak admin
@@ -51,4 +63,22 @@ module "vault_job_kv_grafana_password" {
         password_policy_name           = local.password_policy
       }
   job_args_additional = [local.kv_grafana_admin_name]
+}
+
+# Execute a job to create and store slack api
+module "vault_job_kv_slack_api_info" {
+  source = "../../../../../../../modules/vault_job"
+  for_each = local.kv_slack_api
+
+  name_prefix = each.key
+  kube_job_image = var.kube_job_image
+  namespace = local.namespace
+  vault_url = data.terraform_remote_state.vault.outputs.vault_url
+  vault_kubernetes_auth_role = vault_kubernetes_auth_backend_role.kube_role_config.role_name
+  vault_tls_secret_name = local.vault_tls_secret_name
+  script_path = "${path.module}/scripts/create_api_key_kv.tftpl"
+  script_args = {
+        vault_kv_mount_path            = vault_mount.kv_v2.path
+      }
+  job_args_additional = [each.value, local.slack_api_vars[each.key]]
 }
