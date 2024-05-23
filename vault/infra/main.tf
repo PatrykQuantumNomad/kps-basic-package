@@ -39,11 +39,11 @@ server:
 
             tls_require_and_verify_client_cert = "true"
             tls_client_ca_file = "${local.vault_cert_path}/ca.crt"
+          }
 
-            telemetry {
-              prometheus_retention_time = "${var.prometheus_retention_time}"
-              disable_hostname          = true
-            }
+          telemetry {
+            prometheus_retention_time = "${var.prometheus_retention_time}"
+            disable_hostname          = true
           }
 
           storage "raft" {
