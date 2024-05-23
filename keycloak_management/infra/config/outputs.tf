@@ -45,7 +45,7 @@ output "kc_client_client_id_key" {
 }
 
 output "kc_client_client_secret_key" {
-  value = var.client_id_key
+  value = var.client_secret_key
   description = "Keycloak client's client secret key"
 }
 
