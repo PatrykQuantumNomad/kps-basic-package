@@ -71,8 +71,28 @@ variable "data_certs_bucket_prefix" {
   type        = string
 }
 
-# Helm chart
+variable "data_kc_man_bucket" {
+  description = "TF state GCS bucket for Keycloak management"
+  type        = string
+}
 
+variable "data_kc_man_bucket_prefix" {
+  description = "Folder for the GCS bucket for Keycloak management"
+  type        = string
+}
+
+variable "data_kc_bucket" {
+  description = "TF state GCS bucket for Keycloak"
+  type        = string
+}
+
+variable "data_kc_bucket_prefix" {
+  description = "Folder for the GCS bucket for Keycloak"
+  type        = string
+}
+
+
+# Helm chart
 variable "chart_version" {
   description = "Helm chart version to deploy."
   type        = string
@@ -83,7 +103,22 @@ variable "chart_release_name" {
   description = "Helm chart release name"
 }
 
-variable "resources" {
+variable "cookie_name" {
+  type        = string
+  description = "Cookie name use by OAuth2 proxy."
+}
+
+variable "oauth2_url_prefix" {
+  type        = string
+  description = "OAuth2 proxy URL path"
+}
+
+variable "alertmanager_fullname_override" {
+  type        = string
+  description = "Name used to override the helm chart name."
+}
+
+variable "alertmanager_oauth_proxy_resources" {
   type = object({
     requests = object({
       cpu    = string
@@ -94,15 +129,10 @@ variable "resources" {
       memory = string
     })
   })
-  description = "Compute Resources required by the container. CPU/RAM requests/limits"
+  description = "Container resources."
 }
 
-variable "admin_username" {
-  description = "Keycloak admin username."
+variable "alertmanager_secret_name" {
   type        = string
-}
-
-variable "keycloak_domain" {
-  type        = string
-  description = "Keycloak Ingress domain."
+  description = "Name of existing secret"
 }
