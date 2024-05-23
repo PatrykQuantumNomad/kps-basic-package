@@ -4,6 +4,12 @@
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | admin\_users | List of admin usernames | `list(string)` | n/a | yes |
+| client\_am\_client\_id | The Client ID for this client, referenced in the URI during authentication and in issued tokens. | `string` | n/a | yes |
+| client\_am\_description | The description of this client in the GUI. | `string` | n/a | yes |
+| client\_am\_name | The display name of this client in the GUI. | `string` | n/a | yes |
+| client\_am\_redirect\_url | Redirect URL | `string` | n/a | yes |
+| client\_am\_role\_admin | Admin Alertmanager role | `string` | n/a | yes |
+| client\_am\_vault\_client\_path | KV secret path to Alertmanager client in Vault. | `string` | n/a | yes |
 | client\_grafana\_client\_id | The Client ID for this client, referenced in the URI during authentication and in issued tokens. | `string` | n/a | yes |
 | client\_grafana\_description | The description of this client in the GUI. | `string` | n/a | yes |
 | client\_grafana\_name | The display name of this client in the GUI. | `string` | n/a | yes |
@@ -13,6 +19,8 @@
 | client\_grafana\_role\_editor | Editor Grafana role | `string` | n/a | yes |
 | client\_grafana\_role\_viewer | Viewer Grafana role | `string` | n/a | yes |
 | client\_grafana\_vault\_client\_path | KV secret path to Grafana client in Vault. | `string` | n/a | yes |
+| client\_id\_key | Client Id key use to store the Client Id | `string` | n/a | yes |
+| client\_secret\_key | Client Secret key use to store the Client Secret | `string` | n/a | yes |
 | cluster\_location | Cluster zone or region. | `string` | n/a | yes |
 | cluster\_name | Cluster name. | `string` | n/a | yes |
 | data\_gke\_man\_bucket | TF state GCS bucket for GKE management. | `string` | n/a | yes |
@@ -45,11 +53,14 @@
 
 | Name | Description |
 |------|-------------|
+| client\_alertmanager\_vault\_kv\_path | Alertmanager Vault KV path to credentials |
 | client\_grafana\_role\_admin | Grafana Admin role name |
 | client\_grafana\_role\_editor | Grafana Editor role name |
 | client\_grafana\_role\_viewer | Grafana Viewer role name |
 | client\_grafana\_token\_role\_claim\_name | Grafana JSON JWT field for roles. |
 | client\_grafana\_vault\_kv\_path | Grafana Vault KV path to credentials |
+| kc\_client\_client\_id\_key | Keycloak client's client Id key |
+| kc\_client\_client\_secret\_key | Keycloak client's client secret key |
 | keycloak\_ops\_realm | Keycloak Ops realm name |
 | trusted\_domain | Keycloak domain trusted for Google provider. |
 
