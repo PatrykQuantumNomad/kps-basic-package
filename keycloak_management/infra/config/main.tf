@@ -177,6 +177,7 @@ resource "keycloak_group_roles" "group_admin_roles" {
     keycloak_role.client_role_grafana_admin.id,
     keycloak_role.client_role_grafana_editor.id,
     keycloak_role.client_role_grafana_viewer.id,
+    keycloak_role.client_role_am_admin.id,
   ]
 }
 
