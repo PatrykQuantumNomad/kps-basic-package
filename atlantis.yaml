@@ -68,3 +68,8 @@ projects:
   workflow: kube-deploy-with-vault-keycloak
   autoplan:
     when_modified: ["*.hcl", "../*.hcl", "../../../infra/config/*.tf"]
+- name: oauth-proxy-alertmanager-prod
+  dir: oauth_proxy/environments/prod/alertmanager
+  workflow: kube-deploy
+  autoplan:
+    when_modified: ["*.hcl", "../*.hcl", "../../../infra/alertmanager/*.tf"]
