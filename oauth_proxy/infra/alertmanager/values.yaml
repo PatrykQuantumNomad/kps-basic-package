@@ -1,4 +1,4 @@
-# Oauth client configuration specifics
+
 extraArgs:
   provider: keycloak-oidc
   scope: email openid
@@ -9,29 +9,17 @@ extraArgs:
 service:
   type: ClusterIP
   portNumber: 80
-  annotations: {}
-
 ingress:
   enabled: true
-
-# Whether to use secrets instead of environment values for setting up OAUTH2_PROXY variables
 proxyVarsAsSecrets: true
-
-podAnnotations: {}
-
 podDisruptionBudget:
   enabled: false
-
-# Configure the session storage type, between cookie and redis
 sessionStorage:
   type: cookie
-
-# Enables and configure the automatic deployment of the redis subchart
 redis:
   enabled: false
-
-# Enables apiVersion deprecation checks
 checkDeprecation: true
-
 metrics:
-  enabled: false
+  enabled: true
+  serviceMonitor:
+    enabled: true

@@ -1,5 +1,5 @@
 /**
- * Variables for Keycloak deployment.
+ * Variables for Oauth Proxy deployment.
  *
  * Copyright 2024 Translucent Computing Inc.
  */
@@ -91,6 +91,16 @@ variable "data_kc_bucket_prefix" {
   type        = string
 }
 
+variable "data_prom_stack_bucket" {
+  description = "TF state GCS bucket for Vault deployment."
+  type        = string
+}
+
+variable "data_prom_stack_bucket_prefix" {
+  description = "Folder for the GCS bucket for Vault deployment."
+  type        = string
+}
+
 
 # Helm chart
 variable "chart_version" {
@@ -130,9 +140,4 @@ variable "alertmanager_oauth_proxy_resources" {
     })
   })
   description = "Container resources."
-}
-
-variable "alertmanager_secret_name" {
-  type        = string
-  description = "Name of existing secret"
 }

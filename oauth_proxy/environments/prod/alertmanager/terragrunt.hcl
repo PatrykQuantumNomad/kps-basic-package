@@ -12,7 +12,7 @@ include "root" {
 
 # Include the infra
 terraform {
-  source = "${get_terragrunt_dir()}/../../infra/alertmanager"
+  source = "${get_terragrunt_dir()}/../../../infra/alertmanager"
 }
 
 locals {
@@ -64,12 +64,16 @@ inputs = {
   data_kc_bucket = "tc-tekstack-kps-terraform-state-bucket"
   data_kc_bucket_prefix = "gke/security/keycloak/${local.environment}"
 
-  chart_version = "7.5.4"
+  # Vault TF state config
+  data_prom_stack_bucket          = "tc-tekstack-kps-terraform-state-bucket"
+  data_prom_stack_bucket_prefix = "gke/observability/prometheus-stack/${local.environment}"
+
+  chart_version = "7.5.5"
   chart_release_name = "oauth2-proxy"
 
   alertmanager_oauth_proxy_resources = {
     requests = {
-      cpu    = "100m"
+      cpu    = "50m"
       memory = "128Mi"
     }
     limits = {

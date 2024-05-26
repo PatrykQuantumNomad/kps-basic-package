@@ -1,5 +1,5 @@
 /**
- * Data resources for Keycloak deployment.
+ * Data resources for Oauth Proxy deployment.
  *
  * Copyright 2024 Translucent Computing Inc.
  */
@@ -69,5 +69,14 @@ data "terraform_remote_state" "kc" {
   config = {
     bucket = var.data_kc_bucket
     prefix = var.data_kc_bucket_prefix
+  }
+}
+
+# Retrieve Prom stack from TF state
+data "terraform_remote_state" "prom_stack" {
+  backend = "gcs"
+  config = {
+    bucket = var.data_prom_stack_bucket
+    prefix = var.data_prom_stack_bucket_prefix
   }
 }
