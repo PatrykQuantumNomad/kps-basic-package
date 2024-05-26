@@ -47,10 +47,19 @@ data "terraform_remote_state" "vault_config" {
 }
 
 # Retrieve Keycloak deployment config from TF state
-data "terraform_remote_state" "keycloak" {
+data "terraform_remote_state" "kc" {
   backend = "gcs"
   config = {
-    bucket = var.data_keycloak_bucket
-    prefix = var.data_keycloak_bucket_prefix
+    bucket = var.data_kc_man_bucket
+    prefix = var.data_kc_man_bucket_prefix
+  }
+}
+
+#Retrieve Keycloak management from TF state
+data "terraform_remote_state" "kc_man" {
+  backend = "gcs"
+  config = {
+    bucket = var.data_kc_man_bucket
+    prefix = var.data_kc_man_bucket_prefix
   }
 }

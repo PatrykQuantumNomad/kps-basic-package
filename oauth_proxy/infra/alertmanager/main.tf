@@ -1,15 +1,16 @@
 /**
- * Main resources for Keycloak deployment.
+ * Main resources for Oauth Proxy deployment.
  *
  * Copyright 2024 Translucent Computing Inc.
  */
 
 locals {
+  # where to deploy the proxy
   namespace = data.terraform_remote_state.gke_man.outputs.kubert_observability_namespace
 
+  # KC client credentials for alertmanager
   am_client_id = data.terraform_remote_state.kc_man.outputs.client_am_client_id
-
-  am_client_role = data.terraform_remote_state.keycloak-management.outputs.client_am_role_admin
+  am_client_role = data.terraform_remote_state.kc_man.outputs.client_am_role_admin
 
   alert_manager_ingress_host = data.terraform_remote_state.kube-prometheus-stack.outputs.alertmanager_ingress_hostname
   cors_allow_alermanager_urls = "https://${local.alert_manager_ingress_host}, ${data.terraform_remote_state.keycloak.outputs.keycloak_url}"
