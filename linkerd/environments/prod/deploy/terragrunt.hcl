@@ -67,7 +67,7 @@ inputs = {
   proxy_init_resources = {
     cpu = {
       limit =  "100m"
-      request = "100m"
+      request = "20m"
     }
     memory = {
       limit = "20Mi"
@@ -81,8 +81,8 @@ inputs = {
 
   policy_controller_resources = {
     cpu = {
-      limit =  ""
-      request = "100m"
+      limit =  "100m"
+      request = "20m"
     }
     memory = {
       limit = "250Mi"
@@ -96,8 +96,8 @@ inputs = {
 
   destination_resources = {
     cpu = {
-      limit =  ""
-      request = "100m"
+      limit =  "100m"
+      request = "20m"
     }
     memory = {
       limit = "250Mi"
@@ -111,8 +111,8 @@ inputs = {
 
   sp_validator_resources = {
     cpu = {
-      limit =  ""
-      request = "100m"
+      limit =  "100m"
+      request = "20m"
     }
     memory = {
       limit = "250Mi"
@@ -126,8 +126,8 @@ inputs = {
 
   heartbeat_resources = {
     cpu = {
-      limit =  ""
-      request = "100m"
+      limit =  "100m"
+      request = "20m"
     }
     memory = {
       limit = "250Mi"
@@ -141,8 +141,8 @@ inputs = {
 
   identity_resources = {
     cpu = {
-      limit =  ""
-      request = "100m"
+      limit =  "100m"
+      request = "20m"
     }
     memory = {
       limit = "250Mi"
@@ -156,8 +156,8 @@ inputs = {
 
   proxy_injector_resources ={
     cpu = {
-      limit =  ""
-      request = "100m"
+      limit =  "100m"
+      request = "20m"
     }
     memory = {
       limit = "250Mi"
