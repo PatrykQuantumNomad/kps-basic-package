@@ -53,3 +53,13 @@ output "client_alertmanager_vault_kv_path" {
   value       = var.client_am_vault_client_path
   description = "Alertmanager Vault KV path to credentials"
 }
+
+output "client_alertmanager_client_id" {
+  value       = var.client_am_client_id
+  description = "AM Client ID"
+}
+
+output "client_alertmanager_role_admin" {
+  value       = var.client_am_role_admin
+  description = "AM Client Admin role"
+}
