@@ -53,6 +53,8 @@
 
 | Name | Description |
 |------|-------------|
+| client\_alertmanager\_client\_id | AM Client ID |
+| client\_alertmanager\_role\_admin | AM Client Admin role |
 | client\_alertmanager\_vault\_kv\_path | Alertmanager Vault KV path to credentials |
 | client\_grafana\_role\_admin | Grafana Admin role name |
 | client\_grafana\_role\_editor | Grafana Editor role name |
