@@ -39,6 +39,8 @@
     "cSpell.words": [
         "alermanager",
         "Alertmanager",
-        "alertmanger"
+        "alertmanger",
+        "quantile",
+        "workqueue"
     ]
 }

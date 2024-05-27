@@ -36,9 +36,8 @@ securityContext:
   runAsUser: 1000
   seccompProfile:
     type: RuntimeDefault
-
 serviceMonitor:
-  enabled: false
+  enabled: true
 webhook:
   create: true
   image:
