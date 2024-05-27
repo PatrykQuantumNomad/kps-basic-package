@@ -56,6 +56,10 @@ inputs = {
   data_certs_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_certs_bucket_prefix = "gke/ingress/cert-manager/certs/${local.environment}"
 
+  # Prom stack TF state config
+  data_prom_stack_bucket          = "tc-tekstack-kps-terraform-state-bucket"
+  data_prom_stack_bucket_prefix = "gke/observability/prometheus-stack/${local.environment}"
+
   chart_version = "18.3.4"
   chart_release_name = "keycloak"
 

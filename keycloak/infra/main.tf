@@ -103,7 +103,8 @@ resource "helm_release" "keycloak" {
     local.ingress,
     yamlencode(local.topologySpreadConstraints),
     local.extra_vars,
-    local.reloader
+    local.reloader,
+    local.rules
   ]
 
   # Database config
@@ -144,5 +145,29 @@ resource "helm_release" "keycloak" {
   set {
     name = "auth.passwordSecretKey"
     value = "admin-password"
+  }
+
+  # Metrics
+  set {
+    name = "metrics.serviceMonitor.labels.${data.terraform_remote_state.prom_stack.outputs.prometheus_selector_key}"
+    value = data.terraform_remote_state.prom_stack.outputs.prometheus_selector_value
+  }
+  set {
+    name = "metrics.prometheusRule.labels.${data.terraform_remote_state.prom_stack.outputs.prometheus_selector_key}"
+    value = data.terraform_remote_state.prom_stack.outputs.prometheus_selector_value
+  }
+}
+
+
+resource "kubernetes_config_map" "dashboards" {
+  metadata {
+    namespace = local.namespace
+    name = "keycloak-dashboards"
+    labels = {
+      "${data.terraform_remote_state.prom_stack.outputs.grafana_dashboard_label_key}" = "${data.terraform_remote_state.prom_stack.outputs.grafana_dashboard_label_value}"
+    }
+  }
+  data = {
+    "keycloak.json" = file("${path.module}/dashboard/main.json")
   }
 }

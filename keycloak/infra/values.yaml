@@ -67,11 +67,11 @@ pdb:
 autoscaling:
   enabled: false
 metrics:
-  enabled: false
+  enabled: true
   serviceMonitor:
-    enabled: false
+    enabled: true
   prometheusRule:
-    enabled: false
+    enabled: true
 keycloakConfigCli:
   enabled: false
 postgresql:
