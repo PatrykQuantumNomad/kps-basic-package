@@ -15,7 +15,7 @@ metrics:
             annotations:
               message: "Keycloak instance in namespace {{ `{{` }} $labels.namespace {{ `}}` }} has not been available for the last 5 minutes."
             expr: |
-              absent(kube_pod_status_ready{namespace="{{ include "common.names.namespace" . }}", condition="true"} * on (pod) kube_pod_labels{pod=~"{{ include "common.names.fullname" . }}-\\d+", namespace="{{ include "common.names.namespace" . }}"}) != 0
+              absent(kube_pod_status_ready{namespace="${local.namespace}", condition="true"} * on (pod) kube_pod_labels{pod=~"{{ include "common.names.fullname" . }}-\\d+", namespace="${local.namespace}"}) != 0
             for: 5m
             labels:
               severity: ${data.terraform_remote_state.prom_stack.outputs.alert_severity_critical}
@@ -25,8 +25,8 @@ metrics:
                 {{ `{{` }} printf "%0.0f" $value {{ `}}` }}% heap usage of {{ `{{` }} $labels.area {{ `}}` }} in pod {{ `{{` }}
                 $labels.pod {{ `}}` }}, namespace {{ `{{` }} $labels.namespace {{ `}}` }}.
             expr: |
-              100 * jvm_memory_bytes_used{area="heap",namespace="{{ include "common.names.namespace" . }}"}
-                / jvm_memory_bytes_max{area="heap",namespace="{{ include "common.names.namespace" . }}"}
+              100 * jvm_memory_bytes_used{area="heap",namespace="${local.namespace}"}
+                / jvm_memory_bytes_max{area="heap",namespace="${local.namespace}"}
                 > 90
             for: 1m
             labels:
@@ -37,8 +37,8 @@ metrics:
                 {{ `{{` }} printf "%0.0f" $value {{ `}}` }}% nonheap usage of {{ `{{` }} $labels.area {{ `}}` }} in pod {{ `{{` }}
                 $labels.pod {{ `}}` }}, namespace {{ `{{` }} $labels.namespace {{ `}}` }}.
             expr: |
-              100 * jvm_memory_bytes_used{area="nonheap",namespace="{{ include "common.names.namespace" . }}"}
-                / jvm_memory_bytes_max{area="nonheap",namespace="{{ include "common.names.namespace" . }}"}
+              100 * jvm_memory_bytes_used{area="nonheap",namespace="${local.namespace}"}
+                / jvm_memory_bytes_max{area="nonheap",namespace="${local.namespace}"}
                 > 90
             for: 1m
             labels:
@@ -50,7 +50,7 @@ metrics:
                 in pod {{ `{{` }} $labels.pod {{ `}}` }}, namespace {{ `{{` }} $labels.namespace {{ `}}` }} exceeds 90%.
                 This could indicate that the available heap memory is insufficient.
             expr: |
-              increase(jvm_gc_collection_seconds_sum{gc="PS Scavenge",namespace="{{ include "common.names.namespace" . }}"}[1m]) > 1 * 60 * 0.9
+              increase(jvm_gc_collection_seconds_sum{gc="PS Scavenge",namespace="${local.namespace}"}[1m]) > 1 * 60 * 0.9
             for: 1m
             labels:
               severity: ${data.terraform_remote_state.prom_stack.outputs.alert_severity_warning}
@@ -61,7 +61,7 @@ metrics:
                 in pod {{ `{{` }} $labels.pod {{ `}}` }}, namespace {{ `{{` }} $labels.namespace {{ `}}` }} exceeds 90%.
                 This could indicate that the available heap memory is insufficient.
             expr: |
-              increase(jvm_gc_collection_seconds_sum{gc="PS MarkSweep",namespace="{{ include "common.names.namespace" . }}"}[1m]) > 1 * 60 * 0.9
+              increase(jvm_gc_collection_seconds_sum{gc="PS MarkSweep",namespace="${local.namespace}"}[1m]) > 1 * 60 * 0.9
             for: 1m
             labels:
               severity: ${data.terraform_remote_state.prom_stack.outputs.alert_severity_warning}
@@ -71,7 +71,7 @@ metrics:
                 Number of threads in deadlock state of {{ `{{` }} $labels.area {{ `}}` }}
                 in pod {{ `{{` }} $labels.pod {{ `}}` }}, namespace {{ `{{` }} $labels.namespace {{ `}}` }}
             expr: |
-              jvm_threads_deadlocked{namespace="{{ include "common.names.namespace" . }}"}
+              jvm_threads_deadlocked{namespace="${local.namespace}"}
                 > 0
             for: 1m
             labels:
@@ -83,20 +83,8 @@ metrics:
                 provider {{ `{{` }} $labels.provider {{ `}}` }}, namespace {{ `{{` }} $labels.namespace {{ `}}` }}
                 over the last 5 minutes. (Rate of {{ `{{` }} printf "%0f" $value {{ `}}` }})
             expr: >
-              rate(keycloak_failed_login_attempts{namespace="{{ include "common.names.namespace" . }}"}[5m])
+              rate(keycloak_failed_login_attempts{namespace="${local.namespace}"}[5m])
               * 300 > 50
-            for: 5m
-            labels:
-              severity: ${data.terraform_remote_state.prom_stack.outputs.alert_severity_warning}
-          - alert: KeycloakInstanceNotAvailable
-            annotations:
-              message: >-
-                Keycloak instance in namespace {{ `{{` }} $labels.namespace {{ `}}` }} has not
-                been available for the last 5 minutes.
-            expr: >
-              (1 - absent(kube_pod_status_ready{namespace="{{ include "common.names.namespace" . }}", condition="true"}
-              * on (pod) group_left (label_deploymentConfig)
-              kube_pod_labels{label_deploymentConfig="sso"})) == 0
             for: 5m
             labels:
               severity: ${data.terraform_remote_state.prom_stack.outputs.alert_severity_warning}
@@ -119,18 +107,6 @@ metrics:
               (sum(rate(keycloak_request_duration_bucket{le="10000.0"}[5m])) by (job)
               /
               sum(rate(keycloak_request_duration_count[5m])) by (job)) < 0.995
-            for: 5m
-            labels:
-              severity: ${data.terraform_remote_state.prom_stack.outputs.alert_severity_warning}
-          - alert: KeycloakDatabaseNotAvailable
-            annotations:
-              message: >-
-                RH SSO database in namespace {{ `{{` }} $labels.namespace {{ `}}` }} is not
-                available for the last 5 minutes.
-            expr: >
-              (1 - absent(kube_pod_status_ready{namespace="{{ include "common.names.namespace" . }}", condition="true"}
-              * on (pod) group_left (label_deploymentConfig)
-              kube_pod_labels{label_deploymentConfig="sso-postgresql"})) == 0
             for: 5m
             labels:
               severity: ${data.terraform_remote_state.prom_stack.outputs.alert_severity_warning}
