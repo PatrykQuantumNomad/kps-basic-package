@@ -119,4 +119,13 @@ policyValidator:
       values:
       - disabled
 podMonitor:
-  enabled: false
+  enabled: true
+  controller:
+    enabled: true
+    namespaceSelector: |
+      matchNames:
+        - {{ .Release.Namespace }}
+  serviceMirror:
+    enabled: true
+  proxy:
+    enabled: true

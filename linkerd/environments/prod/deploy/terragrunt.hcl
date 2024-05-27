@@ -44,9 +44,13 @@ inputs = {
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_gke_man_bucket_prefix = "gke/management/${local.environment}"
 
+  # Prom stack TF state config
+  data_prom_stack_bucket          = "tc-tekstack-kps-terraform-state-bucket"
+  data_prom_stack_bucket_prefix = "gke/observability/prometheus-stack/${local.environment}"
+
   chart_version_crd = "1.8.0"
   chart_release_name_crd = "linkerd-crds"
-  chart_version_control_plane = "1.16.9"
+  chart_version_control_plane = "1.16.11"
   chart_release_name_control_plane = "linkerd-cp"
 
   proxy_resources = {

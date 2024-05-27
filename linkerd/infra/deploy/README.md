@@ -12,6 +12,8 @@
 | cp\_replicas | Replicas of the control plane pods. | `number` | n/a | yes |
 | data\_gke\_man\_bucket | TF state GCS bucket for GKE management | `string` | n/a | yes |
 | data\_gke\_man\_bucket\_prefix | Folder for the GCS bucket for GKE management | `string` | n/a | yes |
+| data\_prom\_stack\_bucket | TF state GCS bucket for Prom Stack deployment. | `string` | n/a | yes |
+| data\_prom\_stack\_bucket\_prefix | Folder for the GCS bucket for Prom Stack deployment. | `string` | n/a | yes |
 | destination\_resources | Compute Resources required by the container. CPU/RAM/ephemeral-storage requests/limits | <pre>object({<br>    cpu = object({<br>      limit   = string<br>      request = string<br>    })<br>    memory = object({<br>      limit   = string<br>      request = string<br>    })<br>    ephemeral-storage = object({<br>      limit   = string<br>      request = string<br>    })<br>  })</pre> | n/a | yes |
 | environment | The deployment environment. | `string` | n/a | yes |
 | heartbeat\_resources | Compute Resources required by the container. CPU/RAM/ephemeral-storage requests/limits | <pre>object({<br>    cpu = object({<br>      limit   = string<br>      request = string<br>    })<br>    memory = object({<br>      limit   = string<br>      request = string<br>    })<br>    ephemeral-storage = object({<br>      limit   = string<br>      request = string<br>    })<br>  })</pre> | n/a | yes |

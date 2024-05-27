@@ -81,5 +81,62 @@ resource "helm_release" "linkerd_control_plane" {
     value = "${local.namespace}/selfsigned-linkerd-ca"
   }
 
+  # Metrics
+  set {
+    name = "podMonitor.labels.${data.terraform_remote_state.prom_stack.outputs.prometheus_selector_key}"
+    value = data.terraform_remote_state.prom_stack.outputs.prometheus_selector_value
+  }
+  set {
+    name = "prometheusUrl"
+    value = data.terraform_remote_state.prom_stack.outputs.prometheus_url
+  }
+}
 
+resource "kubernetes_config_map" "dashboards" {
+  metadata {
+    namespace = local.namespace
+    name = "linkerd-deployment-dashboards"
+    labels = {
+      "${data.terraform_remote_state.prom_stack.outputs.grafana_dashboard_label_key}" = "${data.terraform_remote_state.prom_stack.outputs.grafana_dashboard_label_value}"
+    }
+  }
+  data = {
+    "linkerd-deployment.json" = file("${path.module}/dashboard/deployment.json")
+  }
+}
+resource "kubernetes_config_map" "dashboards_authority" {
+  metadata {
+    namespace = local.namespace
+    name = "linkerd-authority-dashboards"
+    labels = {
+      "${data.terraform_remote_state.prom_stack.outputs.grafana_dashboard_label_key}" = "${data.terraform_remote_state.prom_stack.outputs.grafana_dashboard_label_value}"
+    }
+  }
+  data = {
+    "linkerd-authority.json" = file("${path.module}/dashboard/authority.json")
+  }
+}
+resource "kubernetes_config_map" "dashboards_cronjob" {
+  metadata {
+    namespace = local.namespace
+    name = "linkerd-cronjob-dashboards"
+    labels = {
+      "${data.terraform_remote_state.prom_stack.outputs.grafana_dashboard_label_key}" = "${data.terraform_remote_state.prom_stack.outputs.grafana_dashboard_label_value}"
+    }
+  }
+  data = {
+    "linkerd-cronjob.json" = file("${path.module}/dashboard/cronjob.json")
+  }
+}
+resource "kubernetes_config_map" "dashboards_daemonset" {
+  metadata {
+    namespace = local.namespace
+    name = "linkerd-daemonset-dashboards"
+    labels = {
+      "${data.terraform_remote_state.prom_stack.outputs.grafana_dashboard_label_key}" = "${data.terraform_remote_state.prom_stack.outputs.grafana_dashboard_label_value}"
+    }
+  }
+  data = {
+    "linkerd-daemonset.json" = file("${path.module}/dashboard/daemonset.json")
+  }
 }
