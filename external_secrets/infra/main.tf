@@ -256,7 +256,7 @@ resource "kubernetes_manifest" "prometheus_external_secrets_alert_rules" {
                 "alert" = "ESOWebhookWorkqueue"
                 "annotations" = {
                   "description" = "If the workqueue depth is > 0 for a longer period of time then this is an indicator for the controller not being able to reconcile resources in time. I.e. delivery of secret updates is delayed."
-                  "summary" = "The {{ $labels.name }}` ESO controller workqueue depth. Depth {{ $value }}"
+                  "summary" = "The {{ $labels.name }} ESO controller workqueue depth. Depth {{ $value }}"
                 }
                 "expr" = <<-EOF
                   sum(
