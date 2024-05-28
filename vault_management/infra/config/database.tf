@@ -87,7 +87,7 @@ resource "vault_database_secret_backend_static_role" "postgresql_sso_keycloak" {
 # Create a static role for Metrics database user in Vault for PostgreSQL SSO
 resource "vault_database_secret_backend_static_role" "postgresql_sso_metrics" {
   backend             = vault_mount.database.path
-  name                = var.database_sso_keycloak_static_role
+  name                = var.database_sso_metrics_static_role
   db_name             = vault_database_secret_backend_connection.postgres_sso.name
   username            = local.database_username
   rotation_period     = var.database_sso_static_role_rotation_period
