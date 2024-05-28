@@ -61,3 +61,8 @@ output "kv_path_slack_webhook_critical" {
   value = var.kv_slack_api_critical
   description = "KV secret engine path for Slack webhook CRITICAL."
 }
+
+output "database_sso_metrics_username" {
+  value = var.database_sso_metrics_username
+  description = "PostgreSQL username to access metrics."
+}

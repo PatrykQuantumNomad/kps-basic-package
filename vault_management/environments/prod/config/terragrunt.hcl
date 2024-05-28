@@ -97,6 +97,7 @@ inputs = {
   database_sso_role_name = "database-sso-role"
   database_sso_keycloak_static_role = "database-sso-keycloak-static-role"
   database_sso_metrics_static_role  = "database-sso-metrics-static-role"
+  database_sso_metrics_username = "metrics"
   database_sso_role_default_ttl = 172800 # 60*60*48 2 days
   database_sso_role_max_ttl     = 604800 # 60*60*24*7 7 days
   password_policy = "kps-password-policy"

@@ -247,3 +247,8 @@ variable "kv_slack_api_critical" {
   description = "KV path for Slack CRITICAL webhook"
   type        = string
 }
+
+variable "database_sso_metrics_username" {
+  description = "PostgreSQL username to access metrics."
+  type        = string
+}
