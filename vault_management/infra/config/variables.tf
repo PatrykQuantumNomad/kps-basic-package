@@ -192,6 +192,11 @@ variable "database_sso_keycloak_static_role" {
   type        = string
 }
 
+variable "database_sso_metrics_static_role" {
+  description = "Name of the Metrics static role"
+  type        = string
+}
+
 variable "database_sso_role_default_ttl" {
   type        = number
   description = "PostgreSQL dynamic role time to live."

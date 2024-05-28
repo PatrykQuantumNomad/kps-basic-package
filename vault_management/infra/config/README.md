@@ -20,6 +20,7 @@
 | data\_vault\_bucket\_prefix | Folder for the GCS bucket for Vault deployment. | `string` | n/a | yes |
 | database\_path | Vault database mount path. | `string` | n/a | yes |
 | database\_sso\_keycloak\_static\_role | Name of the Keycloak static role | `string` | n/a | yes |
+| database\_sso\_metrics\_static\_role | Name of the Metrics static role | `string` | n/a | yes |
 | database\_sso\_role\_default\_ttl | PostgreSQL dynamic role time to live. | `number` | n/a | yes |
 | database\_sso\_role\_max\_ttl | PostgreSQL dynamic role max time to live. | `number` | n/a | yes |
 | database\_sso\_role\_name | Vault SSO database role name. | `string` | n/a | yes |
@@ -63,6 +64,7 @@
 | kv\_path\_slack\_webhook\_warning | KV secret engine path for Slack webhook WARNING. |
 | pki\_database\_sso\_service\_name | Database SSO service name |
 | vault\_database\_sso\_keycloak\_static\_role\_path | Database Keycloak static role REST path. |
+| vault\_database\_sso\_metrics\_static\_role\_path | Database Metrics static role REST path. |
 | vault\_kubernetes\_path | Vault Kubernetes auth mount path. |
 | vault\_kv\_2\_path | Vault Key/Value 2 path. |
 | vault\_pki\_database\_sso\_issuer\_role\_path | PKI database SSO intermediate certificate issuer role REST path. |

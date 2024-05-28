@@ -1,30 +1,41 @@
 /**
- * Database resources for Vault config.
+ * Database resources for Vault configuration.
+ *
+ * This Terraform configuration manages the integration of a PostgreSQL database
+ * with HashiCorp Vault to enable dynamic and static secret management for SSO.
+ *
+ * Resources include mounting the database secrets engine, configuring the
+ * backend connection, and creating roles for dynamic and static credentials.
  *
  * Copyright 2024 Translucent Computing Inc.
  */
 
 locals {
+  # Construct the database host URL
   database_host = format("%s.%s.svc.cluster.local", var.pki_database_sso_service_name,local.namespace_sso)
+
+  # Fetch the database name, username, and temporary password from remote state
   database_name = data.terraform_remote_state.postgresql.outputs.database_name
   database_username = data.terraform_remote_state.postgresql.outputs.database_username
   database_temp_password = data.terraform_remote_state.postgresql.outputs.temp_password
+
+  # Fetch the Vault mount path for the SSO secret
   database_sso_secret_mount_path = data.terraform_remote_state.vault.outputs.vault_mount_path_database_sso_secret
 }
 
 
-# Enable Database SSO secrets engine
+# Enable Database SSO secrets engine in Vault
 resource "vault_mount" "database" {
   type        = "database"
   path        = var.database_path
   description = "Database secrets engine."
 }
 
-# Creates a Database Secret Backend connection in Vault.
+# Create a Database Secret Backend connection in Vault for PostgreSQL SSO
 resource "vault_database_secret_backend_connection" "postgres_sso" {
   backend       = vault_mount.database.path
   name          = "postgres-sso"
-  allowed_roles = [var.database_sso_role_name, var.database_sso_keycloak_static_role]
+  allowed_roles = [var.database_sso_role_name, var.database_sso_keycloak_static_role, var.database_sso_metrics_static_role]
 
   postgresql {
     connection_url = "postgres://{{username}}:{{password}}@${local.database_host}:5432/${local.database_name}?sslmode=verify-full&sslrootcert=${local.database_sso_secret_mount_path}/ca.crt&sslcert=${local.database_sso_secret_mount_path}/tls.crt&sslkey=${local.database_sso_secret_mount_path}/tls.key"
@@ -37,7 +48,7 @@ resource "vault_database_secret_backend_connection" "postgres_sso" {
   }
 }
 
-# create a role to manage dynamic credentials
+# Create a role to manage dynamic credentials in Vault for PostgreSQL SSO
 resource "vault_database_secret_backend_role" "postgresql_sso" {
   backend    = vault_mount.database.path
   name       = var.database_sso_role_name
@@ -63,8 +74,18 @@ resource "vault_database_secret_backend_role" "postgresql_sso" {
   }
 }
 
-# create a role to manage static credentials for keycloak database user
+# Create a static role for Keycloak database user in Vault for PostgreSQL SSO
 resource "vault_database_secret_backend_static_role" "postgresql_sso_keycloak" {
+  backend             = vault_mount.database.path
+  name                = var.database_sso_keycloak_static_role
+  db_name             = vault_database_secret_backend_connection.postgres_sso.name
+  username            = local.database_username
+  rotation_period     = var.database_sso_static_role_rotation_period
+  rotation_statements = ["ALTER USER \"{{name}}\" WITH PASSWORD '{{password}}';"]
+}
+
+# Create a static role for Metrics database user in Vault for PostgreSQL SSO
+resource "vault_database_secret_backend_static_role" "postgresql_sso_metrics" {
   backend             = vault_mount.database.path
   name                = var.database_sso_keycloak_static_role
   db_name             = vault_database_secret_backend_connection.postgres_sso.name
