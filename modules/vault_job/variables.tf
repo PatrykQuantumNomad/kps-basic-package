@@ -55,3 +55,36 @@ variable "use_linkerd_await" {
   type        = bool
   default     = false
 }
+
+variable "vault_inject_secrets" {
+  description = "List of Vault secrets to inject"
+  type        = map(string)
+  default     = {}
+}
+
+variable "vault_inject_templates" {
+  description = "List of Vault inject templates"
+  type        = map(string)
+  default     = {}
+}
+
+variable "additional_annotations" {
+  description = "Additional annotations to be merged with the default ones"
+  type        = map(string)
+  default     = {}
+}
+
+variable "init_containers" {
+  description = "List of init containers to run before the main Job container."
+  type        = list(object({
+      name          = string
+      image         = string
+      command       = list(string)
+      args          = list(string)
+      volume_mounts = list(object({
+        name      = string
+        mountPath = string
+      }))
+    }))
+  default     = []
+}

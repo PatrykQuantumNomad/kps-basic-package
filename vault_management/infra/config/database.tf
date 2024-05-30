@@ -18,6 +18,7 @@ locals {
   database_name = data.terraform_remote_state.postgresql.outputs.database_name
   database_username = data.terraform_remote_state.postgresql.outputs.database_username
   database_temp_password = data.terraform_remote_state.postgresql.outputs.temp_password
+  database_metrics_username = data.terraform_remote_state.postgresql.outputs.database_username_metrics
 
   # Fetch the Vault mount path for the SSO secret
   database_sso_secret_mount_path = data.terraform_remote_state.vault.outputs.vault_mount_path_database_sso_secret
@@ -89,7 +90,7 @@ resource "vault_database_secret_backend_static_role" "postgresql_sso_metrics" {
   backend             = vault_mount.database.path
   name                = var.database_sso_metrics_static_role
   db_name             = vault_database_secret_backend_connection.postgres_sso.name
-  username            = var.database_sso_metrics_username
+  username            = local.database_metrics_username
   rotation_period     = var.database_sso_static_role_rotation_period
   rotation_statements = ["ALTER USER \"{{name}}\" WITH PASSWORD '{{password}}';"]
 }

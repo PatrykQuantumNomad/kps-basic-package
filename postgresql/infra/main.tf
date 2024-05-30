@@ -34,8 +34,17 @@ primary:
   pgHbaConfiguration: |-
     hostssl     all             all             0.0.0.0/0               md5
     hostssl     all             all             ::/0                    md5
-    local    all             all                                     md5
+    local       all             all                                     md5
 EOF
+
+  initdb_script = templatefile("${path.module}/scripts/init.tftpl", {
+    auth_config_postgresPassword = var.auth_config.postgresPassword
+    auth_config_username = var.auth_config.username
+    auth_config_password = var.auth_config.password
+    auth_config_database = var.auth_config.database
+    metrics_username = var.database_metrics_user_username
+    metrics_password = var.database_metrics_user_password
+  })
 
   # using temp password to create the database, the credentials will be immediately rotated after deployment.
   initdb = <<EOF
@@ -43,50 +52,7 @@ primary:
   initdb:
     scripts:
       create_keycloak_database.sh: |
-        #!/bin/bash
-        set -o errexit -o nounset -o pipefail -o xtrace
-        echo "Executing custom script."
-
-        cat << EOT > "$${POSTGRESQL_PGHBA_FILE}"
-        local    all        all                     trust
-        hostssl  all        all       0.0.0.0/0     trust
-        hostssl  all        all       ::/0          trust
-        EOT
-
-        pg_ctl reload
-
-        export PGPASSWORD=${var.auth_config.postgresPassword}
-        USERNAME=${var.auth_config.username}
-        PASSWORD=${var.auth_config.password}
-        DATABASE=${var.auth_config.database}
-        psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -c "DO \$\$
-        BEGIN
-            IF NOT EXISTS (
-                SELECT FROM pg_catalog.pg_roles WHERE rolname = '$${USERNAME}') THEN
-                CREATE ROLE $${USERNAME} WITH LOGIN PASSWORD '$${PASSWORD}';
-            END IF;
-        END
-        \$\$;"
-        db_exists=$(psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -tAc "SELECT 1 FROM pg_database WHERE datname = '$${DATABASE}'")
-        if [ "$db_exists" != "1" ]; then
-            psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -c "CREATE DATABASE \"$${DATABASE}\""
-        fi
-        psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT ALL PRIVILEGES ON DATABASE \"$${DATABASE}\" TO \"$${USERNAME}\";"
-        psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT ALL ON SCHEMA public TO \"$${USERNAME}\";",
-        psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO \"$${USERNAME}\";"
-        psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO \"$${USERNAME}\";"
-        psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT ALL PRIVILEGES ON ALL FUNCTIONS IN SCHEMA public TO \"$${USERNAME}\";"
-        psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -c "ALTER ROLE postgres WITH PASSWORD '${var.auth_config.postgresPassword}'"
-
-        cat << EOT > "$${POSTGRESQL_PGHBA_FILE}"
-        local    all        all                     md5
-        hostssl  all        all       0.0.0.0/0     md5
-        hostssl  all        all       ::/0          md5
-        EOT
-
-        pg_ctl reload
-
-        echo "Keycloak database and user have been created and configured. Postgres user password has been updated."
+${indent(8, local.initdb_script)}
 EOF
 
   reloader = <<EOF
