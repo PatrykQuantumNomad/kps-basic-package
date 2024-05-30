@@ -1,8 +1,45 @@
 /**
  * Main resources for Vault Job module
  *
+ * This module creates a Kubernetes ConfigMap and Job to run a script that interacts with HashiCorp Vault.
+ * The Job is configured with Vault Agent annotations to inject secrets and certificates.
+ *
+ * Usage example:
+ *
+ * module "vault_job" {
+ *   source                     = "path/to/this/module"
+ *   name_prefix                = "example"
+ *   namespace                  = "default"
+ *   vault_kubernetes_auth_role = "example-role"
+ *   vault_tls_secret_name      = "vault-tls"
+ *   kube_job_image             = "your-docker-image"
+ *   script_path                = "path/to/your/script.sh"
+ *   vault_url                  = "https://vault.example.com"
+ *   use_linkerd_await          = true
+ *   job_args_additional        = ["arg1", "arg2"]
+ *   script_args                = { arg1 = "value1", arg2 = "value2" }
+ *   vault_inject_secrets       = { "secret/data/path" = "example-secret" }
+ *   vault_inject_templates     = { "template/path" = "example-template" }
+ *   additional_annotations     = { "example.annotation/key" = "value" }
+ *   init_containers            = [
+ *     {
+ *       name  = "init-container-1"
+ *       image = "busybox:1.36.1"
+ *       command = ["/bin/sh", "-c"]
+ *       args    = ["echo 'This is an additional init container'"]
+ *       volume_mounts = [
+ *         {
+ *           name      = "example-volume"
+ *           mountPath = "/example"
+ *         }
+ *       ]
+ *     }
+ *   ]
+ * }
+ *
  * Copyright 2024 Translucent Computing Inc.
  */
+
 
 locals {
   certs_path = "/certs"
@@ -38,7 +75,7 @@ resource "kubernetes_job" "script_job" {
     completions = 1
     template {
       metadata {
-        annotations = {
+        annotations = merge({
           "vault.hashicorp.com/agent-inject" = "true"
           "vault.hashicorp.com/agent-init-first" = "true"
           "vault.hashicorp.com/agent-pre-populate-only" = "true"
@@ -50,7 +87,11 @@ resource "kubernetes_job" "script_job" {
           "vault.hashicorp.com/agent-inject-token" = "true"
           "vault.hashicorp.com/agent-run-as-user" = 10000
           "vault.hashicorp.com/agent-run-as-group" = 10000
-        }
+        },
+        { for k, v in var.vault_inject_secrets : "vault.hashicorp.com/agent-inject-secret-${k}" => v },
+        { for k, v in var.vault_inject_templates : "vault.hashicorp.com/agent-inject-template-${k}" => v },
+        var.additional_annotations
+        )
       }
       spec {
         security_context {
@@ -65,6 +106,23 @@ resource "kubernetes_job" "script_job" {
           volume_mount {
             name = "logs"
             mount_path = "/tmp"
+          }
+        }
+        dynamic "init_container" {
+          for_each = var.init_containers
+          content {
+            name  = init_container.value.name
+            image = init_container.value.image
+            command = init_container.value.command
+            args = init_container.value.args
+
+            dynamic "volume_mount" {
+              for_each = init_container.value.volume_mounts
+              content {
+                name      = volume_mount.value.name
+                mount_path = volume_mount.value.mountPath
+              }
+            }
           }
         }
         container {

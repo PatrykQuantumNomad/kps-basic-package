@@ -132,3 +132,12 @@ variable "database_port" {
   description = "PostgreSQL port to access the database."
   type        = number
 }
+
+variable "database_metrics_user_username" {
+  description = "PostgreSQl username for user that access metrics."
+  type        = string
+}
+variable "database_metrics_user_password" {
+  description = "PostgreSQl temp password for user that access metrics."
+  type        = string
+}

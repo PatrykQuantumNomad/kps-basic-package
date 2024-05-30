@@ -1,0 +1,127 @@
+        #!/bin/bash
+
+# -----------------------------------------------------------------------------
+# Script to initialize PostgreSQL with necessary users and permissions.
+# - Updates pg_hba.conf for trusted connections during setup
+# - Creates a Keycloak user and database
+# - Grants necessary permissions to the Keycloak user
+# - Creates a metrics user with read-only access to database statistics
+# - Reverts pg_hba.conf to use md5 authentication after setup
+# -----------------------------------------------------------------------------
+
+set -o errexit -o nounset -o pipefail -o xtrace
+
+echo "Executing custom script."
+
+# -----------------------------------------------------------------------------
+# Temporary pg_hba.conf modification for trusted connections
+# -----------------------------------------------------------------------------
+cat << EOT > "$${POSTGRESQL_PGHBA_FILE}"
+local    all        all                     trust
+hostssl  all        all       0.0.0.0/0     trust
+hostssl  all        all       ::/0          trust
+EOT
+
+# Reload PostgreSQL configuration to apply changes
+pg_ctl reload
+
+# -----------------------------------------------------------------------------
+# Set environment variables
+# -----------------------------------------------------------------------------
+export PGPASSWORD=${auth_config_postgresPassword}
+USERNAME=${auth_config_username}
+PASSWORD=${auth_config_password}
+DATABASE=${auth_config_database}
+
+METRICS_USERNAME=${metrics_username}
+METRICS_PASSWORD=${metrics_password}
+
+# -----------------------------------------------------------------------------
+# Create Keycloak user
+# -----------------------------------------------------------------------------
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -c "DO \$\$
+BEGIN
+    IF NOT EXISTS (
+        SELECT FROM pg_catalog.pg_roles WHERE rolname = '$${USERNAME}') THEN
+        CREATE ROLE $${USERNAME} WITH LOGIN PASSWORD '$${PASSWORD}';
+    END IF;
+END
+\$\$;"
+
+# -----------------------------------------------------------------------------
+# Create Keycloak database if it doesn't exist and grant permissions
+# -----------------------------------------------------------------------------
+db_exists=$(psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -tAc "SELECT 1 FROM pg_database WHERE datname = '$${DATABASE}'")
+if [ "$db_exists" != "1" ]; then
+    psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -c "CREATE DATABASE \"$${DATABASE}\""
+fi
+
+# Grant all privileges on the Keycloak database to the Keycloak user
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT ALL PRIVILEGES ON DATABASE \"$${DATABASE}\" TO \"$${USERNAME}\";"
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT ALL ON SCHEMA public TO \"$${USERNAME}\";"
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO \"$${USERNAME}\";"
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO \"$${USERNAME}\";"
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT ALL PRIVILEGES ON ALL FUNCTIONS IN SCHEMA public TO \"$${USERNAME}\";"
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -c "ALTER ROLE postgres WITH PASSWORD '${auth_config_postgresPassword}'"
+
+# -----------------------------------------------------------------------------
+# Create metrics user
+# -----------------------------------------------------------------------------
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -c "DO \$\$
+BEGIN
+    IF NOT EXISTS (
+        SELECT FROM pg_catalog.pg_roles WHERE rolname = '$${METRICS_USERNAME}') THEN
+        CREATE ROLE $${METRICS_USERNAME} WITH LOGIN PASSWORD '$${METRICS_PASSWORD}';
+    END IF;
+END
+\$\$;"
+
+# -----------------------------------------------------------------------------
+# Grant permissions to metrics user on postgres database
+# -----------------------------------------------------------------------------
+# Grant connect privileges to the database
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT CONNECT ON DATABASE postgres TO \"$${METRICS_USERNAME}\";"
+#  Grant usage on the schema
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT USAGE ON SCHEMA public TO \"$${METRICS_USERNAME}\";"
+# Grant select privileges on all current tables in the schema
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT SELECT ON ALL TABLES IN SCHEMA public TO \"$${METRICS_USERNAME}\";"
+
+# Grant access to relevant system catalogs
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT SELECT ON pg_stat_activity TO \"$${METRICS_USERNAME}\";"
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT SELECT ON pg_stat_database TO \"$${METRICS_USERNAME}\";"
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT SELECT ON pg_stat_user_tables TO \"$${METRICS_USERNAME}\";"
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT SELECT ON pg_stat_user_indexes TO \"$${METRICS_USERNAME}\";"
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT SELECT ON pg_stat_bgwriter TO \"$${METRICS_USERNAME}\";"
+
+# -----------------------------------------------------------------------------
+# Grant permissions to metrics user on the Keycloak database
+# -----------------------------------------------------------------------------
+# Grant connect privileges to the database
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT CONNECT ON DATABASE \"$${DATABASE}\" TO \"$${METRICS_USERNAME}\";"
+# Grant usage on the schema
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT USAGE ON SCHEMA public TO \"$${METRICS_USERNAME}\";"
+# Grant select privileges on all current tables in the schema
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT SELECT ON ALL TABLES IN SCHEMA public TO \"$${METRICS_USERNAME}\";"
+# Ensure the user has select privileges on any future tables created in the schema
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO \"$${METRICS_USERNAME}\";"
+
+# Grant access to relevant system catalogs
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT SELECT ON pg_stat_activity TO \"$${METRICS_USERNAME}\";"
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT SELECT ON pg_stat_database TO \"$${METRICS_USERNAME}\";"
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT SELECT ON pg_stat_user_tables TO \"$${METRICS_USERNAME}\";"
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT SELECT ON pg_stat_user_indexes TO \"$${METRICS_USERNAME}\";"
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT SELECT ON pg_stat_bgwriter TO \"$${METRICS_USERNAME}\";"
+
+# -----------------------------------------------------------------------------
+# Revert pg_hba.conf to original settings (md5 authentication)
+# -----------------------------------------------------------------------------
+cat << EOT > "$${POSTGRESQL_PGHBA_FILE}"
+local    all        all                     md5
+hostssl  all        all       0.0.0.0/0     md5
+hostssl  all        all       ::/0          md5
+EOT
+
+# Reload PostgreSQL configuration to apply changes
+pg_ctl reload
+
+echo "Keycloak database and user have been created and configured, as well as metric user. Postgres user password has been updated."

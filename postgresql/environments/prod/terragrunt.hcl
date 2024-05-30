@@ -94,4 +94,7 @@ inputs = {
   }
 
   database_port = 5432
+
+  database_metrics_user_username = "kubert_metrics"
+  database_metrics_user_password = "kubert_metrics_temp"
 }
