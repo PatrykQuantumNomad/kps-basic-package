@@ -21,7 +21,6 @@
 | database\_path | Vault database mount path. | `string` | n/a | yes |
 | database\_sso\_keycloak\_static\_role | Name of the Keycloak static role | `string` | n/a | yes |
 | database\_sso\_metrics\_static\_role | Name of the Metrics static role | `string` | n/a | yes |
-| database\_sso\_metrics\_username | PostgreSQL username to access metrics. | `string` | n/a | yes |
 | database\_sso\_role\_default\_ttl | PostgreSQL dynamic role time to live. | `number` | n/a | yes |
 | database\_sso\_role\_max\_ttl | PostgreSQL dynamic role max time to live. | `number` | n/a | yes |
 | database\_sso\_role\_name | Vault SSO database role name. | `string` | n/a | yes |
@@ -57,7 +56,6 @@
 
 | Name | Description |
 |------|-------------|
-| database\_sso\_metrics\_username | PostgreSQL username to access metrics. |
 | generic\_kubernetes\_vault\_auth\_role\_name | Name of Vault Kubernetes Auth role. |
 | kv\_grafana\_admin\_cred | Name of the Grafana Admin credentials in KV secret engine. |
 | kv\_keycloak\_admin\_cred | Name of the Keycloak Admin credentials in KV secret engine. |
