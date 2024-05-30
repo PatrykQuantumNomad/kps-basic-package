@@ -26,5 +26,5 @@ output "database_port" {
 
 output "database_username_metrics" {
   description = "Username of the Metrics user."
-  value = var.database_metrics_user_password
+  value = var.database_metrics_user_username
 }

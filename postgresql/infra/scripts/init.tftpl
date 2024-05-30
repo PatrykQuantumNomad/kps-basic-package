@@ -62,6 +62,7 @@ psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT ALL O
 psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO \"$${USERNAME}\";"
 psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO \"$${USERNAME}\";"
 psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT ALL PRIVILEGES ON ALL FUNCTIONS IN SCHEMA public TO \"$${USERNAME}\";"
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -c "ALTER ROLE postgres WITH PASSWORD '${auth_config_postgresPassword}'"
 
 # -----------------------------------------------------------------------------
 # Create metrics user
