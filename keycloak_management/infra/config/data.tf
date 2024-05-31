@@ -1,5 +1,5 @@
 /**
- * Data for Vault config.
+ * Data for managing Keycloak.
  *
  * Copyright 2024 Translucent Computing Inc.
  */

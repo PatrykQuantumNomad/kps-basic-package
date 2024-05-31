@@ -1,7 +1,7 @@
 /*
     Copyright 2022 Translucent Computing Inc
 
-    Variable definitions.
+    Variable definitions for managing Keycloak.
 */
 
 variable "impersonate_account" {
