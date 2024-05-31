@@ -1,5 +1,5 @@
 /*
- * Outputs for Vault config.
+ * Outputs for Vault configuration.
  *
  * Copyright 2024 Translucent Computing Inc.
  */
