@@ -1,3 +1,13 @@
+/**
+ * Terraform Configuration for Vault Jobs.
+ * This configuration file manages and execute Kubernetes jobs for creating
+ * and storing passwords and API keys using HashiCorp Vault.
+ * It includes jobs for Keycloak admin, Grafana admin,
+ * and Slack API credentials.
+ *
+ * Copyright 2024 Translucent Computing Inc.
+ */
+
 locals {
   kv_keycloak_admin_name = "keycloak-admin-cred"
   kv_grafana_admin_name = "grafana-admin-password"
