@@ -22,6 +22,7 @@ locals {
   # Names for the dynamic secret generators
   vault_sso_generator_name = "vault-database-sso-pki"
   vault_keycloak_database_name = "vault-keycloak-database-role"
+  vault_keycloak_metrics_database_name = "vault-keycloak-metrics-database-role"
 
   # Database service details, fetched from the database SSO Terraform state
   database_sso_name = data.terraform_remote_state.database_sso.outputs.database_name
@@ -35,6 +36,11 @@ locals {
     host_key = "db-host"
     port_key = "db-port"
     database_key = "db-name"
+    user_key = "db-username"
+    password_key = "db-password"
+  }
+
+  database_sso_metrics_data_keys = {
     user_key = "db-username"
     password_key = "db-password"
   }
@@ -254,6 +260,43 @@ resource "kubernetes_manifest" "alertmanager_oauth_secret" {
         "remoteRef" = {
           "key" = local.alertmanager_secret_path
           "property" = "${data.terraform_remote_state.kc_man.outputs.kc_client_client_secret_key}"
+        }
+      }]
+    }
+  }
+}
+
+# External secret for Keycloak database credentials
+# Leverages a static role generator for retrieving consistent database credentials for metrics user,
+# managed and rotated by Vault.
+resource "kubernetes_manifest" "keycloak_metrics_database_external_secret" {
+  manifest = {
+    "apiVersion" = "external-secrets.io/v1beta1"
+    "kind" = "ExternalSecret"
+    "metadata" = {
+      "name" = local.vault_keycloak_metrics_database_name
+      "namespace" = local.namespace_sso
+    }
+    "spec" = {
+      "refreshInterval" = "20m" # every 20 minutes
+      "target" = {
+        "name" = var.vault_keycloak_metrics_secret_name
+        "template" = {
+          "type" = "Opaque"
+          "metadata" = {}
+          "data" = {
+            "${local.database_sso_metrics_data_keys.user_key}" = "{{ .username }}"
+            "${local.database_sso_metrics_data_keys.password_key}" = "{{ .password }}"
+          }
+        }
+      }
+      "dataFrom" = [{
+        "sourceRef" = {
+          "generatorRef" = {
+            "apiVersion" = "generators.external-secrets.io/v1alpha1"
+            "kind" = "VaultDynamicSecret"
+            "name" = local.vault_keycloak_metrics_database_name
+          }
         }
       }]
     }

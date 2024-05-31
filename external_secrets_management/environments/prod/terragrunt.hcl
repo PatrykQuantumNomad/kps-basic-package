@@ -64,6 +64,7 @@ inputs = {
 
   vault_keycloak_database_secret_name = "keycloak-database-data"
   vault_keycloak_admin_secret_name    = "keycloak-admin-user"
+  vault_keycloak_metrics_secret_name  = "keycloak-metrics-user"
 
   vault_grafana_admin_secret_name   = "grafana-admin-user"
   grafana_admin_secret_user_value   = "kubert-admin"

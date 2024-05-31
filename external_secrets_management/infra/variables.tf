@@ -98,6 +98,11 @@ variable "vault_keycloak_database_secret_name" {
   type        = string
 }
 
+variable "vault_keycloak_metrics_secret_name" {
+  description = "The name of the Kubernetes secret where Keycloak Metrics user data is stored."
+  type        = string
+}
+
 variable "vault_keycloak_admin_secret_name" {
   description = "The secret name of Kubernetes secret that contains Keycloak admin user credentials."
   type        = string

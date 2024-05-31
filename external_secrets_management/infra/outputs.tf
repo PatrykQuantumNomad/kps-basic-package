@@ -19,6 +19,11 @@ output "keycloak_admin_secret_name" {
   description = "Name of the secret that contains Keycloak user admin credentials."
 }
 
+output "keycloak_metrics_secret_name" {
+  value = var.vault_keycloak_metrics_secret_name
+  description = "Name of the secret that contains Keycloak Metrics user credentials."
+}
+
 output "keycloak_database_secret_keys" {
   value = local.database_sso_data_keys
   description = "Secret key names for the database keycloak secret."
@@ -42,4 +47,9 @@ output "grafana_admin_secret_password_key" {
 output "alertmanager_secret_name" {
   value       = var.alertmanager_secret_name
   description = "Alertmanager Oauth2 proxy secret name."
+}
+
+output "keycloak_metrics_database_secret_keys" {
+  value       = local.database_sso_metrics_data_keys
+  description = "Secret key names for the database keycloak metrics secret."
 }
