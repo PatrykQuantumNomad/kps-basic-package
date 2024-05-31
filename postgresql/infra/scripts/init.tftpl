@@ -92,6 +92,8 @@ psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT SELECT ON p
 psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT SELECT ON pg_stat_user_tables TO \"$${METRICS_USERNAME}\";"
 psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT SELECT ON pg_stat_user_indexes TO \"$${METRICS_USERNAME}\";"
 psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT SELECT ON pg_stat_bgwriter TO \"$${METRICS_USERNAME}\";"
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT SELECT ON pg_stat_replication TO \"$${METRICS_USERNAME}\";"
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT SELECT ON pg_stat_wal_receiver TO \"$${METRICS_USERNAME}\";"
 
 # -----------------------------------------------------------------------------
 # Grant permissions to metrics user on the Keycloak database
@@ -111,6 +113,8 @@ psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT SELEC
 psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT SELECT ON pg_stat_user_tables TO \"$${METRICS_USERNAME}\";"
 psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT SELECT ON pg_stat_user_indexes TO \"$${METRICS_USERNAME}\";"
 psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT SELECT ON pg_stat_bgwriter TO \"$${METRICS_USERNAME}\";"
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT SELECT ON pg_stat_replication TO \"$${METRICS_USERNAME}\";"
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT SELECT ON pg_stat_wal_receiver TO \"$${METRICS_USERNAME}\";"
 
 # -----------------------------------------------------------------------------
 # Revert pg_hba.conf to original settings (md5 authentication)
@@ -124,4 +128,4 @@ EOT
 # Reload PostgreSQL configuration to apply changes
 pg_ctl reload
 
-echo "Keycloak database and user have been created and configured, as well as metric user. Postgres user password has been updated."
+echo "Keycloak database and user have been created and configured, as well as metrics user. Postgres user password has been updated."
