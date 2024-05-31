@@ -68,6 +68,11 @@ inputs = {
   data_atlantis_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_atlantis_bucket_prefix = "atlantis/prod"
 
+  # Prom stack TF state config
+  data_prom_stack_bucket          = "tc-tekstack-kps-terraform-state-bucket"
+  data_prom_stack_bucket_prefix = "gke/observability/prometheus-stack/${local.environment}"
+
+
   # External secret management TF state config
   data_external_secret_management_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_external_secret_management_bucket_prefix = "gke/security/external_secrets/management/${local.environment}"

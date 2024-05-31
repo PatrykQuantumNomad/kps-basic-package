@@ -239,3 +239,17 @@ module "kubectl" {
   always-apply           = true
   command                = "kubectl patch svc ${data.kubernetes_service.active_service.metadata[0].name} -n ${local.namespace} --type=merge -p '{\"spec\": {\"type\": \"LoadBalancer\", \"loadBalancerIP\": \"${data.terraform_remote_state.vpc.outputs.gke_internal_ingress_ip.address}\"}, \"metadata\": {\"annotations\": {\"networking.gke.io/load-balancer-type\": \"Internal\"}}}'"
 }
+
+# Deploy grafana dashboard
+resource "kubernetes_config_map" "dashboards" {
+  metadata {
+    namespace = local.namespace
+    name = "vault-dashboards"
+    labels = {
+      "${data.terraform_remote_state.prom_stack.outputs.grafana_dashboard_label_key}" = "${data.terraform_remote_state.prom_stack.outputs.grafana_dashboard_label_value}"
+    }
+  }
+  data = {
+    "vault.json" = file("${path.module}/dashboard/main.json")
+  }
+}

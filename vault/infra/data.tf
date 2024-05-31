@@ -80,3 +80,12 @@ data "terraform_remote_state" "es_man" {
     prefix = var.data_external_secret_management_bucket_prefix
   }
 }
+
+# Retrieve Prom stack from TF state
+data "terraform_remote_state" "prom_stack" {
+  backend = "gcs"
+  config = {
+    bucket = var.data_prom_stack_bucket
+    prefix = var.data_prom_stack_bucket_prefix
+  }
+}

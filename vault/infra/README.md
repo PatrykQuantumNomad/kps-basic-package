@@ -20,6 +20,8 @@
 | data\_ingress\_bucket\_prefix | The GCS bucket prefix where the Ingress configuration is stored. | `string` | n/a | yes |
 | data\_kms\_bucket | The GCS bucket where the KMS configuration is stored. | `string` | n/a | yes |
 | data\_kms\_bucket\_prefix | The GCS bucket prefix where the KMS configuration is stored. | `string` | n/a | yes |
+| data\_prom\_stack\_bucket | TF state GCS bucket for Prom Stack deployment. | `string` | n/a | yes |
+| data\_prom\_stack\_bucket\_prefix | Folder for the GCS bucket for Prom Stack deployment. | `string` | n/a | yes |
 | data\_vpc\_bucket | The GCS bucket where the VPC configuration is stored. | `string` | n/a | yes |
 | data\_vpc\_bucket\_prefix | The GCS bucket prefix where the VPC configuration is stored. | `string` | n/a | yes |
 | database\_sso\_volume\_mount\_path | Volume mount path for database SSO secret. | `string` | n/a | yes |
