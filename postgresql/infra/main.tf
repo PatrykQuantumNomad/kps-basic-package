@@ -58,7 +58,7 @@ EOF
   reloader = <<EOF
 primary:
   annotations:
-    reloader.stakater.com/reload: "${data.terraform_remote_state.es_man.outputs.database_sso_tls_secret_name}"
+    secret.reloader.stakater.com/reload: "${data.terraform_remote_state.es_man.outputs.database_sso_tls_secret_name}"
 EOF
 }
 
