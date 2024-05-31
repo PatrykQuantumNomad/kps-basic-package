@@ -76,45 +76,8 @@ BEGIN
 END
 \$\$;"
 
-# -----------------------------------------------------------------------------
-# Grant permissions to metrics user on postgres database
-# -----------------------------------------------------------------------------
-# Grant connect privileges to the database
-psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT CONNECT ON DATABASE postgres TO \"$${METRICS_USERNAME}\";"
-#  Grant usage on the schema
-psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT USAGE ON SCHEMA public TO \"$${METRICS_USERNAME}\";"
-# Grant select privileges on all current tables in the schema
-psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT SELECT ON ALL TABLES IN SCHEMA public TO \"$${METRICS_USERNAME}\";"
-
-# Grant access to relevant system catalogs
-psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT SELECT ON pg_stat_activity TO \"$${METRICS_USERNAME}\";"
-psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT SELECT ON pg_stat_database TO \"$${METRICS_USERNAME}\";"
-psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT SELECT ON pg_stat_user_tables TO \"$${METRICS_USERNAME}\";"
-psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT SELECT ON pg_stat_user_indexes TO \"$${METRICS_USERNAME}\";"
-psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT SELECT ON pg_stat_bgwriter TO \"$${METRICS_USERNAME}\";"
-psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT SELECT ON pg_stat_replication TO \"$${METRICS_USERNAME}\";"
-psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d postgres -c "GRANT SELECT ON pg_stat_wal_receiver TO \"$${METRICS_USERNAME}\";"
-
-# -----------------------------------------------------------------------------
-# Grant permissions to metrics user on the Keycloak database
-# -----------------------------------------------------------------------------
-# Grant connect privileges to the database
-psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT CONNECT ON DATABASE \"$${DATABASE}\" TO \"$${METRICS_USERNAME}\";"
-# Grant usage on the schema
-psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT USAGE ON SCHEMA public TO \"$${METRICS_USERNAME}\";"
-# Grant select privileges on all current tables in the schema
-psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT SELECT ON ALL TABLES IN SCHEMA public TO \"$${METRICS_USERNAME}\";"
-# Ensure the user has select privileges on any future tables created in the schema
-psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO \"$${METRICS_USERNAME}\";"
-
-# Grant access to relevant system catalogs
-psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT SELECT ON pg_stat_activity TO \"$${METRICS_USERNAME}\";"
-psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT SELECT ON pg_stat_database TO \"$${METRICS_USERNAME}\";"
-psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT SELECT ON pg_stat_user_tables TO \"$${METRICS_USERNAME}\";"
-psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT SELECT ON pg_stat_user_indexes TO \"$${METRICS_USERNAME}\";"
-psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT SELECT ON pg_stat_bgwriter TO \"$${METRICS_USERNAME}\";"
-psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT SELECT ON pg_stat_replication TO \"$${METRICS_USERNAME}\";"
-psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -d "$${DATABASE}" -c "GRANT SELECT ON pg_stat_wal_receiver TO \"$${METRICS_USERNAME}\";"
+# Grant pg_monitor role to the metrics user
+psql -U postgres -p $${POSTGRESQL_PORT_NUMBER} -c "GRANT pg_monitor TO \"$${METRICS_USERNAME}\";"
 
 # -----------------------------------------------------------------------------
 # Revert pg_hba.conf to original settings (md5 authentication)
