@@ -44,7 +44,11 @@ inputs = {
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_gke_man_bucket_prefix = "gke/management/${local.environment}"
 
-  chart_version = "1.0.63"
+  # Prom stack TF state config
+  data_prom_stack_bucket          = "tc-tekstack-kps-terraform-state-bucket"
+  data_prom_stack_bucket_prefix = "gke/observability/prometheus-stack/${local.environment}"
+
+  chart_version = "1.0.101"
   chart_release_name = "reloader"
 
   resources = {

@@ -25,7 +25,7 @@ reloader:
   serviceMonitor:
     enabled: false
   podMonitor:
-    enabled: false
+    enabled: true
   podDisruptionBudget:
     enabled: false
   netpol:

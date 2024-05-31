@@ -39,6 +39,16 @@ variable "data_gke_man_bucket_prefix" {
   type        = string
 }
 
+variable "data_prom_stack_bucket" {
+  description = "TF state GCS bucket for Prom Stack deployment."
+  type        = string
+}
+
+variable "data_prom_stack_bucket_prefix" {
+  description = "Folder for the GCS bucket for Prom Stack deployment."
+  type        = string
+}
+
 variable "chart_version" {
   description = "Helm chart version to deploy."
   type        = string

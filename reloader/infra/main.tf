@@ -64,4 +64,10 @@ resource "helm_release" "reloader" {
     name = "fullnameOverride"
     value = local.fullname
   }
+
+  # Metrics
+  set {
+    name = "reloader.podMonitor.labels.${data.terraform_remote_state.prom_stack.outputs.prometheus_selector_key}"
+    value = data.terraform_remote_state.prom_stack.outputs.prometheus_selector_value
+  }
 }
