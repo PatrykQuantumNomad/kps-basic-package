@@ -19,6 +19,12 @@
 | client\_grafana\_role\_editor | Editor Grafana role | `string` | n/a | yes |
 | client\_grafana\_role\_viewer | Viewer Grafana role | `string` | n/a | yes |
 | client\_grafana\_vault\_client\_path | KV secret path to Grafana client in Vault. | `string` | n/a | yes |
+| client\_hl\_client\_id | The Client ID for Headlamp, referenced in the URI during authentication and in issued tokens. | `string` | n/a | yes |
+| client\_hl\_description | The description of Headlamp client in the GUI. | `string` | n/a | yes |
+| client\_hl\_name | The display name of Headlamp client in the GUI. | `string` | n/a | yes |
+| client\_hl\_redirect\_url | Headlamp Redirect URL | `string` | n/a | yes |
+| client\_hl\_role\_admin | Admin Headlamp role | `string` | n/a | yes |
+| client\_hl\_vault\_client\_path | KV secret path to Headlamp client in Vault. | `string` | n/a | yes |
 | client\_id\_key | Client Id key use to store the Client Id | `string` | n/a | yes |
 | client\_secret\_key | Client Secret key use to store the Client Secret | `string` | n/a | yes |
 | cluster\_location | Cluster zone or region. | `string` | n/a | yes |

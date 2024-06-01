@@ -107,4 +107,12 @@ inputs = {
   client_am_redirect_url      = "https://alerts.kubert.tekstackapps.com/oauth2/callback"
   client_am_role_admin        = "Admin"
   client_am_vault_client_path = "client/keycloak/alertmanager"
+
+  # Headlamp Client
+  client_hl_client_id         = "headlamp"
+  client_hl_name              = "Headlamp Login"
+  client_hl_description       = "Login config for Headlamp for for Kubert cluster."
+  client_hl_redirect_url      = "https://headlamp.kubert.tekstackapps.com/oidc-callback"
+  client_hl_role_admin        = "Admin"
+  client_hl_vault_client_path = "client/keycloak/headlamp"
 }
