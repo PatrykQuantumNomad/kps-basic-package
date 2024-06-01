@@ -235,3 +235,33 @@ variable "client_am_vault_client_path" {
   type        = string
   description = "KV secret path to Alertmanager client in Vault."
 }
+
+variable "client_hl_client_id" {
+  type        = string
+  description = "The Client ID for Headlamp, referenced in the URI during authentication and in issued tokens."
+}
+
+variable "client_hl_name" {
+  type        = string
+  description = "The display name of Headlamp client in the GUI."
+}
+
+variable "client_hl_description" {
+  type        = string
+  description = "The description of Headlamp client in the GUI."
+}
+
+variable "client_hl_redirect_url" {
+  type        = string
+  description = "Headlamp Redirect URL"
+}
+
+variable "client_hl_role_admin" {
+  type        = string
+  description = "Admin Headlamp role"
+}
+
+variable "client_hl_vault_client_path" {
+  type        = string
+  description = "KV secret path to Headlamp client in Vault."
+}
