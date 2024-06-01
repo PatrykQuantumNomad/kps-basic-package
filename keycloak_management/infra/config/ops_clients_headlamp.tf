@@ -31,7 +31,7 @@ resource "keycloak_openid_group_membership_protocol_mapper" "group_membership_ma
 }
 
 # Create default scope for client
-resource "keycloak_openid_client_default_scopes" "client_default_scopes_am" {
+resource "keycloak_openid_client_default_scopes" "client_default_scopes_hl" {
   realm_id  = keycloak_realm.realm_ops.id
   client_id = keycloak_openid_client.openid_client_hl.id
   default_scopes = [
