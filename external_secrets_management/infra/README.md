@@ -3,13 +3,15 @@
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| alertmanager\_secret\_name | Name of existing secret | `string` | n/a | yes |
+| alertmanager\_secret\_name | Name of Alertmanager secret | `string` | n/a | yes |
 | cluster\_location | Cluster zone or region. | `string` | n/a | yes |
 | cluster\_name | Cluster name. | `string` | n/a | yes |
 | data\_database\_sso\_bucket | TF state GCS bucket for Database SSO deployment. | `string` | n/a | yes |
 | data\_database\_sso\_bucket\_prefix | Folder for the GCS bucket for Database SSO deployment. | `string` | n/a | yes |
 | data\_gke\_man\_bucket | TF state GCS bucket for GKE management | `string` | n/a | yes |
 | data\_gke\_man\_bucket\_prefix | Folder for the GCS bucket for GKE management | `string` | n/a | yes |
+| data\_kc\_bucket | TF state GCS bucket for Keycloak | `string` | n/a | yes |
+| data\_kc\_bucket\_prefix | Folder for the GCS bucket for Keycloak | `string` | n/a | yes |
 | data\_kc\_man\_bucket | TF state GCS bucket for Keycloak management | `string` | n/a | yes |
 | data\_kc\_man\_bucket\_prefix | Folder for the GCS bucket for Keycloak management | `string` | n/a | yes |
 | data\_vault\_bucket | TF state GCS bucket for Vault deployment. | `string` | n/a | yes |
@@ -20,6 +22,7 @@
 | grafana\_admin\_secret\_password\_key | Grafana admin password secret key. | `string` | n/a | yes |
 | grafana\_admin\_secret\_user\_key | Grafana admin username secret key. | `string` | n/a | yes |
 | grafana\_admin\_secret\_user\_value | Grafana admin username. | `string` | n/a | yes |
+| headlamp\_secret\_name | Name of Headlamp secret | `string` | n/a | yes |
 | impersonate\_account | The service account that TF used for Google provider. | `string` | n/a | yes |
 | project\_id | Project ID. | `string` | n/a | yes |
 | vault\_database\_sso\_tls\_secret\_name | Name of the secret where the Vault certificated is stored. | `string` | n/a | yes |
@@ -38,6 +41,7 @@
 | grafana\_admin\_secret\_name | Name of the secret that contains Grafana user admin credentials. |
 | grafana\_admin\_secret\_password\_key | Secret key for Grafana admin password. |
 | grafana\_admin\_secret\_user\_key | Secret key for Grafana admin username. |
+| headlamp\_secret\_name | Headlamp KC client secret name. |
 | keycloak\_admin\_secret\_name | Name of the secret that contains Keycloak user admin credentials. |
 | keycloak\_database\_secret\_keys | Secret key names for the database keycloak secret. |
 | keycloak\_database\_secret\_name | Name of the secret that contains database data for Keycloak. |

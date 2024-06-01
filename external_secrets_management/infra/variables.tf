@@ -81,6 +81,16 @@ variable "data_kc_man_bucket_prefix" {
   type        = string
 }
 
+variable "data_kc_bucket" {
+  description = "TF state GCS bucket for Keycloak"
+  type        = string
+}
+
+variable "data_kc_bucket_prefix" {
+  description = "Folder for the GCS bucket for Keycloak"
+  type        = string
+}
+
 # Secret properties
 
 variable "vault_database_sso_tls_secret_name" {
@@ -130,5 +140,10 @@ variable "grafana_admin_secret_password_key" {
 
 variable "alertmanager_secret_name" {
   type        = string
-  description = "Name of existing secret"
+  description = "Name of Alertmanager secret"
+}
+
+variable "headlamp_secret_name" {
+  type        = string
+  description = "Name of Headlamp secret"
 }

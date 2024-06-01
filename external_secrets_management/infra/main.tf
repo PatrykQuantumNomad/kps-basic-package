@@ -51,7 +51,11 @@ locals {
   # Grafana admin credentials key, retrieved from the Vault Terraform state
   kv_grafana_admin_cred = data.terraform_remote_state.vault_config.outputs.kv_grafana_admin_cred
 
+  # KV vault path to alertmanager client credentials
   alertmanager_secret_path = data.terraform_remote_state.kc_man.outputs.client_alertmanager_vault_kv_path
+
+  # KV vault path to headlamp client credentials
+  headlamp_secret_path = data.terraform_remote_state.kc_man.outputs.client_headlamp_vault_kv_path
 }
 
 # External secret for SSO database credentials
@@ -297,6 +301,51 @@ resource "kubernetes_manifest" "keycloak_metrics_database_external_secret" {
             "kind" = "VaultDynamicSecret"
             "name" = local.vault_keycloak_metrics_database_name
           }
+        }
+      }]
+    }
+  }
+}
+
+# External secret for Headlamp Keycloak Client credentials
+resource "kubernetes_manifest" "headlamp_secret" {
+  manifest = {
+    "apiVersion" = "external-secrets.io/v1beta1"
+    "kind" = "ExternalSecret"
+    "metadata" = {
+      "name" = "headlamp-client"
+      "namespace" = local.namespace_observability
+    }
+    "spec" = {
+      "refreshInterval" = "0"
+      "secretStoreRef" = {
+        "name" = local.vault_secret_store_name
+        "kind" = "SecretStore"
+      }
+      "target" = {
+        "name" = var.headlamp_secret_name
+        "template" = {
+          "type" = "Opaque"
+          "metadata" = {}
+          "data" = {
+            "clientID"     = "{{ .client_id }}",
+            "clientSecret" = "{{ .client_secret }}",
+            "issuerURL" = "https://${data.terraform_remote_state.kc.outputs.keycloak_domain}/realms/${data.terraform_remote_state.kc_man.outputs.keycloak_ops_realm}"
+            "scopes" = "email,profile"
+          }
+        }
+      }
+      "data" = [{
+        "secretKey" = "client_id"
+        "remoteRef" = {
+          "key" = local.headlamp_secret_path
+          "property" = "${data.terraform_remote_state.kc_man.outputs.kc_client_client_id_key}"
+        }
+      },{
+        "secretKey" = "client_secret"
+        "remoteRef" = {
+          "key" = local.headlamp_secret_path
+          "property" = "${data.terraform_remote_state.kc_man.outputs.kc_client_client_secret_key}"
         }
       }]
     }

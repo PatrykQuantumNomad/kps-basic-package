@@ -53,3 +53,8 @@ output "keycloak_metrics_database_secret_keys" {
   value       = local.database_sso_metrics_data_keys
   description = "Secret key names for the database keycloak metrics secret."
 }
+
+output "headlamp_secret_name" {
+  value       = var.headlamp_secret_name
+  description = "Headlamp KC client secret name."
+}

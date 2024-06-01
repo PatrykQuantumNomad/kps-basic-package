@@ -59,6 +59,10 @@ inputs = {
   data_kc_man_bucket = "tc-tekstack-kps-terraform-state-bucket"
   data_kc_man_bucket_prefix = "gke/security/keycloak/management/${local.environment}/config"
 
+  # TF state for Keycloak
+  data_kc_bucket = "tc-tekstack-kps-terraform-state-bucket"
+  data_kc_bucket_prefix = "gke/security/keycloak/${local.environment}"
+
   vault_database_sso_tls_secret_name = "database-sso-tls"
   vault_database_sso_tls_ttl = "2d"
 
@@ -72,4 +76,5 @@ inputs = {
   grafana_admin_secret_password_key = "admin-password"
 
   alertmanager_secret_name = "alertmanager-oauth"
+  headlamp_secret_name = "headlamp-kc-client"
 }

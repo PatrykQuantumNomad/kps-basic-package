@@ -61,3 +61,12 @@ data "terraform_remote_state" "kc_man" {
     prefix = var.data_kc_man_bucket_prefix
   }
 }
+
+#Retrieve Keycloak from TF state
+data "terraform_remote_state" "kc" {
+  backend = "gcs"
+  config = {
+    bucket = var.data_kc_bucket
+    prefix = var.data_kc_bucket_prefix
+  }
+}
