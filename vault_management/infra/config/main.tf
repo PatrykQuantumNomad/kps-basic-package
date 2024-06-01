@@ -74,6 +74,10 @@ path "${vault_mount.kv_v2.path}/*" {
 path "sys/metrics" {
   capabilities = ["read"]
 }
+# Access to Root PKI issuer
+path "${vault_mount.pki.path}/*" {
+  capabilities = ["read","list"]
+}
 # Access to Intermediate PKI issuer
 path "${vault_mount.pki_intermediate_databases.path}/*" {
   capabilities = ["read","update","create","list"]
