@@ -94,6 +94,10 @@ path "sys/policies/password/*" {
 path "sys/metrics" {
   capabilities = ["read", "list"]
 }
+# Access to mount endpoint
+path "sys/mounts" {
+  capabilities = ["read", "list"]
+}
 EOT
 }
 
