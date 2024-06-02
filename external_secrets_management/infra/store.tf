@@ -9,7 +9,8 @@ locals {
   namespaces = [
     local.namespace_security,
     local.namespace_observability,
-    local.namespace_sso
+    local.namespace_sso,
+    local.namespace_assistant
   ]
 
   // Define a common spec for the SecretStore
