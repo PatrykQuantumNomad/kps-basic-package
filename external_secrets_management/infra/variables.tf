@@ -147,3 +147,8 @@ variable "headlamp_secret_name" {
   type        = string
   description = "Name of Headlamp secret"
 }
+
+variable "vault_lobchat_secret_name" {
+  description = "The secret name of Kubernetes secret that contains Lobchat credentials."
+  type        = string
+}

@@ -77,4 +77,6 @@ inputs = {
 
   alertmanager_secret_name = "alertmanager-oauth"
   headlamp_secret_name = "headlamp-kc-client"
+
+  vault_lobchat_secret_name = "lobchat-credentials"
 }
