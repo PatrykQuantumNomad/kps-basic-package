@@ -247,3 +247,18 @@ variable "kv_slack_api_critical" {
   description = "KV path for Slack CRITICAL webhook"
   type        = string
 }
+
+variable "lobchat_openai_api_key" {
+  description = "OpenAI API Key for Lobchat"
+  type        = string
+}
+
+variable "kv_lobchat_openai_api_key" {
+  description = "KV path for OpenAI Lobchat API Key"
+  type        = string
+}
+
+variable "kv_lobchat_access_key" {
+  description = "KV path for Lobchat access key"
+  type        = string
+}
