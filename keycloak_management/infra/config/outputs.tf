@@ -64,17 +64,17 @@ output "client_alertmanager_role_admin" {
   description = "AM Client Admin role"
 }
 
-output "client_headlamp_vault_kv_path" {
-  value       = var.client_hl_vault_client_path
-  description = "Headlamp Vault KV path to credentials"
-}
+# output "client_headlamp_vault_kv_path" {
+#   value       = var.client_hl_vault_client_path
+#   description = "Headlamp Vault KV path to credentials"
+# }
 
-output "client_headlamp_client_id" {
-  value       = var.client_hl_client_id
-  description = "Headlamp Client ID"
-}
+# output "client_headlamp_client_id" {
+#   value       = var.client_hl_client_id
+#   description = "Headlamp Client ID"
+# }
 
-output "client_headlamp_role_admin" {
-  value       = var.client_hl_role_admin
-  description = "Headlamp Client Admin role"
-}
+# output "client_headlamp_role_admin" {
+#   value       = var.client_hl_role_admin
+#   description = "Headlamp Client Admin role"
+# }
