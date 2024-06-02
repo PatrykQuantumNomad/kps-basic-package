@@ -31,6 +31,7 @@
 | vault\_keycloak\_admin\_secret\_name | The secret name of Kubernetes secret that contains Keycloak admin user credentials. | `string` | n/a | yes |
 | vault\_keycloak\_database\_secret\_name | The name of the Kubernetes secret where Keycloak database data is stored. | `string` | n/a | yes |
 | vault\_keycloak\_metrics\_secret\_name | The name of the Kubernetes secret where Keycloak Metrics user data is stored. | `string` | n/a | yes |
+| vault\_lobchat\_secret\_name | The secret name of Kubernetes secret that contains Lobchat credentials. | `string` | n/a | yes |
 
 ## Outputs
 
@@ -47,5 +48,6 @@
 | keycloak\_database\_secret\_name | Name of the secret that contains database data for Keycloak. |
 | keycloak\_metrics\_database\_secret\_keys | Secret key names for the database keycloak metrics secret. |
 | keycloak\_metrics\_secret\_name | Name of the secret that contains Keycloak Metrics user credentials. |
+| lobchat\_secret\_name | Lobchat credentials secret name. |
 
 <!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->

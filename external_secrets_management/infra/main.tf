@@ -18,6 +18,7 @@ locals {
   namespace_sso = data.terraform_remote_state.gke_man.outputs.kubert_sso_namespace
   namespace_security = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
   namespace_observability = data.terraform_remote_state.gke_man.outputs.kubert_observability_namespace
+  namespace_assistant = data.terraform_remote_state.gke_man.outputs.kubert_assistant_namespace
 
   # Names for the dynamic secret generators
   vault_sso_generator_name = "vault-database-sso-pki"
@@ -56,6 +57,11 @@ locals {
 
   # KV vault path to headlamp client credentials
   headlamp_secret_path = data.terraform_remote_state.kc_man.outputs.client_headlamp_vault_kv_path
+
+  # KV vault path to lobchat api key
+  kv_lobchat_openai_api_key = data.terraform_remote_state.vault_config.outputs.kv_path_lobchat_openai_key
+  # KV vault path to lobchat acccess key
+  kv_lobchat_access_key = data.terraform_remote_state.vault_config.outputs.kv_lobchat_admin_cred
 }
 
 # External secret for SSO database credentials
@@ -157,7 +163,7 @@ resource "kubernetes_manifest" "keycloak_admin_secret" {
       "namespace" = local.namespace_sso
     }
     "spec" = {
-      "refreshInterval" = "48h" # every 2 days
+      "refreshInterval" = "0"
       "secretStoreRef" = {
         "name" = local.vault_secret_store_name
         "kind" = "SecretStore"
@@ -352,3 +358,46 @@ resource "kubernetes_manifest" "keycloak_metrics_database_external_secret" {
 #     }
 #   }
 # }
+
+# External secret for Lobchat
+resource "kubernetes_manifest" "lobchat_secret" {
+  manifest = {
+    "apiVersion" = "external-secrets.io/v1beta1"
+    "kind" = "ExternalSecret"
+    "metadata" = {
+      "name" = "lobchat"
+      "namespace" = local.namespace_assistant
+    }
+    "spec" = {
+      "refreshInterval" = "0"
+      "secretStoreRef" = {
+        "name" = local.vault_secret_store_name
+        "kind" = "SecretStore"
+      }
+      "target" = {
+        "name" = var.vault_lobchat_secret_name
+        "template" = {
+          "type" = "Opaque"
+          "metadata" = {}
+          "data" = {
+            "ACCESS_CODE" = "{{ .password }}",
+            "OPENAI_API_KEY" = "{{ .api_key }}"
+          }
+        }
+      }
+      "data" = [{
+        "secretKey" = "password"
+        "remoteRef" = {
+          "key" = local.kv_lobchat_access_key
+          "property" = "password"
+        }
+      },{
+        "secretKey" = "api_key"
+        "remoteRef" = {
+          "key" = local.kv_lobchat_openai_api_key
+          "property" = "api_key"
+        }
+      }]
+    }
+  }
+}
