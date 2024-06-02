@@ -67,9 +67,6 @@
 | client\_grafana\_role\_viewer | Grafana Viewer role name |
 | client\_grafana\_token\_role\_claim\_name | Grafana JSON JWT field for roles. |
 | client\_grafana\_vault\_kv\_path | Grafana Vault KV path to credentials |
-| client\_headlamp\_client\_id | Headlamp Client ID |
-| client\_headlamp\_role\_admin | Headlamp Client Admin role |
-| client\_headlamp\_vault\_kv\_path | Headlamp Vault KV path to credentials |
 | kc\_client\_client\_id\_key | Keycloak client's client Id key |
 | kc\_client\_client\_secret\_key | Keycloak client's client secret key |
 | keycloak\_ops\_realm | Keycloak Ops realm name |

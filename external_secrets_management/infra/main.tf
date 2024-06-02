@@ -307,6 +307,7 @@ resource "kubernetes_manifest" "keycloak_metrics_database_external_secret" {
   }
 }
 
+# Rolling back change for headlamp
 # # External secret for Headlamp Keycloak Client credentials
 # resource "kubernetes_manifest" "headlamp_secret" {
 #   manifest = {
