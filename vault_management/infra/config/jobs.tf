@@ -110,7 +110,7 @@ module "vault_job_kv_lobchat_openai_api_info" {
 }
 
 # Execute a job to create and store password for Lobchat access key
-module "vault_job_kv_grafana_password" {
+module "vault_job_kv_lobchat_password" {
   source = "../../../../../../../modules/vault_job"
   name_prefix = "lobchat-admin-cred"
   kube_job_image = var.kube_job_image
