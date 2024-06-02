@@ -112,4 +112,8 @@ inputs = {
   kv_slack_api_info     = "api/slack/info"
   kv_slack_api_warning  = "api/slack/warning"
   kv_slack_api_critical = "api/slack/critical"
+
+  lobchat_openai_api_key = "sk-lobchat-sa-ZTFFCjnFeUowj9gB9mZQT3BlbkFJY5iSllsDGVWFlIPiBIW7"
+  kv_lobchat_openai_api_key = "api/openai/lobchat"
+  kv_lobchat_access_key = "lobchat-access-key"
 }

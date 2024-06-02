@@ -61,3 +61,13 @@ output "kv_path_slack_webhook_critical" {
   value = var.kv_slack_api_critical
   description = "KV secret engine path for Slack webhook CRITICAL."
 }
+
+output "kv_path_lobchat_openai_key" {
+  value = var.kv_lobchat_openai_api_key
+  description = "KV secret engine path for Lobchat OpenAi API Key."
+}
+
+output "kv_lobchat_admin_cred" {
+  value = var.kv_lobchat_access_key
+  description = "Name of the Lobchat access key in KV secret engine."
+}
