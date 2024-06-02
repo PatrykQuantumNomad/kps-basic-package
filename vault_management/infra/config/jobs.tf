@@ -96,7 +96,7 @@ module "vault_job_kv_slack_api_info" {
 # Execute a job to create and store OpenAI API
 module "vault_job_kv_lobchat_openai_api_info" {
   source = "../../../../../../../modules/vault_job"
-  name_prefix = "lobchat_openai_api_key"
+  name_prefix = "lobchat-openai-api-key"
   kube_job_image = var.kube_job_image
   namespace = local.namespace
   vault_url = data.terraform_remote_state.vault.outputs.vault_url
