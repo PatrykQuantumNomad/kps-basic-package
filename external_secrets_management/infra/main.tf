@@ -59,7 +59,7 @@ locals {
   # headlamp_secret_path = data.terraform_remote_state.kc_man.outputs.client_headlamp_vault_kv_path
 
   # KV vault path to lobechat client credentials
-  lobechat_secret_path = data.terraform_remote_state.kc_man.outputs.client_alertmanager_vault_kv_path
+  lobechat_secret_path = data.terraform_remote_state.kc_man.outputs.client_lobechat_vault_kv_path
 
   # KV vault path to lobchat api key
   kv_lobchat_openai_api_key = data.terraform_remote_state.vault_config.outputs.kv_path_lobchat_openai_key
