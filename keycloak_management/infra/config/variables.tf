@@ -282,7 +282,7 @@ variable "client_lc_description" {
 }
 
 variable "client_lc_redirect_urls" {
-  type        = list[string]
+  type        = list(string)
   description = "Lobechat Redirect URLs"
 }
 
