@@ -265,3 +265,28 @@ variable "client_hl_vault_client_path" {
   type        = string
   description = "KV secret path to Headlamp client in Vault."
 }
+
+variable "client_lc_client_id" {
+  type        = string
+  description = "The Client ID for Lobechat, referenced in the URI during authentication and in issued tokens."
+}
+
+variable "client_lc_name" {
+  type        = string
+  description = "The display name of Lobechat client in the GUI."
+}
+
+variable "client_lc_description" {
+  type        = string
+  description = "The description of Lobechat client in the GUI."
+}
+
+variable "client_lc_redirect_urls" {
+  type        = list[string]
+  description = "Lobechat Redirect URLs"
+}
+
+variable "client_lc_vault_client_path" {
+  type        = string
+  description = "KV secret path to Lobechat client in Vault."
+}
