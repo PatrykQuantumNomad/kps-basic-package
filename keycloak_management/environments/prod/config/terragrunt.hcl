@@ -115,4 +115,11 @@ inputs = {
   client_hl_redirect_url      = "https://headlamp.kubert.tekstackapps.com/oidc-callback"
   client_hl_role_admin        = "Admin"
   client_hl_vault_client_path = "client/keycloak/headlamp"
+
+  # Lobechat Client
+  client_lc_client_id         = "lobechat"
+  client_lc_name              = "Lobechat Login"
+  client_lc_description       = "Login config for Lobechat for for Kubert cluster."
+  client_lc_redirect_urls     = ["https://lobchat.kubert.tekstackapps.com/api/auth/callback/kecloak","https://lobchat.kubert.tekstackapps.com/api/auth/*"]
+  client_lc_vault_client_path = "client/keycloak/lobechat"
 }

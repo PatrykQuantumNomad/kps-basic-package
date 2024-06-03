@@ -78,3 +78,13 @@ output "client_alertmanager_role_admin" {
 #   value       = var.client_hl_role_admin
 #   description = "Headlamp Client Admin role"
 # }
+
+output "client_lobechat_vault_kv_path" {
+  value       = var.client_hl_vault_client_path
+  description = "Lobechat Vault KV path to credentials"
+}
+
+output "client_lobechat_client_id" {
+  value       = var.client_hl_client_id
+  description = "Lobechat Client ID"
+}
