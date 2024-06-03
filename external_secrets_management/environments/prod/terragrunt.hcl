@@ -79,4 +79,6 @@ inputs = {
   headlamp_secret_name = "headlamp-kc-client"
 
   vault_lobchat_secret_name = "lobchat-credentials"
+
+  serpapi_api_key = "36b1dacee6c8d0d6423d1d457682d55365b9f018"
 }

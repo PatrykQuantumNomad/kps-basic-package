@@ -152,3 +152,8 @@ variable "vault_lobchat_secret_name" {
   description = "The secret name of Kubernetes secret that contains Lobchat credentials."
   type        = string
 }
+
+variable "serpapi_api_key" {
+  description = "SerpAPI API key, use for REST Google searches."
+  type        = string
+}

@@ -26,6 +26,11 @@
 | client\_hl\_role\_admin | Admin Headlamp role | `string` | n/a | yes |
 | client\_hl\_vault\_client\_path | KV secret path to Headlamp client in Vault. | `string` | n/a | yes |
 | client\_id\_key | Client Id key use to store the Client Id | `string` | n/a | yes |
+| client\_lc\_client\_id | The Client ID for Lobechat, referenced in the URI during authentication and in issued tokens. | `string` | n/a | yes |
+| client\_lc\_description | The description of Lobechat client in the GUI. | `string` | n/a | yes |
+| client\_lc\_name | The display name of Lobechat client in the GUI. | `string` | n/a | yes |
+| client\_lc\_redirect\_urls | Lobechat Redirect URLs | `list(string)` | n/a | yes |
+| client\_lc\_vault\_client\_path | KV secret path to Lobechat client in Vault. | `string` | n/a | yes |
 | client\_secret\_key | Client Secret key use to store the Client Secret | `string` | n/a | yes |
 | cluster\_location | Cluster zone or region. | `string` | n/a | yes |
 | cluster\_name | Cluster name. | `string` | n/a | yes |
@@ -67,6 +72,8 @@
 | client\_grafana\_role\_viewer | Grafana Viewer role name |
 | client\_grafana\_token\_role\_claim\_name | Grafana JSON JWT field for roles. |
 | client\_grafana\_vault\_kv\_path | Grafana Vault KV path to credentials |
+| client\_lobechat\_client\_id | Lobechat Client ID |
+| client\_lobechat\_vault\_kv\_path | Lobechat Vault KV path to credentials |
 | kc\_client\_client\_id\_key | Keycloak client's client Id key |
 | kc\_client\_client\_secret\_key | Keycloak client's client secret key |
 | keycloak\_ops\_realm | Keycloak Ops realm name |

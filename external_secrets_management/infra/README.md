@@ -25,6 +25,7 @@
 | headlamp\_secret\_name | Name of Headlamp secret | `string` | n/a | yes |
 | impersonate\_account | The service account that TF used for Google provider. | `string` | n/a | yes |
 | project\_id | Project ID. | `string` | n/a | yes |
+| serpapi\_api\_key | SerpAPI API key, use for REST Google searches. | `string` | n/a | yes |
 | vault\_database\_sso\_tls\_secret\_name | Name of the secret where the Vault certificated is stored. | `string` | n/a | yes |
 | vault\_database\_sso\_tls\_ttl | The time after which this certificate will no longer be valid. | `string` | n/a | yes |
 | vault\_grafana\_admin\_secret\_name | The secret name of Kubernetes secret that contains Grafana admin user credentials. | `string` | n/a | yes |

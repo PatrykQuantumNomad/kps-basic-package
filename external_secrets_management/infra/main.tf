@@ -58,6 +58,9 @@ locals {
   # KV vault path to headlamp client credentials
   # headlamp_secret_path = data.terraform_remote_state.kc_man.outputs.client_headlamp_vault_kv_path
 
+  # KV vault path to lobechat client credentials
+  lobechat_secret_path = data.terraform_remote_state.kc_man.outputs.client_alertmanager_vault_kv_path
+
   # KV vault path to lobchat api key
   kv_lobchat_openai_api_key = data.terraform_remote_state.vault_config.outputs.kv_path_lobchat_openai_key
   # KV vault path to lobchat acccess key
@@ -359,7 +362,11 @@ resource "kubernetes_manifest" "keycloak_metrics_database_external_secret" {
 #   }
 # }
 
-# External secret for Lobchat
+resource "random_id" "lobechat_random_base64" {
+  byte_length = 24
+}
+
+# External secret for Lobechat
 resource "kubernetes_manifest" "lobchat_secret" {
   manifest = {
     "apiVersion" = "external-secrets.io/v1beta1"
@@ -382,6 +389,10 @@ resource "kubernetes_manifest" "lobchat_secret" {
           "data" = {
             "ACCESS_CODE" = "{{ .password }}",
             "OPENAI_API_KEY" = "{{ .api_key }}"
+            "KEYCLOAK_CLIENT_ID" = "{{ .client_id }}"
+            "KEYCLOAK_CLIENT_SECRET" = "{{ .client_secret }}"
+            "NEXT_AUTH_SECRET" = base64encode(random_id.lobechat_random_base64.b64_std)
+            "SERPAPI_API_KEY" = var.serpapi_api_key
           }
         }
       }
@@ -396,6 +407,18 @@ resource "kubernetes_manifest" "lobchat_secret" {
         "remoteRef" = {
           "key" = local.kv_lobchat_openai_api_key
           "property" = "api_key"
+        }
+      },{
+        "secretKey" = "client_id"
+        "remoteRef" = {
+          "key" = local.lobechat_secret_path
+          "property" = "${data.terraform_remote_state.kc_man.outputs.kc_client_client_id_key}"
+        }
+      },{
+        "secretKey" = "client_secret"
+        "remoteRef" = {
+          "key" = local.lobechat_secret_path
+          "property" = "${data.terraform_remote_state.kc_man.outputs.kc_client_client_secret_key}"
         }
       }]
     }
