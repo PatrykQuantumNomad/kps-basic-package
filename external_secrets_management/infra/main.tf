@@ -449,7 +449,7 @@ resource "kubernetes_manifest" "opencost_oauth_secret" {
           "type" = "Opaque"
           "metadata" = {}
           "data" = {
-            "cookie-secret" = "${random_password.cookie_secret_alert_manager.result}",
+            "cookie-secret" = "${random_password.cookie_secret_opencost.result}",
             "client-id"     = "{{ .client_id }}",
             "client-secret" = "{{ .client_secret }}",
           }
