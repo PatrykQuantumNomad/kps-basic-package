@@ -290,3 +290,33 @@ variable "client_lc_vault_client_path" {
   type        = string
   description = "KV secret path to Lobechat client in Vault."
 }
+
+variable "client_oc_client_id" {
+  type        = string
+  description = "The Client ID for OpenCost client, referenced in the URI during authentication and in issued tokens."
+}
+
+variable "client_oc_name" {
+  type        = string
+  description = "The display name of OpenCost client in the GUI."
+}
+
+variable "client_oc_description" {
+  type        = string
+  description = "The description of OpenCost client in the GUI."
+}
+
+variable "client_oc_redirect_url" {
+  type        = string
+  description = "Redirect URL for OpenCost"
+}
+
+variable "client_oc_role_admin" {
+  type        = string
+  description = "Admin OpenCost role"
+}
+
+variable "client_oc_vault_client_path" {
+  type        = string
+  description = "KV secret path to OpenCost client in Vault."
+}

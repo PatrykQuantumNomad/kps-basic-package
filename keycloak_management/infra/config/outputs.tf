@@ -88,3 +88,18 @@ output "client_lobechat_client_id" {
   value       = var.client_lc_client_id
   description = "Lobechat Client ID"
 }
+
+output "client_opencost_vault_kv_path" {
+  value       = var.client_oc_vault_client_path
+  description = "OpenCost Vault KV path to credentials"
+}
+
+output "client_opencost_client_id" {
+  value       = var.client_oc_client_id
+  description = "OpenCost Client ID"
+}
+
+output "client_opencost_role_admin" {
+  value       = var.client_oc_role_admin
+  description = "OpenCost Client Admin role"
+}
