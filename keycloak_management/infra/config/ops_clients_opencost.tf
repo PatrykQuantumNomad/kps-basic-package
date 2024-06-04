@@ -41,7 +41,7 @@ resource "keycloak_openid_audience_protocol_mapper" "audience_mapper_oc" {
 }
 
 # Create default scope for client
-resource "keycloak_openid_client_default_scopes" "client_default_scopes-am" {
+resource "keycloak_openid_client_default_scopes" "client_default_scopes_oc" {
   realm_id  = keycloak_realm.realm_ops.id
   client_id = keycloak_openid_client.openid_client_oc.id
   default_scopes = [
