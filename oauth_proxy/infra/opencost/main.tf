@@ -9,12 +9,12 @@ locals {
   namespace = data.terraform_remote_state.gke_man.outputs.kubert_observability_namespace
 
   # KC client credentials for opencost
-  am_client_id = data.terraform_remote_state.kc_man.outputs.client_opencost_client_id
-  am_client_role = data.terraform_remote_state.kc_man.outputs.client_opencost_role_admin
+  oc_client_id = data.terraform_remote_state.kc_man.outputs.client_opencost_client_id
+  oc_client_role = data.terraform_remote_state.kc_man.outputs.client_opencost_role_admin
 
   # OpenCost URL
-  am_ingress_host = data.terraform_remote_state.prom_stack.outputs.opencost_ingress_hostname
-  cors_allow_alermanager_urls = "https://${local.am_ingress_host}, https://${data.terraform_remote_state.kc.outputs.keycloak_domain}"
+  oc_ingress_host = data.terraform_remote_state.prom_stack.outputs.opencost_ingress_hostname
+  cors_allow_alermanager_urls = "https://${local.oc_ingress_host}, https://${data.terraform_remote_state.kc.outputs.keycloak_domain}"
   oidc_url = "https://${data.terraform_remote_state.kc.outputs.keycloak_domain}/realms/${data.terraform_remote_state.kc_man.outputs.keycloak_ops_realm}"
 
 
@@ -32,14 +32,14 @@ ingress:
   path: /${var.oauth2_url_prefix}
   pathType: Prefix
   hosts:
-    - ${local.am_ingress_host}
+    - ${local.oc_ingress_host}
   tls:
     - secretName: proxy-am-tls
       hosts:
-        - ${local.am_ingress_host}
+        - ${local.oc_ingress_host}
   className: "${data.terraform_remote_state.ingress.outputs.ingress_class_name}"
   annotations:
-    external-dns.alpha.kubernetes.io/hostname: ${local.am_ingress_host}.
+    external-dns.alpha.kubernetes.io/hostname: ${local.oc_ingress_host}.
     cert-manager.io/cluster-issuer: ${data.terraform_remote_state.certs.outputs.letsencrypt_cluster_issuer_prod}
     nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
     nginx.ingress.kubernetes.io/proxy-body-size: "1024m"
@@ -94,7 +94,7 @@ resource "helm_release" "oauth_proxy" {
   # Set Redirect url
   set {
     name  = "extraArgs.redirect-url"
-    value = "https://${local.am_ingress_host}/${var.oauth2_url_prefix}/callback"
+    value = "https://${local.oc_ingress_host}/${var.oauth2_url_prefix}/callback"
   }
   # Set oidc url
   set {
@@ -104,7 +104,7 @@ resource "helm_release" "oauth_proxy" {
   # Allowed role
   set {
     name  = "extraArgs.allowed-role"
-    value = "${local.am_client_id}:${local.am_client_role}"
+    value = "${local.oc_client_id}:${local.oc_client_role}"
   }
 
   set {
