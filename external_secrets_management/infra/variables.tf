@@ -162,8 +162,3 @@ variable "opencost_secret_name" {
   type        = string
   description = "Name of OpenCost secret"
 }
-
-variable "opencost_secret_nameTwo" {
-  type        = string
-  description = "Name of OpenCost secret"
-}
