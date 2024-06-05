@@ -44,9 +44,14 @@ output "grafana_admin_secret_password_key" {
   description = "Secret key for Grafana admin password."
 }
 
-output "alertmanager_secret_name" {
+output "alertmanager2_secret_name" {
   value       = var.alertmanager_secret_name
   description = "Alertmanager Oauth2 proxy secret name."
+}
+
+output "opencost_secret_name" {
+  value       = var.opencost_secret_name
+  description = "OpenCost Oauth2 proxy secret name."
 }
 
 output "keycloak_metrics_database_secret_keys" {
@@ -62,14 +67,4 @@ output "headlamp_secret_name" {
 output "lobchat_secret_name" {
   value = var.vault_lobchat_secret_name
   description = "Lobchat credentials secret name."
-}
-
-output "opencost_secret_name" {
-  value       = var.opencost_secret_name
-  description = "OpenCost Oauth2 proxy secret name."
-}
-
-output "opencost_secret_nameTwo" {
-  value       = var.opencost_secret_nameTwo
-  description = "OpenCost Oauth2 proxy secret name."
 }
