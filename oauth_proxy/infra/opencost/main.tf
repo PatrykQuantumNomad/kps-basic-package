@@ -25,7 +25,7 @@ config:
   configFile: |-
       email_domains = [ "${data.terraform_remote_state.kc_man.outputs.trusted_domain}" ]
       upstreams = [ "static://202" ]
-  EOF
+EOF
 
   ingress = <<EOF
 ingress:
