@@ -21,7 +21,7 @@ locals {
   config = <<EOF
 config:
   cookieName: ${var.cookie_name}
-  existingSecret: ${data.terraform_remote_state.es_man.outputs.opencost_secret_name}
+  existingSecret: ${data.terraform_remote_state.es_man.outputs.alertmanager_secret_name}
   configFile: |-
       email_domains = [ "${data.terraform_remote_state.kc_man.outputs.trusted_domain}" ]
       upstreams = [ "static://202" ]

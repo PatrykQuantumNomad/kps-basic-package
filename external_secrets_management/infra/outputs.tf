@@ -44,7 +44,7 @@ output "grafana_admin_secret_password_key" {
   description = "Secret key for Grafana admin password."
 }
 
-output "alertmanager2_secret_name" {
+output "alertmanager_secret_name" {
   value       = var.alertmanager_secret_name
   description = "Alertmanager Oauth2 proxy secret name."
 }
