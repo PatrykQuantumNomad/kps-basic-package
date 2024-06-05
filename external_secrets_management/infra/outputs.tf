@@ -63,3 +63,8 @@ output "lobchat_secret_name" {
   value = var.vault_lobchat_secret_name
   description = "Lobchat credentials secret name."
 }
+
+output "opencost_secret_name" {
+  value       = var.opencost_secret_name
+  description = "OpenCost Oauth2 proxy secret name."
+}
