@@ -69,8 +69,8 @@ EOF
   }
 }
 
-# Deploy keycloak chart
-resource "helm_release" "oauth_proxy" {
+# Deploy oauth2-proxy chart
+resource "helm_release" "oauth_proxy_am" {
   repository       = "https://oauth2-proxy.github.io/manifests"
   chart            = "oauth2-proxy"
 

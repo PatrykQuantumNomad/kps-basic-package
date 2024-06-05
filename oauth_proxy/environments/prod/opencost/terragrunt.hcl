@@ -69,7 +69,7 @@ inputs = {
   data_prom_stack_bucket_prefix = "gke/observability/prometheus-stack/${local.environment}"
 
   chart_version = "7.5.5"
-  chart_release_name = "oauth2-proxy"
+  chart_release_name = "oauth2-proxy-oc"
 
   opencost_oauth_proxy_resources = {
     requests = {
