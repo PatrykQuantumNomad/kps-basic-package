@@ -428,6 +428,12 @@ resource "kubernetes_manifest" "lobchat_secret" {
   }
 }
 
+# Valid 32 Byte Base64 URL encoding set that will decode to 24 []byte AES-192 secret
+resource "random_password" "cookie_secret_opencost" {
+  length           = 32
+  override_special = "-_"
+}
+
 # External secret for OpenCost Keycloak Client credentials
 resource "kubernetes_manifest" "opencost_oauth_secret" {
   manifest = {
