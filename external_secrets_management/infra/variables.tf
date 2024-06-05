@@ -157,3 +157,8 @@ variable "serpapi_api_key" {
   description = "SerpAPI API key, use for REST Google searches."
   type        = string
 }
+
+variable "opencost_secret_name" {
+  type        = string
+  description = "Name of OpenCost secret"
+}

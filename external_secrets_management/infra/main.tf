@@ -65,6 +65,9 @@ locals {
   kv_lobchat_openai_api_key = data.terraform_remote_state.vault_config.outputs.kv_path_lobchat_openai_key
   # KV vault path to lobchat acccess key
   kv_lobchat_access_key = data.terraform_remote_state.vault_config.outputs.kv_lobchat_admin_cred
+
+  # KV vault path to opencost client credentials
+  opencost_secret_path = data.terraform_remote_state.kc_man.outputs.client_opencost_vault_kv_path
 }
 
 # External secret for SSO database credentials
@@ -418,6 +421,56 @@ resource "kubernetes_manifest" "lobchat_secret" {
         "secretKey" = "client_secret"
         "remoteRef" = {
           "key" = local.lobechat_secret_path
+          "property" = "${data.terraform_remote_state.kc_man.outputs.kc_client_client_secret_key}"
+        }
+      }]
+    }
+  }
+}
+
+# Valid 32 Byte Base64 URL encoding set that will decode to 24 []byte AES-192 secret
+resource "random_password" "cookie_secret_opencost" {
+  length           = 32
+  override_special = "-_"
+}
+
+# External secret for OpenCost Keycloak Client credentials
+resource "kubernetes_manifest" "opencost_oauth_secret" {
+  manifest = {
+    "apiVersion" = "external-secrets.io/v1beta1"
+    "kind" = "ExternalSecret"
+    "metadata" = {
+      "name" = "opencost-client"
+      "namespace" = local.namespace_observability
+    }
+    "spec" = {
+      "refreshInterval" = "0"
+      "secretStoreRef" = {
+        "name" = local.vault_secret_store_name
+        "kind" = "SecretStore"
+      }
+      "target" = {
+        "name" = var.opencost_secret_name
+        "template" = {
+          "type" = "Opaque"
+          "metadata" = {}
+          "data" = {
+            "cookie-secret" = "${random_password.cookie_secret_opencost.result}",
+            "client-id"     = "{{ .client_id }}",
+            "client-secret" = "{{ .client_secret }}",
+          }
+        }
+      }
+      "data" = [{
+        "secretKey" = "client_id"
+        "remoteRef" = {
+          "key" = local.opencost_secret_path
+          "property" = "${data.terraform_remote_state.kc_man.outputs.kc_client_client_id_key}"
+        }
+      },{
+        "secretKey" = "client_secret"
+        "remoteRef" = {
+          "key" = local.opencost_secret_path
           "property" = "${data.terraform_remote_state.kc_man.outputs.kc_client_client_secret_key}"
         }
       }]
