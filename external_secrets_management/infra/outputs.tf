@@ -68,3 +68,8 @@ output "opencost_secret_name" {
   value       = var.opencost_secret_name
   description = "OpenCost Oauth2 proxy secret name."
 }
+
+output "opencost_secret_nameTwo" {
+  value       = var.opencost_secret_nameTwo
+  description = "OpenCost Oauth2 proxy secret name."
+}
