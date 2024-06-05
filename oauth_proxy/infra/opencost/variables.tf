@@ -123,12 +123,12 @@ variable "oauth2_url_prefix" {
   description = "OAuth2 proxy URL path"
 }
 
-variable "alertmanager_fullname_override" {
+variable "opencost_fullname_override" {
   type        = string
   description = "Name used to override the helm chart name."
 }
 
-variable "alertmanager_oauth_proxy_resources" {
+variable "opencost_oauth_proxy_resources" {
   type = object({
     requests = object({
       cpu    = string

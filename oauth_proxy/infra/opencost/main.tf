@@ -8,12 +8,12 @@ locals {
   # where to deploy the proxy
   namespace = data.terraform_remote_state.gke_man.outputs.kubert_observability_namespace
 
-  # KC client credentials for alertmanager
-  am_client_id = data.terraform_remote_state.kc_man.outputs.client_alertmanager_client_id
-  am_client_role = data.terraform_remote_state.kc_man.outputs.client_alertmanager_role_admin
+  # KC client credentials for opencost
+  am_client_id = data.terraform_remote_state.kc_man.outputs.client_opencost_client_id
+  am_client_role = data.terraform_remote_state.kc_man.outputs.client_opencost_role_admin
 
-  # Alertmanger URL
-  am_ingress_host = data.terraform_remote_state.prom_stack.outputs.alertmanager_ingress_hostname
+  # OpenCost URL
+  am_ingress_host = data.terraform_remote_state.prom_stack.outputs.opencost_ingress_hostname
   cors_allow_alermanager_urls = "https://${local.am_ingress_host}, https://${data.terraform_remote_state.kc.outputs.keycloak_domain}"
   oidc_url = "https://${data.terraform_remote_state.kc.outputs.keycloak_domain}/realms/${data.terraform_remote_state.kc_man.outputs.keycloak_ops_realm}"
 
@@ -21,7 +21,7 @@ locals {
   config = <<EOF
 config:
   cookieName: ${var.cookie_name}
-  existingSecret: ${data.terraform_remote_state.es_man.outputs.alertmanager_secret_name}
+  existingSecret: ${data.terraform_remote_state.es_man.outputs.opencost_secret_name}
   configFile: |-
       email_domains = [ "${data.terraform_remote_state.kc_man.outputs.trusted_domain}" ]
       upstreams = [ "static://202" ]
@@ -58,8 +58,8 @@ ingress:
         more_set_headers "Referrer-Policy: no-referrer";
 EOF
 
-  alertmanager_oauth_proxy_resources = {
-    resources = var.alertmanager_oauth_proxy_resources
+  opencost_oauth_proxy_resources = {
+    resources = var.opencost_oauth_proxy_resources
   }
 
   extra_args = {
@@ -80,7 +80,7 @@ resource "helm_release" "oauth_proxy" {
 
   values = [
     "${file("values.yaml")}",
-    yamlencode(local.alertmanager_oauth_proxy_resources),
+    yamlencode(local.opencost_oauth_proxy_resources),
     local.config,
     local.ingress
   ]
@@ -88,7 +88,7 @@ resource "helm_release" "oauth_proxy" {
   # Set full name
   set {
     name  = "fullnameOverride"
-    value = var.alertmanager_fullname_override
+    value = var.opencost_fullname_override
   }
 
   # Set Redirect url
