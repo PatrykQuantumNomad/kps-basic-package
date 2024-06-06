@@ -4,12 +4,12 @@
  * Copyright 2024 Translucent Computing Inc.
  */
 
-output "oauth2_proxy_cookie_name" {
+output "oauth2_proxy_cookie_name_am" {
   value       = var.cookie_name
-  description = "OAuth2 Proxy cookie name"
+  description = "Alertmanager OAuth2 Proxy cookie name"
 }
 
-output "oauth2_proxy_url_prefix" {
+output "oauth2_proxy_url_prefix_am" {
   value       = var.oauth2_url_prefix
-  description = "OAuth2 Proxy URL prefix used to access the proxy."
+  description = "Alertmanager OAuth2 Proxy URL prefix used to access the proxy."
 }
