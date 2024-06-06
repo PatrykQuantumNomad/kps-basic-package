@@ -73,3 +73,8 @@ projects:
   workflow: kube-deploy
   autoplan:
     when_modified: ["*.hcl", "../*.hcl", "../../../infra/alertmanager/*.tf"]
+- name: oauth-proxy-opencost-prod
+  dir: oauth_proxy/environments/prod/opencost
+  workflow: kube-deploy
+  autoplan:
+    when_modified: ["*.hcl", "../*.hcl", "../../../infra/opencost/*.tf"]

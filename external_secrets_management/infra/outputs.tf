@@ -49,6 +49,11 @@ output "alertmanager_secret_name" {
   description = "Alertmanager Oauth2 proxy secret name."
 }
 
+output "opencost_secret_name" {
+  value       = var.opencost_secret_name
+  description = "OpenCost Oauth2 proxy secret name."
+}
+
 output "keycloak_metrics_database_secret_keys" {
   value       = local.database_sso_metrics_data_keys
   description = "Secret key names for the database keycloak metrics secret."
