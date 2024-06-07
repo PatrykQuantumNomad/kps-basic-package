@@ -73,6 +73,15 @@ data "terraform_remote_state" "kc" {
 }
 
 # Retrieve Prom stack from TF state
+data "terraform_remote_state" "prom_stack" {
+  backend = "gcs"
+  config = {
+    bucket = var.data_prom_stack_bucket
+    prefix = var.data_prom_stack_bucket_prefix
+  }
+}
+
+# Retrieve OpenStack from TF state
 data "terraform_remote_state" "opencost" {
   backend = "gcs"
   config = {
