@@ -82,6 +82,6 @@ inputs = {
     }
   }
   cookie_name       = "_kubert_oauth"
-  oauth2_url_prefix = "oauth2"
+  oauth2_url_prefix_am = "oauth2"
   alertmanager_fullname_override = "oauth2-alertmanager"
 }

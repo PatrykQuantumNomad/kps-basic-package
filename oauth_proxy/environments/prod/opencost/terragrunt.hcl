@@ -86,6 +86,6 @@ inputs = {
     }
   }
   cookie_name       = "_kubert_oauth"
-  oauth2_url_prefix = "oauth2"
+  oauth2_url_prefix_oc = "oauth2"
   opencost_fullname_override = "oauth2-opencost"
 }

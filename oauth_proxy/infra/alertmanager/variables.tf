@@ -118,7 +118,7 @@ variable "cookie_name" {
   description = "Cookie name use by OAuth2 proxy."
 }
 
-variable "oauth2_url_prefix" {
+variable "oauth2_url_prefix_am" {
   type        = string
   description = "OAuth2 proxy URL path"
 }

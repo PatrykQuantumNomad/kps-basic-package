@@ -29,7 +29,7 @@ EOF
 
   ingress = <<EOF
 ingress:
-  path: /${var.oauth2_url_prefix}
+  path: /${var.oauth2_url_prefix_oc}
   pathType: Prefix
   hosts:
     - ${local.oc_ingress_host}
@@ -64,7 +64,7 @@ EOF
 
   extra_args = {
     extraArgs = {
-      proxy-prefix = "${var.oauth2_url_prefix}"
+      proxy-prefix = "${var.oauth2_url_prefix_oc}"
     }
   }
 }
@@ -94,7 +94,7 @@ resource "helm_release" "oauth_proxy_oc" {
   # Set Redirect url
   set {
     name  = "extraArgs.redirect-url"
-    value = "https://${local.oc_ingress_host}/${var.oauth2_url_prefix}/callback"
+    value = "https://${local.oc_ingress_host}/${var.oauth2_url_prefix_oc}/callback"
   }
   # Set oidc url
   set {
