@@ -13,7 +13,7 @@ locals {
   oc_client_role = data.terraform_remote_state.kc_man.outputs.client_opencost_role_admin
 
   # OpenCost URL
-  oc_ingress_host = data.terraform_remote_state.prom_stack.outputs.opencost_ingress_hostname
+  oc_ingress_host = data.terraform_remote_state.opencost.outputs.opencost_ingress_hostname
   cors_allow_alermanager_urls = "https://${local.oc_ingress_host}, https://${data.terraform_remote_state.kc.outputs.keycloak_domain}"
   oidc_url = "https://${data.terraform_remote_state.kc.outputs.keycloak_domain}/realms/${data.terraform_remote_state.kc_man.outputs.keycloak_ops_realm}"
 

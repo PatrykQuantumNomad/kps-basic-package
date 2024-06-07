@@ -64,9 +64,13 @@ inputs = {
   data_kc_bucket = "tc-tekstack-kps-terraform-state-bucket"
   data_kc_bucket_prefix = "gke/security/keycloak/${local.environment}"
 
-  # Vault TF state config
+  # Prom Stack state config
   data_prom_stack_bucket          = "tc-tekstack-kps-terraform-state-bucket"
   data_prom_stack_bucket_prefix = "gke/observability/prometheus-stack/${local.environment}"
+
+  # OpenCost TF state config
+  data_opencost_bucket          = "tc-tekstack-kps-terraform-state-bucket"
+  data_opencost_bucket_prefix = "gke/observability/opencost/${local.environment}"
 
   chart_version = "7.5.5"
   chart_release_name = "oauth2-proxy-oc"
