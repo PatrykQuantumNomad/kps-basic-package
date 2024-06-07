@@ -141,3 +141,13 @@ variable "opencost_oauth_proxy_resources" {
   })
   description = "Container resources."
 }
+
+variable "data_opencost_bucket" {
+  description = "TF state GCS bucket for OpenCost deployment."
+  type        = string
+}
+
+variable "data_opencost_bucket_prefix" {
+  description = "Folder for the GCS bucket for OpenCost deployment."
+  type        = string
+}
