@@ -97,7 +97,7 @@ inputs = {
 
   injector_resources = {
     requests = {
-      cpu    = "50m"
+      cpu    = "40m"
       memory = "64Mi"
     }
     limits = {
