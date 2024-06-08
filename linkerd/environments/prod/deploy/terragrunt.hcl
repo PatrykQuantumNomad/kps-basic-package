@@ -55,11 +55,11 @@ inputs = {
 
   proxy_resources = {
     cpu = {
-      limit =  ""
-      request = "100m"
+      limit =  "80m"
+      request = "10m"
     }
     memory = {
-      limit = "250Mi"
+      limit = "128Mi"
       request = "20Mi"
     }
     ephemeral-storage = {
