@@ -65,11 +65,11 @@ inputs = {
 
   resources = {
     requests = {
-      cpu    = "500m"
-      memory = "896Mi"
+      cpu    = "100m"
+      memory = "512Mi"
     }
     limits = {
-      cpu    = "800m"
+      cpu    = "700m"
       memory = "896Mi"
     }
   }
