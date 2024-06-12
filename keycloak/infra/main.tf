@@ -59,10 +59,28 @@ extraEnvVars:
 extraVolumeMounts:
   - name: database-sso-tls
     mountPath: /certs
+  - name: theme
+    mountPath: /opt/jboss/keycloak/themes/mytheme
 extraVolumes:
   - name: database-sso-tls
     secret:
       secretName: "${data.terraform_remote_state.es_man.outputs.database_sso_tls_secret_name}"
+  - name: theme
+    emptyDir: {}
+extraInitContainers:
+  - name: theme-provider
+    image: myuser/mytheme:1
+    imagePullPolicy: IfNotPresent
+    command:
+      - sh
+    args:
+      - -c
+      - |
+        echo "Copying theme..."
+        cp -R /my_theme/* /theme
+    volumeMounts:
+      - name: theme
+        mountPath: /theme
 EOF
 
   topologySpreadConstraints = {
@@ -86,6 +104,8 @@ EOF
 commonAnnotations:
   secret.reloader.stakater.com/reload: "${data.terraform_remote_state.es_man.outputs.database_sso_tls_secret_name},${data.terraform_remote_state.es_man.outputs.keycloak_database_secret_name},${data.terraform_remote_state.es_man.outputs.keycloak_admin_secret_name}"
 EOF
+
+
 }
 
 # Deploy keycloak chart
