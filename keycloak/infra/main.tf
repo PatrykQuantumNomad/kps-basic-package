@@ -69,7 +69,7 @@ extraVolumes:
     emptyDir: {}
 extraInitContainers:
   - name: theme-provider
-    image: myuser/mytheme:1
+    image: ${var.keycloaK_theme_image}
     imagePullPolicy: IfNotPresent
     command:
       - sh
@@ -77,7 +77,7 @@ extraInitContainers:
       - -c
       - |
         echo "Copying theme..."
-        cp -R /my_theme/* /theme
+        cp -R /kubert_theme/* /theme
     volumeMounts:
       - name: theme
         mountPath: /theme

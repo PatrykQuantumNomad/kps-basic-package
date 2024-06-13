@@ -76,4 +76,6 @@ inputs = {
 
   admin_username = "keycloak"
   keycloak_domain = "login.kubert.tekstackapps.com"
+
+  keycloaK_theme_image = "northamerica-northeast2-docker.pkg.dev/tcinc-dev/tc-tekstack-kps-na-ne2-docker-images/keycloaK-theme:51a6b64"
 }

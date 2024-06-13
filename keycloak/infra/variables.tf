@@ -116,3 +116,8 @@ variable "keycloak_domain" {
   type        = string
   description = "Keycloak Ingress domain."
 }
+
+variable "keycloaK_theme_image" {
+  description = "Docker image for kubert keycloak theme."
+  type        = string
+}
