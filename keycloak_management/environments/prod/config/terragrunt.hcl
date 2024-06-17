@@ -121,7 +121,7 @@ inputs = {
   client_lc_client_id         = "lobechat"
   client_lc_name              = "Lobechat Login"
   client_lc_description       = "Login config for Lobechat for for Kubert cluster."
-  client_lc_redirect_urls     = ["https://lobechat.kubert.tekstackapps.com/api/auth/callback/keycloak"]
+  client_lc_redirect_urls     = ["https://ai.kubert.tekstackapps.com/api/auth/callback/keycloak"]
   client_lc_vault_client_path = "client/keycloak/lobechat"
 
   # OpenCost Client
