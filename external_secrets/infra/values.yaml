@@ -21,6 +21,13 @@ controllerClass: ""
 extendedMetricLabels: false
 scopedNamespace: ""
 scopedRBAC: false
+serviceAccount:
+  create: true
+  automount: true
+rbac:
+  create: true
+  servicebindings:
+    create: true
 processClusterExternalSecret: true
 processClusterStore: true
 processPushSecret: true

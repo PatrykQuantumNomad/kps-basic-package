@@ -60,7 +60,7 @@ service:
       timeoutSeconds: 300
 networkPolicy:
   enabled: false
-replicaCount: 2
+replicaCount: 1
 pdb:
   create: true
   minAvailable: 1

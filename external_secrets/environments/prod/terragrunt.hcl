@@ -86,6 +86,6 @@ inputs = {
   cert_duration = "8760h0m0s" # 365 days
   cert_renew    = "70080m0s"  # 293 days
 
-  replica_count         = 2
-  replica_count_webhook = 2
+  replica_count         = 1
+  replica_count_webhook = 1
 }
