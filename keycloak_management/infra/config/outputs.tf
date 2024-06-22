@@ -105,36 +105,41 @@ output "client_opencost_role_admin" {
 }
 
 output "kubert_assistant_opencost_role" {
-  description = "Name of the kubert-assistant-opencost role"
+  description = "Name of the Lobe Chat kubert-assistant-opencost role"
   value       = keycloak_role.kubert_assistant_opencost.name
 }
 
 output "kubert_assistant_popeye_role" {
-  description = "Name of the kubert-assistant-popeye role"
+  description = "Name of the Lobe Chat kubert-assistant-popeye role"
   value       = keycloak_role.kubert_assistant_popeye.name
 }
 
 output "kubert_assistant_helm_view_role" {
-  description = "Name of the kubert-assistant-helm-view role"
+  description = "Name of the Lobe Chat kubert-assistant-helm-view role"
   value       = keycloak_role.kubert_assistant_helm_view.name
 }
 
 output "kubert_assistant_kubectl_view_role" {
-  description = "Name of the kubert-assistant-kubectl-view role"
+  description = "Name of the Lobe Chat kubert-assistant-kubectl-view role"
   value       = keycloak_role.kubert_assistant_kubectl_view.name
 }
 
 output "kubert_assistant_helm_admin_role" {
-  description = "Name of the kubert-assistant-helm-admin role"
+  description = "Name of the Lobe Chat kubert-assistant-helm-admin role"
   value       = keycloak_role.kubert_assistant_helm_admin.name
 }
 
 output "kubert_assistant_kubectl_admin_role" {
-  description = "Name of the kubert-assistant-kubectl-admin role"
+  description = "Name of the Lobe Chat kubert-assistant-kubectl-admin role"
   value       = keycloak_role.kubert_assistant_kubectl_admin.name
 }
 
 output "kubert_assistant_admin_role" {
-  description = "Name of the kubert-assistant-admin role"
+  description = "Name of the Lobe Chat kubert-assistant-admin role"
   value       = keycloak_role.kubert_assistant_admin.name
+}
+
+output "kubert_assistant_view_role" {
+  description = "Name of the Lobe Chat kubert-assistant-view role"
+  value       = keycloak_role.kubert_assistant_view.name
 }
