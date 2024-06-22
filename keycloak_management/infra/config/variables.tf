@@ -320,3 +320,16 @@ variable "client_oc_vault_client_path" {
   type        = string
   description = "KV secret path to OpenCost client in Vault."
 }
+
+variable "lobe_chat_roles" {
+  description = "Keycloak role names for Lobe chat"
+  type = object({
+    kubert_assistant_opencost      = string
+    kubert_assistant_popeye        = string
+    kubert_assistant_helm_view     = string
+    kubert_assistant_kubectl_view  = string
+    kubert_assistant_helm_admin    = string
+    kubert_assistant_kubectl_admin = string
+    kubert_assistant_admin         = string
+  })
+}

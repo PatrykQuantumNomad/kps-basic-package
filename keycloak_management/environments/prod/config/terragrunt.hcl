@@ -124,6 +124,16 @@ inputs = {
   client_lc_redirect_urls     = ["https://ai.kubert.tekstackapps.com/api/auth/callback/keycloak"]
   client_lc_vault_client_path = "client/keycloak/lobechat"
 
+  lobe_chat_roles = {
+    kubert_assistant_opencost      = "kubert-assistant-opencost"
+    kubert_assistant_popeye        = "kubert-assistant-popeye"
+    kubert_assistant_helm_view     = "kubert-assistant-helm-view"
+    kubert_assistant_kubectl_view  = "kubert-assistant-kubectl-view"
+    kubert_assistant_helm_admin    = "kubert-assistant-helm-admin"
+    kubert_assistant_kubectl_admin = "kubert-assistant-kubectl-admin"
+    kubert_assistant_admin         = "kubert-assistant-admin"
+  }
+
   # OpenCost Client
   client_oc_client_id         = "opencost"
   client_oc_name              = "OpenCost Login"
