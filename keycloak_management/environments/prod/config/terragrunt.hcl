@@ -69,8 +69,8 @@ inputs = {
 
   # Lobe chat Admin users
   lobe_chat_admin_users = [
-    "patryk@translucentcomputing.com"
-    "robert@translucentcomputing.com",
+    "patryk@translucentcomputing.com",
+    "robert@translucentcomputing.com"
   ]
 
   # Lobe chat View only users
