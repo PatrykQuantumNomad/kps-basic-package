@@ -68,7 +68,7 @@ resource "keycloak_role" "kubert_assistant_helm_admin" {
   ]
 }
 
-resource "keycloak_role_composite" "kubert_assistant_kubectl_admin" {
+resource "keycloak_role" "kubert_assistant_kubectl_admin" {
   realm_id  = keycloak_realm.realm_ops.id
   client_id = keycloak_openid_client.openid_client_lc.id
   name      = var.lobe_chat_roles.kubert_assistant_kubectl_admin
@@ -78,7 +78,7 @@ resource "keycloak_role_composite" "kubert_assistant_kubectl_admin" {
   ]
 }
 
-resource "keycloak_role_composite" "kubert_assistant_admin" {
+resource "keycloak_role" "kubert_assistant_admin" {
   realm_id  = keycloak_realm.realm_ops.id
   client_id = keycloak_openid_client.openid_client_lc.id
   name      = var.lobe_chat_roles.kubert_assistant_admin
