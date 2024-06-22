@@ -58,14 +58,14 @@ resource "keycloak_role" "kubert_assistant_kubectl_view" {
   name      = var.lobe_chat_roles.kubert_assistant_kubectl_view
 }
 
-resource "keycloak_role_composite" "kubert_assistant_helm_admin" {
+resource "keycloak_role" "kubert_assistant_helm_admin" {
   realm_id  = keycloak_realm.realm_ops.id
   client_id = keycloak_openid_client.openid_client_lc.id
   name      = var.lobe_chat_roles.kubert_assistant_helm_admin
 
-  composite_roles {
-    id = keycloak_role.kubert_assistant_helm_view.id
-  }
+  composite_roles = [
+    keycloak_role.kubert_assistant_helm_view.id
+  ]
 }
 
 resource "keycloak_role_composite" "kubert_assistant_kubectl_admin" {
@@ -73,9 +73,9 @@ resource "keycloak_role_composite" "kubert_assistant_kubectl_admin" {
   client_id = keycloak_openid_client.openid_client_lc.id
   name      = var.lobe_chat_roles.kubert_assistant_kubectl_admin
 
-  composite_roles {
-    id = keycloak_role.kubert_assistant_kubectl_view.id
-  }
+  composite_roles = [
+    keycloak_role.kubert_assistant_kubectl_view.id
+  ]
 }
 
 resource "keycloak_role_composite" "kubert_assistant_admin" {
@@ -83,21 +83,12 @@ resource "keycloak_role_composite" "kubert_assistant_admin" {
   client_id = keycloak_openid_client.openid_client_lc.id
   name      = var.lobe_chat_roles.kubert_assistant_admin
 
-  composite_roles {
-    id = keycloak_role.kubert_assistant_opencost.id
-  }
-
-  composite_roles {
-    id = keycloak_role.kubert_assistant_popeye.id
-  }
-
-  composite_roles {
-    id = keycloak_role.kubert_assistant_helm_admin.id
-  }
-
-  composite_roles {
-    id = keycloak_role.kubert_assistant_kubectl_admin.id
-  }
+  composite_roles = [
+    keycloak_role.kubert_assistant_opencost.id,
+    keycloak_role.kubert_assistant_popeye.id,
+    keycloak_role.kubert_assistant_helm_admin.id,
+    keycloak_role.kubert_assistant_kubectl_admin.id
+  ]
 }
 
 # save Lobechat client secret into Vault
