@@ -31,6 +31,12 @@
 | client\_lc\_name | The display name of Lobechat client in the GUI. | `string` | n/a | yes |
 | client\_lc\_redirect\_urls | Lobechat Redirect URLs | `list(string)` | n/a | yes |
 | client\_lc\_vault\_client\_path | KV secret path to Lobechat client in Vault. | `string` | n/a | yes |
+| client\_oc\_client\_id | The Client ID for OpenCost client, referenced in the URI during authentication and in issued tokens. | `string` | n/a | yes |
+| client\_oc\_description | The description of OpenCost client in the GUI. | `string` | n/a | yes |
+| client\_oc\_name | The display name of OpenCost client in the GUI. | `string` | n/a | yes |
+| client\_oc\_redirect\_url | Redirect URL for OpenCost | `string` | n/a | yes |
+| client\_oc\_role\_admin | Admin OpenCost role | `string` | n/a | yes |
+| client\_oc\_vault\_client\_path | KV secret path to OpenCost client in Vault. | `string` | n/a | yes |
 | client\_secret\_key | Client Secret key use to store the Client Secret | `string` | n/a | yes |
 | cluster\_location | Cluster zone or region. | `string` | n/a | yes |
 | cluster\_name | Cluster name. | `string` | n/a | yes |
@@ -47,6 +53,9 @@
 | group\_ops\_name | Name of Ops group | `string` | n/a | yes |
 | hosted\_domain | Domain that Google will only list accounts for. | `string` | n/a | yes |
 | impersonate\_account | The service account that TF used for Google provider. | `string` | n/a | yes |
+| lobe\_chat\_admin\_users | List of admin user emails who will have the kubert-assistant-admin role | `list(string)` | n/a | yes |
+| lobe\_chat\_roles | Keycloak role names for Lobe chat | <pre>object({<br>    kubert_assistant_opencost      = string<br>    kubert_assistant_popeye        = string<br>    kubert_assistant_helm_view     = string<br>    kubert_assistant_kubectl_view  = string<br>    kubert_assistant_helm_admin    = string<br>    kubert_assistant_kubectl_admin = string<br>    kubert_assistant_admin         = string<br>    kubert_assistant_view          = string<br>  })</pre> | n/a | yes |
+| lobe\_chat\_view\_users | List of view only user emails who will have the kubert-assistant-admin role | `list(string)` | n/a | yes |
 | ops\_users | List of Ops usernames | `list(string)` | n/a | yes |
 | project\_id | Project ID. | `string` | n/a | yes |
 | realm\_ops | Name of Ops realm | `string` | n/a | yes |
@@ -74,9 +83,20 @@
 | client\_grafana\_vault\_kv\_path | Grafana Vault KV path to credentials |
 | client\_lobechat\_client\_id | Lobechat Client ID |
 | client\_lobechat\_vault\_kv\_path | Lobechat Vault KV path to credentials |
+| client\_opencost\_client\_id | OpenCost Client ID |
+| client\_opencost\_role\_admin | OpenCost Client Admin role |
+| client\_opencost\_vault\_kv\_path | OpenCost Vault KV path to credentials |
 | kc\_client\_client\_id\_key | Keycloak client's client Id key |
 | kc\_client\_client\_secret\_key | Keycloak client's client secret key |
 | keycloak\_ops\_realm | Keycloak Ops realm name |
+| kubert\_assistant\_admin\_role | Name of the Lobe Chat kubert-assistant-admin role |
+| kubert\_assistant\_helm\_admin\_role | Name of the Lobe Chat kubert-assistant-helm-admin role |
+| kubert\_assistant\_helm\_view\_role | Name of the Lobe Chat kubert-assistant-helm-view role |
+| kubert\_assistant\_kubectl\_admin\_role | Name of the Lobe Chat kubert-assistant-kubectl-admin role |
+| kubert\_assistant\_kubectl\_view\_role | Name of the Lobe Chat kubert-assistant-kubectl-view role |
+| kubert\_assistant\_opencost\_role | Name of the Lobe Chat kubert-assistant-opencost role |
+| kubert\_assistant\_popeye\_role | Name of the Lobe Chat kubert-assistant-popeye role |
+| kubert\_assistant\_view\_role | Name of the Lobe Chat kubert-assistant-view role |
 | trusted\_domain | Keycloak domain trusted for Google provider. |
 
 <!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->

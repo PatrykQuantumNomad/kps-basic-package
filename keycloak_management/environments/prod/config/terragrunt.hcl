@@ -67,6 +67,17 @@ inputs = {
     "mlagowski@translucentcomputing.com"
   ]
 
+  # Lobe chat Admin users
+  lobe_chat_admin_users = [
+    "patryk@translucentcomputing.com",
+    "robert@translucentcomputing.com"
+  ]
+
+  # Lobe chat View only users
+  lobe_chat_view_users = [
+    "mlagowski@translucentcomputing.com"
+  ]
+
   # Google provider
   hosted_domain            = "translucentcomputing.com"
   google_vault_client_path = "client/google"
@@ -132,6 +143,7 @@ inputs = {
     kubert_assistant_helm_admin    = "kubert-assistant-helm-admin"
     kubert_assistant_kubectl_admin = "kubert-assistant-kubectl-admin"
     kubert_assistant_admin         = "kubert-assistant-admin"
+    kubert_assistant_view          = "kubert_assistant_view"
   }
 
   # OpenCost Client

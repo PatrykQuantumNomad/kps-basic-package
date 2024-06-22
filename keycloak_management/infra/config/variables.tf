@@ -331,5 +331,16 @@ variable "lobe_chat_roles" {
     kubert_assistant_helm_admin    = string
     kubert_assistant_kubectl_admin = string
     kubert_assistant_admin         = string
+    kubert_assistant_view          = string
   })
+}
+
+variable "lobe_chat_admin_users" {
+  description = "List of admin user emails who will have the kubert-assistant-admin role"
+  type = list(string)
+}
+
+variable "lobe_chat_view_users" {
+  description = "List of view only user emails who will have the kubert-assistant-admin role"
+  type = list(string)
 }

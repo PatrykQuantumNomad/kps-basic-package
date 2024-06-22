@@ -78,6 +78,19 @@ resource "keycloak_role" "kubert_assistant_kubectl_admin" {
   ]
 }
 
+resource "keycloak_role" "kubert_assistant_view" {
+  realm_id  = keycloak_realm.realm_ops.id
+  client_id = keycloak_openid_client.openid_client_lc.id
+  name      = var.lobe_chat_roles.kubert_assistant_view
+
+  composite_roles = [
+    keycloak_role.kubert_assistant_opencost.id,
+    keycloak_role.kubert_assistant_popeye.id,
+    keycloak_role.kubert_assistant_helm_view.id,
+    keycloak_role.kubert_assistant_kubectl_view.id
+  ]
+}
+
 resource "keycloak_role" "kubert_assistant_admin" {
   realm_id  = keycloak_realm.realm_ops.id
   client_id = keycloak_openid_client.openid_client_lc.id
@@ -101,4 +114,40 @@ resource "vault_generic_secret" "kv_lc" {
   "${var.client_secret_key}": "${keycloak_openid_client.openid_client_lc.client_secret}"
 }
 EOT
+}
+
+
+# Query Keycloak users by email
+data "keycloak_user" "lobe_chat_admin_users" {
+  for_each = { for email in var.lobe_chat_admin_users : email => email }
+  realm_id = keycloak_realm.realm_ops.id
+  username = each.value
+}
+
+data "keycloak_user" "lobe_chat_view_users" {
+  for_each = { for email in var.lobe_chat_view_users : email => email }
+  realm_id = keycloak_realm.realm_ops.id
+  username = each.value
+}
+
+# Assign the kubert-assistant-admin role to each admin user
+resource "keycloak_user_roles" "lobe_chat_admin_user_roles" {
+  for_each = { for email, user in data.keycloak_user.lobe_chat_admin_users : email => user }
+  realm_id = keycloak_realm.realm_ops.id
+  user_id  = each.value.id
+
+  role_ids = [
+    keycloak_role.kubert_assistant_admin.id
+  ]
+}
+
+# Assign the kubert-assistant-view role to each view user
+resource "keycloak_user_roles" "lobe_chat_view_user_roles" {
+  for_each = { for email, user in data.keycloak_user.lobe_chat_view_users : email => user }
+  realm_id = keycloak_realm.realm_ops.id
+  user_id  = each.value.id
+
+  role_ids = [
+    keycloak_role.kubert_assistant_view.id
+  ]
 }
