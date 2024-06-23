@@ -18,6 +18,7 @@ resource "keycloak_openid_client" "openid_client_lc" {
   full_scope_allowed        = true
   use_refresh_tokens        = true
   login_theme               = "keycloak"
+  access_token_lifespan     = 300 # set it to 5 min = 60 * 5
 }
 
 # Create default scope for client
