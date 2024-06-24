@@ -36,6 +36,15 @@ resource "keycloak_openid_client_default_scopes" "client_default_scopes_lc" {
   ]
 }
 
+resource "keycloak_openid_client_optional_scopes" "client_optional_scopes_lc" {
+  realm_id  = keycloak_realm.realm_ops.id
+  client_id = keycloak_openid_client.openid_client_lc.id
+
+  optional_scopes = [
+    "microprofile-jwt",
+  ]
+}
+
 resource "keycloak_role" "kubert_assistant_opencost" {
   realm_id  = keycloak_realm.realm_ops.id
   client_id = keycloak_openid_client.openid_client_lc.id
