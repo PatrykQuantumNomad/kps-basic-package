@@ -17,6 +17,12 @@ data "keycloak_role" "realm_ops_admin" {
   name      = "realm-admin"
 }
 
+# pull Ops realm offline role
+data "keycloak_role" "realm_ops_offline" {
+  realm_id  = keycloak_realm.realm_ops.id
+  name      = "offline_access"
+}
+
 # Create Ops default role
 resource "keycloak_role" "realm_role_ops" {
   realm_id    = keycloak_realm.realm_ops.id
@@ -51,6 +57,7 @@ resource "keycloak_group_roles" "group_admin_roles_ops" {
     keycloak_role.client_role_grafana_viewer.id,
     keycloak_role.client_role_am_admin.id,
     keycloak_role.client_role_oc_admin.id,
+    data.keycloak_role.realm_ops_offline.id
     # keycloak_role.client_role_hl_admin.id
   ]
 }
