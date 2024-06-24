@@ -20,7 +20,8 @@ resource "keycloak_openid_client" "openid_client_lc" {
   login_theme               = "keycloak"
   access_token_lifespan     = 1800 # set it to 30 min = 60 * 30
   client_session_max_lifespan = 5400 # set to 90 min = 60 * 90
- }
+  client_session_idle_timeout = 5400 # set to 90 min = 60 * 90
+}
 
 # Create default scope for client
 resource "keycloak_openid_client_default_scopes" "client_default_scopes_lc" {
