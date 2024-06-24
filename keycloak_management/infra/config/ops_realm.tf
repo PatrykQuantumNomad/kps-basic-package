@@ -21,7 +21,7 @@ resource "keycloak_realm" "realm_ops" {
   duplicate_emails_allowed                = false
   ssl_required                            = "external"
   default_signature_algorithm             = "RS256"
-  revoke_refresh_token                    = false
+  revoke_refresh_token                    = true
   refresh_token_max_reuse                 = 0
   access_token_lifespan                   = var.realm_ops_access_token_lifespan
   access_token_lifespan_for_implicit_flow = var.realm_ops_access_token_lifespan_for_implicit_flow
@@ -32,8 +32,9 @@ resource "keycloak_realm" "realm_ops" {
   oauth2_device_polling_interval          = 600
   sso_session_idle_timeout                = var.realm_ops_sso_session_idle_timeout
   sso_session_max_lifespan                = var.realm_ops_sso_session_max_lifespan
-  offline_session_idle_timeout            = "240h"
-  offline_session_max_lifespan_enabled    = false
+  offline_session_idle_timeout            = "8h"
+  offline_session_max_lifespan            = "24h"
+  offline_session_max_lifespan_enabled    = true
   security_defenses {
     headers {
       x_frame_options                     = "DENY"
