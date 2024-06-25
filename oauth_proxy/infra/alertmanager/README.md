@@ -26,14 +26,14 @@
 | data\_prom\_stack\_bucket\_prefix | Folder for the GCS bucket for Vault deployment. | `string` | n/a | yes |
 | environment | The deployment environment. | `string` | n/a | yes |
 | impersonate\_account | The service account that TF used for Google provider. | `string` | n/a | yes |
-| oauth2\_url\_prefix | OAuth2 proxy URL path | `string` | n/a | yes |
+| oauth2\_url\_prefix\_am | OAuth2 proxy URL path | `string` | n/a | yes |
 | project\_id | Project ID. | `string` | n/a | yes |
 
 ## Outputs
 
 | Name | Description |
 |------|-------------|
-| oauth2\_proxy\_cookie\_name | OAuth2 Proxy cookie name |
-| oauth2\_proxy\_url\_prefix | OAuth2 Proxy URL prefix used to access the proxy. |
+| oauth2\_proxy\_cookie\_name\_am | Alertmanager OAuth2 Proxy cookie name |
+| oauth2\_proxy\_url\_prefix\_am | Alertmanager OAuth2 Proxy URL prefix used to access the proxy. |
 
 <!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->

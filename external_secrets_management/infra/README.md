@@ -24,6 +24,7 @@
 | grafana\_admin\_secret\_user\_value | Grafana admin username. | `string` | n/a | yes |
 | headlamp\_secret\_name | Name of Headlamp secret | `string` | n/a | yes |
 | impersonate\_account | The service account that TF used for Google provider. | `string` | n/a | yes |
+| opencost\_secret\_name | Name of OpenCost secret | `string` | n/a | yes |
 | project\_id | Project ID. | `string` | n/a | yes |
 | serpapi\_api\_key | SerpAPI API key, use for REST Google searches. | `string` | n/a | yes |
 | vault\_database\_sso\_tls\_secret\_name | Name of the secret where the Vault certificated is stored. | `string` | n/a | yes |
@@ -50,5 +51,6 @@
 | keycloak\_metrics\_database\_secret\_keys | Secret key names for the database keycloak metrics secret. |
 | keycloak\_metrics\_secret\_name | Name of the secret that contains Keycloak Metrics user credentials. |
 | lobchat\_secret\_name | Lobchat credentials secret name. |
+| opencost\_secret\_name | OpenCost Oauth2 proxy secret name. |
 
 <!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->
