@@ -162,3 +162,44 @@ resource "keycloak_user_roles" "lobe_chat_view_user_roles" {
     keycloak_role.kubert_assistant_view.id
   ]
 }
+
+# Create test users
+resource "keycloak_user" "view_lc" {
+  realm_id = keycloak_realm.realm_ops.id
+  username = "assistant-view"
+  enabled  = true
+
+  initial_password {
+    value     = var.lobe_chat_view_user_password
+    temporary = false
+  }
+}
+
+resource "keycloak_user_roles" "user_view_roles_lc" {
+  realm_id = keycloak_realm.realm_ops.id
+  user_id  = keycloak_user.view_lc.id
+
+  role_ids = [
+    keycloak_role.kubert_assistant_view.id
+  ]
+}
+
+resource "keycloak_user" "admin_lc" {
+  realm_id = keycloak_realm.realm_ops.id
+  username = "assistant-admin"
+  enabled  = true
+
+  initial_password {
+    value     = var.lobe_chat_admin_user_password
+    temporary = false
+  }
+}
+
+resource "keycloak_user_roles" "user_admin_roles_lc" {
+  realm_id = keycloak_realm.realm_ops.id
+  user_id  = keycloak_user.admin_ls.id
+
+  role_ids = [
+    keycloak_role.kubert_assistant_admin.id
+  ]
+}

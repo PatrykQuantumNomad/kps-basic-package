@@ -146,6 +146,9 @@ inputs = {
     kubert_assistant_view          = "kubert_assistant_view"
   }
 
+  lobe_chat_view_user_password = "MYOqM6y0uv3c"
+  lobe_chat_admin_user_password = "RCiw6S6P5777"
+
   # OpenCost Client
   client_oc_client_id         = "opencost"
   client_oc_name              = "OpenCost Login"

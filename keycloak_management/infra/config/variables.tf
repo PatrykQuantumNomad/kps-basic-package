@@ -344,3 +344,13 @@ variable "lobe_chat_view_users" {
   description = "List of view only user emails who will have the kubert-assistant-admin role"
   type = list(string)
 }
+
+variable "lobe_chat_view_user_password" {
+  description = "Password for Lobe chat assistant view user."
+  type = string
+}
+
+variable "lobe_chat_admin_user_password" {
+  description = "Password for Lobe chat assistant admin user."
+  type = string
+}
