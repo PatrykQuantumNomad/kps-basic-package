@@ -197,7 +197,7 @@ resource "keycloak_user" "admin_lc" {
 
 resource "keycloak_user_roles" "user_admin_roles_lc" {
   realm_id = keycloak_realm.realm_ops.id
-  user_id  = keycloak_user.admin_ls.id
+  user_id  = keycloak_user.admin_lc.id
 
   role_ids = [
     keycloak_role.kubert_assistant_admin.id
