@@ -180,7 +180,8 @@ resource "keycloak_user_roles" "user_view_roles_lc" {
   user_id  = keycloak_user.view_lc.id
 
   role_ids = [
-    keycloak_role.kubert_assistant_view.id
+    keycloak_role.kubert_assistant_view.id,
+    data.keycloak_role.realm_ops_offline.id
   ]
 }
 
@@ -200,6 +201,7 @@ resource "keycloak_user_roles" "user_admin_roles_lc" {
   user_id  = keycloak_user.admin_lc.id
 
   role_ids = [
-    keycloak_role.kubert_assistant_admin.id
+    keycloak_role.kubert_assistant_admin.id,
+    data.keycloak_role.realm_ops_offline.id
   ]
 }
