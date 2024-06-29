@@ -22,7 +22,6 @@ server:
             disable_hostname          = true
           }
           EOF
-          }
 
           storage "raft" {
             path = "${vault_data_mount_path}"
