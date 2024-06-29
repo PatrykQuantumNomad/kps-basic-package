@@ -22,7 +22,7 @@ locals {
         path = vault_mount.pki_intermediate_databases.path
       }
       database = {
-        path = ar.configure_sso_database ? vault_mount.database[0].path : ""
+        path = var.configure_sso_database ? vault_mount.database[0].path : ""
       }
     }
   })
@@ -94,4 +94,12 @@ resource "vault_kubernetes_auth_backend_role" "kube_role_config" {
   bound_service_account_namespaces = ["*"]
   token_ttl                        = var.kube_auth_token_ttl
   token_policies                   = ["${vault_policy.generic_pod_policy.name}"]
+}
+
+module "conditional_output" {
+  source                          = "./modules/conditional_output"
+  vault_pki_database_sso_issuer_role_path_rest = "${vault_mount.pki_intermediate_databases.path}/issuer/${vault_pki_secret_backend_issuer.intermediate_database.issuer_ref}/issue/${vault_pki_secret_backend_role.intermediate_database_sso_role.name}"
+  vault_database_sso_keycloak_static_role_path_rest = "${vault_mount.database.path}/static-creds/${vault_database_secret_backend_static_role.postgresql_sso_keycloak.name}"
+  vault_database_sso_metrics_static_role_path_rest = "${vault_mount.database.path}/static-creds/${vault_database_secret_backend_static_role.postgresql_sso_metrics.name}"
+  count = var.configure_sso_database ? 1 : 0
 }

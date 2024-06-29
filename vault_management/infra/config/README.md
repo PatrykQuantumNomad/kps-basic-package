@@ -63,8 +63,8 @@
 | generic\_kubernetes\_vault\_auth\_role\_name | Name of Vault Kubernetes Auth role. |
 | kv\_grafana\_admin\_cred | Name of the Grafana Admin credentials in KV secret engine. |
 | kv\_keycloak\_admin\_cred | Name of the Keycloak Admin credentials in KV secret engine. |
-| kv\_lobchat\_admin\_cred | Name of the Lobchat access key in KV secret engine. |
-| kv\_path\_lobchat\_openai\_key | KV secret engine path for Lobchat OpenAi API Key. |
+| kv\_lobechat\_admin\_cred | Name of the Lobe chat access key in KV secret engine. |
+| kv\_path\_lobechat\_openai\_key | KV secret engine path for Lobe chat OpenAi API Key. |
 | kv\_path\_slack\_webhook\_critical | KV secret engine path for Slack webhook CRITICAL. |
 | kv\_path\_slack\_webhook\_info | KV secret engine path for Slack webhook INFO. |
 | kv\_path\_slack\_webhook\_warning | KV secret engine path for Slack webhook WARNING. |
