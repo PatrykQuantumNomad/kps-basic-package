@@ -70,7 +70,7 @@ resource "kubernetes_secret" "sa" {
     namespace = local.namespace
   }
   data = {
-    "${local.sa_secert_key_name}" = base64decode(module.sa.key.private_key)
+    "${local.sa_secret_key_name}" = base64decode(module.sa.key.private_key)
   }
 }
 
@@ -173,4 +173,12 @@ module "kubectl" {
   kube_host              = "https://${data.google_container_cluster.cluster.private_cluster_config[0].private_endpoint}"
   always-apply           = true
   command                = "kubectl patch svc ${data.kubernetes_service.active_service.metadata[0].name} -n ${local.namespace} --type=merge -p '{\"spec\": {\"type\": \"LoadBalancer\", \"loadBalancerIP\": \"${data.terraform_remote_state.vpc.outputs.gke_internal_ingress_ip.address}\"}, \"metadata\": {\"annotations\": {\"networking.gke.io/load-balancer-type\": \"Internal\"}}}'"
+}
+
+
+module "conditional_output" {
+  source                          = "${path.module}/modules/conditional_output"
+  database_sso_volume_mount_path = var.database_sso_volume_mount_path
+
+  count = var.configure_sso_database ? 1 : 0
 }
