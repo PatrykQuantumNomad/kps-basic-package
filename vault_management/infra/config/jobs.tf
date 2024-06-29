@@ -44,6 +44,7 @@ module "vault_job_kv_keycloak_password" {
 
 # Execute a job to rotate root database password
 module "vault_job_database_sso_rotate_root" {
+  count   = var.configure_sso_database ? 1 : 0
   source = "../../../../../../../modules/vault_job"
   name_prefix = "database-sso-rotate-root"
   kube_job_image = var.kube_job_image
@@ -53,8 +54,8 @@ module "vault_job_database_sso_rotate_root" {
   vault_tls_secret_name = local.vault_tls_secret_name
   script_path = "${path.module}/scripts/database_rotate_root.tftpl"
   script_args = {
-        vault_database_mount_path = vault_mount.database.path
-        database_connection_name  = vault_database_secret_backend_connection.postgres_sso.name
+        vault_database_mount_path = vault_mount.database[0].path
+        database_connection_name  = vault_database_secret_backend_connection.postgres_sso[0].name
       }
 }
 
@@ -94,9 +95,9 @@ module "vault_job_kv_slack_api_info" {
 }
 
 # Execute a job to create and store OpenAI API
-module "vault_job_kv_lobchat_openai_api_info" {
+module "vault_job_kv_lobechat_openai_api_info" {
   source = "../../../../../../../modules/vault_job"
-  name_prefix = "lobchat-openai-api-key"
+  name_prefix = "lobechat-openai-api-key"
   kube_job_image = var.kube_job_image
   namespace = local.namespace
   vault_url = data.terraform_remote_state.vault.outputs.vault_url
@@ -106,13 +107,13 @@ module "vault_job_kv_lobchat_openai_api_info" {
   script_args = {
         vault_kv_mount_path            = vault_mount.kv_v2.path
       }
-  job_args_additional = [var.kv_lobchat_openai_api_key, var.lobchat_openai_api_key]
+  job_args_additional = [var.kv_lobechat_openai_api_key, var.lobechat_openai_api_key]
 }
 
-# Execute a job to create and store password for Lobchat access key
-module "vault_job_kv_lobchat_password" {
+# Execute a job to create and store password for Lobechat access key
+module "vault_job_kv_lobechat_password" {
   source = "../../../../../../../modules/vault_job"
-  name_prefix = "lobchat-admin-cred"
+  name_prefix = "lobechat-admin-cred"
   kube_job_image = var.kube_job_image
   namespace = local.namespace
   vault_url = data.terraform_remote_state.vault.outputs.vault_url
@@ -123,5 +124,5 @@ module "vault_job_kv_lobchat_password" {
         vault_kv_mount_path            = vault_mount.kv_v2.path
         password_policy_name           = local.password_policy
       }
-  job_args_additional = [var.kv_lobchat_access_key]
+  job_args_additional = [var.kv_lobechat_access_key]
 }

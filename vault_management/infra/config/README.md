@@ -10,6 +10,7 @@
 | cert\_province | Specifies the ST (Province) values in the subject field of the resulting certificate. | `string` | n/a | yes |
 | cluster\_location | Cluster zone or region. | `string` | n/a | yes |
 | cluster\_name | Cluster name. | `string` | n/a | yes |
+| configure\_sso\_database | Flag to control the SSO database configuration. | `bool` | `false` | no |
 | data\_gke\_man\_bucket | TF state GCS bucket for GKE management. | `string` | n/a | yes |
 | data\_gke\_man\_bucket\_prefix | Folder for the GCS bucket for GKE management. | `string` | n/a | yes |
 | data\_postgresql\_bucket | TF state GCS bucket for PostgreSQL deployment. | `string` | n/a | yes |
@@ -31,12 +32,12 @@
 | kube\_job\_image | Docker image to use to execute Kube job. | `string` | n/a | yes |
 | kube\_vault\_auth\_role\_name | Generic Vault kubernetes auth role name | `string` | n/a | yes |
 | kv\_2\_path | Key/Value 2 path | `string` | n/a | yes |
-| kv\_lobchat\_access\_key | KV path for Lobchat access key | `string` | n/a | yes |
-| kv\_lobchat\_openai\_api\_key | KV path for OpenAI Lobchat API Key | `string` | n/a | yes |
+| kv\_lobechat\_access\_key | KV path for Lobe chat access key | `string` | n/a | yes |
+| kv\_lobechat\_openai\_api\_key | KV path for OpenAI Lobe chat API Key | `string` | n/a | yes |
 | kv\_slack\_api\_critical | KV path for Slack CRITICAL webhook | `string` | n/a | yes |
 | kv\_slack\_api\_info | KV path for Slack INFO webhook | `string` | n/a | yes |
 | kv\_slack\_api\_warning | KV path for Slack WARNING webhook | `string` | n/a | yes |
-| lobchat\_openai\_api\_key | OpenAI API Key for Lobchat | `string` | n/a | yes |
+| lobechat\_openai\_api\_key | OpenAI API Key for Lobe chat | `string` | n/a | yes |
 | password\_policy | Vault password policy. | `string` | n/a | yes |
 | pki\_database\_key\_bits | Specifies the number of bits to use. This must be changed to a valid value if the key\_type is ec, e.g., 224, 256, 384 or 521. | `string` | n/a | yes |
 | pki\_database\_key\_type | Specifies the desired key type; must be rsa, ed25519 or ec. | `string` | n/a | yes |
@@ -62,8 +63,8 @@
 | generic\_kubernetes\_vault\_auth\_role\_name | Name of Vault Kubernetes Auth role. |
 | kv\_grafana\_admin\_cred | Name of the Grafana Admin credentials in KV secret engine. |
 | kv\_keycloak\_admin\_cred | Name of the Keycloak Admin credentials in KV secret engine. |
-| kv\_lobchat\_admin\_cred | Name of the Lobchat access key in KV secret engine. |
-| kv\_path\_lobchat\_openai\_key | KV secret engine path for Lobchat OpenAi API Key. |
+| kv\_lobechat\_admin\_cred | Name of the Lobe chat access key in KV secret engine. |
+| kv\_path\_lobechat\_openai\_key | KV secret engine path for Lobe chat OpenAi API Key. |
 | kv\_path\_slack\_webhook\_critical | KV secret engine path for Slack webhook CRITICAL. |
 | kv\_path\_slack\_webhook\_info | KV secret engine path for Slack webhook INFO. |
 | kv\_path\_slack\_webhook\_warning | KV secret engine path for Slack webhook WARNING. |

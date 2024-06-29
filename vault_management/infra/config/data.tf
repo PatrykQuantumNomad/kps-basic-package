@@ -39,6 +39,7 @@ data "terraform_remote_state" "vault" {
 
 # Retrieve PostgreSQL from TF state
 data "terraform_remote_state" "postgresql" {
+  count   = var.configure_sso_database ? 1 : 0
   backend = "gcs"
   config = {
     bucket = var.data_postgresql_bucket

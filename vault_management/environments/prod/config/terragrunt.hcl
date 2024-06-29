@@ -42,7 +42,7 @@ inputs = {
 
   # TF state for GKE management
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
-  data_gke_man_bucket_prefix = "gke/management/${local.environment}"
+  data_gke_man_bucket_prefix = "gke/management/${local.environment}/initial"
 
   # Vault TF state config
   data_vault_bucket          = "tc-tekstack-kps-terraform-state-bucket"
@@ -113,7 +113,9 @@ inputs = {
   kv_slack_api_warning  = "api/slack/warning"
   kv_slack_api_critical = "api/slack/critical"
 
-  lobchat_openai_api_key = "sk-lobchat-sa-ZTFFCjnFeUowj9gB9mZQT3BlbkFJY5iSllsDGVWFlIPiBIW7"
-  kv_lobchat_openai_api_key = "api/openai/lobchat"
-  kv_lobchat_access_key = "lobchat-access-key"
+  lobechat_openai_api_key = "sk-lobchat-sa-ZTFFCjnFeUowj9gB9mZQT3BlbkFJY5iSllsDGVWFlIPiBIW7"
+  kv_lobechat_openai_api_key = "api/openai/lobechat"
+  kv_lobechat_access_key = "lobechat-access-key"
+
+  configure_sso_database = false # Default to flas, change to true once the SSO database is deployed
 }
