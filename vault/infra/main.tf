@@ -37,7 +37,7 @@ locals {
     vault_server_cert_secret_name = var.vault_server_cert_secret_name
     sa_secret_name = local.sa_secret_name
     vault_init_script_config_name = local.vault_init_script_config_name
-    database_sso_tls_secret_name = var.configure_sso_database ? try(data.terraform_remote_state.es_man[0].outputs.database_sso_tls_secret_name, null) : null
+    database_sso_tls_secret_name = var.configure_sso_database ? try(data.terraform_remote_state.es_man[0].outputs.database_sso_tls_secret_name, null) : "filler_only"
     database_sso_volume_mount_path = var.database_sso_volume_mount_path
     vault_init_script_file = local.vault_init_script_file
   })
