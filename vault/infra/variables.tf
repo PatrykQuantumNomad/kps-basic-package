@@ -270,3 +270,15 @@ variable "prometheus_retention_time" {
   description = "Specifies the amount of time that Prometheus metrics are retained in memory."
   type        = string
 }
+
+variable "enable_metrics" {
+  description = "Flag to metrics resource creation"
+  type        = bool
+  default     = false
+}
+
+variable "configure_sso_database" {
+  description = "Flag to control the SSO database configuration."
+  type        = bool
+  default     = false
+}
