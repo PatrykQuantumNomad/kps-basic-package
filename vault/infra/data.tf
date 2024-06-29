@@ -72,20 +72,12 @@ data "terraform_remote_state" "atlantis" {
   }
 }
 
-# Retrieve Atlantis from TF state
+# Retrieve External Secrets management from TF state
 data "terraform_remote_state" "es_man" {
+  count   = var.configure_sso_database ? 1 : 0
   backend = "gcs"
   config = {
     bucket = var.data_external_secret_management_bucket
     prefix = var.data_external_secret_management_bucket_prefix
-  }
-}
-
-# Retrieve Prom stack from TF state
-data "terraform_remote_state" "prom_stack" {
-  backend = "gcs"
-  config = {
-    bucket = var.data_prom_stack_bucket
-    prefix = var.data_prom_stack_bucket_prefix
   }
 }
