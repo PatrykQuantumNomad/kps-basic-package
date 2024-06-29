@@ -15,10 +15,10 @@ locals {
   database_sso_service_name = data.terraform_remote_state.vault_config.outputs.pki_database_sso_service_name
 
   # Namespaces from the GKE management Terraform state, used to deploy secrets
-  namespace_sso = data.terraform_remote_state.gke_man.outputs.kubert_sso_namespace
   namespace_security = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
-  namespace_observability = data.terraform_remote_state.gke_man.outputs.kubert_observability_namespace
-  namespace_assistant = data.terraform_remote_state.gke_man.outputs.kubert_assistant_namespace
+  namespace_sso = data.terraform_remote_state.gke_man_after.outputs.kubert_sso_namespace
+  namespace_observability = data.terraform_remote_state.gke_man_after.outputs.kubert_observability_namespace
+  namespace_assistant = data.terraform_remote_state.gke_man_after.outputs.kubert_assistant_namespace
 
   # Names for the dynamic secret generators
   vault_sso_generator_name = "vault-database-sso-pki"
