@@ -15,10 +15,10 @@ locals {
   database_host = format("%s.%s.svc.cluster.local", var.pki_database_sso_service_name,local.namespace_sso)
 
   # Fetch the database name, username, and temporary password from remote state
-  database_name = data.terraform_remote_state.postgresql[0].outputs.database_name
-  database_username = data.terraform_remote_state.postgresql[0].outputs.database_username
-  database_temp_password = data.terraform_remote_state.postgresql[0].outputs.temp_password
-  database_metrics_username = data.terraform_remote_state.postgresql[0].outputs.database_username_metrics
+  database_name =  try(data.terraform_remote_state.postgresql[0].outputs.database_name, null)
+  database_username = try(data.terraform_remote_state.postgresql[0].outputs.database_username, null)
+  database_temp_password = try(data.terraform_remote_state.postgresql[0].outputs.temp_password, null)
+  database_metrics_username = try(data.terraform_remote_state.postgresql[0].outputs.database_username_metrics, null)
 
   # Fetch the Vault mount path for the SSO secret
   database_sso_secret_mount_path = data.terraform_remote_state.vault.outputs.vault_mount_path_database_sso_secret
