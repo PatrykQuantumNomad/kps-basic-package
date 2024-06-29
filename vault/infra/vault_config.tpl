@@ -9,11 +9,11 @@ server:
             address = "[::]:8200"
             cluster_address = "[::]:8201"
 
-            tls_cert_file      = "${local.vault_cert_path}/tls.crt"
-            tls_key_file       = "${local.vault_cert_path}/tls.key"
+            tls_cert_file      = "${vault_cert_path}/tls.crt"
+            tls_key_file       = "${vault_cert_path}/tls.key"
 
             tls_require_and_verify_client_cert = "true"
-            tls_client_ca_file = "${local.vault_cert_path}/ca.crt"
+            tls_client_ca_file = "${vault_cert_path}/ca.crt"
           }
 
           % if enable_metrics
