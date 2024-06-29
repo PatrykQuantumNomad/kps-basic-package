@@ -16,12 +16,12 @@ server:
             tls_client_ca_file = "${vault_cert_path}/ca.crt"
           }
 
-          ${enable_metrics ? <<EOF : ""}
+          %{ if enable_metrics }
           telemetry {
             prometheus_retention_time = "${prometheus_retention_time}"
             disable_hostname          = true
           }
-          EOF
+          %{ endif }
 
           storage "raft" {
             path = "${vault_data_mount_path}"
@@ -56,11 +56,11 @@ server:
       configMap:
         name: "${vault_init_script_config_name}"
         defaultMode: 0777
-    ${configure_sso_database ? <<EOF : ""}
+    %{ if configure_sso_database }
     - name: "database-sso"
       secret:
         secretName: "${database_sso_tls_secret_name}"
-    EOF
+    %{ endif }
   volumeMounts:
     - name: "certs"
       readOnly: true
@@ -70,11 +70,11 @@ server:
       mountPath: "/vault/kms"
     - name: "scripts"
       mountPath: "/vault/scripts"
-    ${configure_sso_database ? <<EOF : ""}
+    %{ if configure_sso_database }
     - name: "database-sso"
       readOnly: true
       mountPath: "${database_sso_volume_mount_path}"
-    EOF
+    %{ endif }
   extraEnvironmentVars:
     VAULT_CACERT: "${vault_cert_path}/ca.crt"
     VAULT_CLIENT_CERT: "${vault_cert_path}/tls.crt"
