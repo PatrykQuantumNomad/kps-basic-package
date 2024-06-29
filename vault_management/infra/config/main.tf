@@ -13,7 +13,7 @@ locals {
     configure_sso_database = var.configure_sso_database
     vault_mount = {
       kv_v2 = {
-        path = vault_mount.pki.path
+        path = vault_mount.kv_v2.path
       }
       pki = {
         path = vault_mount.pki.path
