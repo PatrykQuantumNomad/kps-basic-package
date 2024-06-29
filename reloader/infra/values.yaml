@@ -24,8 +24,6 @@ reloader:
       readOnlyRootFilesystem: true
   serviceMonitor:
     enabled: false
-  podMonitor:
-    enabled: true
   podDisruptionBudget:
     enabled: false
   netpol:
