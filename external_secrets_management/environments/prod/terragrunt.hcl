@@ -78,7 +78,7 @@ inputs = {
   alertmanager_secret_name = "alertmanager-oauth"
   headlamp_secret_name = "headlamp-kc-client"
 
-  vault_lobchat_secret_name = "lobchat-credentials"
+  vault_lobechat_secret_name = "lobechat-credentials"
 
   serpapi_api_key = "36b1dacee6c8d0d6423d1d457682d55365b9f018"
 
