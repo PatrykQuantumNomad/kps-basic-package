@@ -48,26 +48,21 @@ locals {
 
   # Keycloak admin credentials key, retrieved from the Vault Terraform state
   kv_keycloak_admin_cred = data.terraform_remote_state.vault_config.outputs.kv_keycloak_admin_cred
-
   # Grafana admin credentials key, retrieved from the Vault Terraform state
   kv_grafana_admin_cred = data.terraform_remote_state.vault_config.outputs.kv_grafana_admin_cred
-
-  # KV vault path to alertmanager client credentials
-  alertmanager_secret_path = data.terraform_remote_state.kc_man.outputs.client_alertmanager_vault_kv_path
-
-  # KV vault path to headlamp client credentials
-  # headlamp_secret_path = data.terraform_remote_state.kc_man.outputs.client_headlamp_vault_kv_path
-
-  # KV vault path to lobechat client credentials
-  lobechat_secret_path = data.terraform_remote_state.kc_man.outputs.client_lobechat_vault_kv_path
-
   # KV vault path to lobechat api key
   kv_lobechat_openai_api_key = data.terraform_remote_state.vault_config.outputs.kv_path_lobechat_openai_key
   # KV vault path to lobechat access key
   kv_lobechat_access_key = data.terraform_remote_state.vault_config.outputs.kv_lobechat_admin_cred
 
+  # KV vault path to alertmanager client credentials
+  alertmanager_secret_path = try(data.terraform_remote_state.kc_man.outputs.client_alertmanager_vault_kv_path,null)
   # KV vault path to opencost client credentials
-  opencost_secret_path = data.terraform_remote_state.kc_man.outputs.client_opencost_vault_kv_path
+  opencost_secret_path = try(data.terraform_remote_state.kc_man.outputs.client_opencost_vault_kv_path,null)
+  # KV vault path to lobechat client credentials
+  lobechat_secret_path = try(data.terraform_remote_state.kc_man.outputs.client_lobechat_vault_kv_path,null)
+  # KV vault path to headlamp client credentials
+  # headlamp_secret_path = try(data.terraform_remote_state.kc_man.outputs.client_headlamp_vault_kv_path,null)
 }
 
 # External secret for SSO database credentials
@@ -121,7 +116,7 @@ resource "kubernetes_manifest" "vault_pki_external_secret" {
 # Leverages a static role generator for retrieving consistent database credentials for Keycloak,
 # managed and rotated by Vault.
 resource "kubernetes_manifest" "keycloak_database_external_secret" {
-  count   = var.configure_keycloak ? 1 : 0
+  count   = var.configure_sso_database ? 1 : 0
   manifest = {
     "apiVersion" = "external-secrets.io/v1beta1"
     "kind" = "ExternalSecret"
@@ -241,6 +236,7 @@ resource "random_password" "cookie_secret_alert_manager" {
 
 # External secret for Alertmanager Keycloak Client credentials
 resource "kubernetes_manifest" "alertmanager_oauth_secret" {
+  count   = var.configure_keycloak ? 1 : 0
   manifest = {
     "apiVersion" = "external-secrets.io/v1beta1"
     "kind" = "ExternalSecret"
@@ -287,6 +283,7 @@ resource "kubernetes_manifest" "alertmanager_oauth_secret" {
 # Leverages a static role generator for retrieving consistent database credentials for metrics user,
 # managed and rotated by Vault.
 resource "kubernetes_manifest" "keycloak_metrics_database_external_secret" {
+  count   = var.configure_sso_database ? 1 : 0
   manifest = {
     "apiVersion" = "external-secrets.io/v1beta1"
     "kind" = "ExternalSecret"
@@ -323,6 +320,7 @@ resource "kubernetes_manifest" "keycloak_metrics_database_external_secret" {
 # Rolling back change for headlamp
 # # External secret for Headlamp Keycloak Client credentials
 # resource "kubernetes_manifest" "headlamp_secret" {
+#   count   = var.configure_keycloak ? 1 : 0
 #   manifest = {
 #     "apiVersion" = "external-secrets.io/v1beta1"
 #     "kind" = "ExternalSecret"
@@ -370,8 +368,9 @@ resource "random_id" "lobechat_random_base64" {
   byte_length = 24
 }
 
-# External secret for Lobechat
-resource "kubernetes_manifest" "lobchat_secret" {
+# External secret for Lobe chat
+resource "kubernetes_manifest" "lobechat_secret" {
+  count   = var.configure_keycloak ? 1 : 0
   manifest = {
     "apiVersion" = "external-secrets.io/v1beta1"
     "kind" = "ExternalSecret"
@@ -437,6 +436,7 @@ resource "random_password" "cookie_secret_opencost" {
 
 # External secret for OpenCost Keycloak Client credentials
 resource "kubernetes_manifest" "opencost_oauth_secret" {
+  count   = var.configure_keycloak ? 1 : 0
   manifest = {
     "apiVersion" = "external-secrets.io/v1beta1"
     "kind" = "ExternalSecret"

@@ -178,3 +178,9 @@ variable "configure_keycloak" {
   type        = bool
   default     = false
 }
+
+variable "configure_sso_database" {
+  description = "Flag to control the SSO database configuration."
+  type        = bool
+  default     = false
+}

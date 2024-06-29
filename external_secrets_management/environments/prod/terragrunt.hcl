@@ -88,5 +88,6 @@ inputs = {
 
   opencost_secret_name = "opencost-oauth"
 
+  configure_sso_database = false # Default to flas, change to true once the SSO database is deployed
   configure_keycloak = false  # Default to false, change to true after keycloak database is deployed
 }
