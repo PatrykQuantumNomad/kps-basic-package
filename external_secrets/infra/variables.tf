@@ -115,3 +115,9 @@ variable "replica_count_webhook" {
   description = "Replica count for the webhook."
   type        = number
 }
+
+variable "enable_metrics" {
+  description = "Flag to metrics resource creation"
+  type        = bool
+  default     = false
+}

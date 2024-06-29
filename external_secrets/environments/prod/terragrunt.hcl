@@ -42,7 +42,7 @@ inputs = {
 
   # TF state for GKE management
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
-  data_gke_man_bucket_prefix = "gke/management/${local.environment}"
+  data_gke_man_bucket_prefix = "gke/management/${local.environment}/initial"
 
   # Prom stack TF state config
   data_prom_stack_bucket          = "tc-tekstack-kps-terraform-state-bucket"
@@ -88,4 +88,6 @@ inputs = {
 
   replica_count         = 1
   replica_count_webhook = 1
+
+  enable_metrics = false  # Default to false, change to true after observability tools are deployed
 }
