@@ -61,10 +61,10 @@ locals {
   # KV vault path to lobechat client credentials
   lobechat_secret_path = data.terraform_remote_state.kc_man.outputs.client_lobechat_vault_kv_path
 
-  # KV vault path to lobchat api key
-  kv_lobchat_openai_api_key = data.terraform_remote_state.vault_config.outputs.kv_path_lobchat_openai_key
-  # KV vault path to lobchat acccess key
-  kv_lobchat_access_key = data.terraform_remote_state.vault_config.outputs.kv_lobchat_admin_cred
+  # KV vault path to lobechat api key
+  kv_lobechat_openai_api_key = data.terraform_remote_state.vault_config.outputs.kv_path_lobechat_openai_key
+  # KV vault path to lobechat access key
+  kv_lobechat_access_key = data.terraform_remote_state.vault_config.outputs.kv_lobechat_admin_cred
 
   # KV vault path to opencost client credentials
   opencost_secret_path = data.terraform_remote_state.kc_man.outputs.client_opencost_vault_kv_path
@@ -376,7 +376,7 @@ resource "kubernetes_manifest" "lobchat_secret" {
     "apiVersion" = "external-secrets.io/v1beta1"
     "kind" = "ExternalSecret"
     "metadata" = {
-      "name" = "lobchat"
+      "name" = "lobechat"
       "namespace" = local.namespace_assistant
     }
     "spec" = {
@@ -386,7 +386,7 @@ resource "kubernetes_manifest" "lobchat_secret" {
         "kind" = "SecretStore"
       }
       "target" = {
-        "name" = var.vault_lobchat_secret_name
+        "name" = var.vault_lobechat_secret_name
         "template" = {
           "type" = "Opaque"
           "metadata" = {}
@@ -403,13 +403,13 @@ resource "kubernetes_manifest" "lobchat_secret" {
       "data" = [{
         "secretKey" = "password"
         "remoteRef" = {
-          "key" = local.kv_lobchat_access_key
+          "key" = local.kv_lobechat_access_key
           "property" = "password"
         }
       },{
         "secretKey" = "api_key"
         "remoteRef" = {
-          "key" = local.kv_lobchat_openai_api_key
+          "key" = local.kv_lobechat_openai_api_key
           "property" = "api_key"
         }
       },{
