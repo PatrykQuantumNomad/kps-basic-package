@@ -11,6 +11,8 @@
 | cluster\_location | Cluster zone or region. | `string` | n/a | yes |
 | cluster\_name | Cluster name. | `string` | n/a | yes |
 | configure\_sso\_database | Flag to control the SSO database configuration. | `bool` | `false` | no |
+| data\_gke\_man\_after\_bucket | TF state GCS bucket for GKE management after Vault deployment. | `string` | n/a | yes |
+| data\_gke\_man\_after\_bucket\_prefix | Folder for the GCS bucket for GKE management after Vault deployment. | `string` | n/a | yes |
 | data\_gke\_man\_bucket | TF state GCS bucket for GKE management. | `string` | n/a | yes |
 | data\_gke\_man\_bucket\_prefix | Folder for the GCS bucket for GKE management. | `string` | n/a | yes |
 | data\_postgresql\_bucket | TF state GCS bucket for PostgreSQL deployment. | `string` | n/a | yes |
