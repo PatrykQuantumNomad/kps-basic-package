@@ -53,8 +53,10 @@
 | group\_ops\_name | Name of Ops group | `string` | n/a | yes |
 | hosted\_domain | Domain that Google will only list accounts for. | `string` | n/a | yes |
 | impersonate\_account | The service account that TF used for Google provider. | `string` | n/a | yes |
+| lobe\_chat\_admin\_user\_password | Password for Lobe chat assistant admin user. | `string` | n/a | yes |
 | lobe\_chat\_admin\_users | List of admin user emails who will have the kubert-assistant-admin role | `list(string)` | n/a | yes |
 | lobe\_chat\_roles | Keycloak role names for Lobe chat | <pre>object({<br>    kubert_assistant_opencost      = string<br>    kubert_assistant_popeye        = string<br>    kubert_assistant_helm_view     = string<br>    kubert_assistant_kubectl_view  = string<br>    kubert_assistant_helm_admin    = string<br>    kubert_assistant_kubectl_admin = string<br>    kubert_assistant_admin         = string<br>    kubert_assistant_view          = string<br>  })</pre> | n/a | yes |
+| lobe\_chat\_view\_user\_password | Password for Lobe chat assistant view user. | `string` | n/a | yes |
 | lobe\_chat\_view\_users | List of view only user emails who will have the kubert-assistant-admin role | `list(string)` | n/a | yes |
 | ops\_users | List of Ops usernames | `list(string)` | n/a | yes |
 | project\_id | Project ID. | `string` | n/a | yes |
