@@ -56,13 +56,13 @@ locals {
   kv_lobechat_access_key = data.terraform_remote_state.vault_config.outputs.kv_lobechat_admin_cred
 
   # KV vault path to alertmanager client credentials
-  alertmanager_secret_path = try(data.terraform_remote_state.kc_man.outputs.client_alertmanager_vault_kv_path,null)
+  alertmanager_secret_path = try(data.terraform_remote_state.kc_man[0].outputs.client_alertmanager_vault_kv_path,null)
   # KV vault path to opencost client credentials
-  opencost_secret_path = try(data.terraform_remote_state.kc_man.outputs.client_opencost_vault_kv_path,null)
+  opencost_secret_path = try(data.terraform_remote_state.kc_man[0].outputs.client_opencost_vault_kv_path,null)
   # KV vault path to lobechat client credentials
-  lobechat_secret_path = try(data.terraform_remote_state.kc_man.outputs.client_lobechat_vault_kv_path,null)
+  lobechat_secret_path = try(data.terraform_remote_state.kc_man[0].outputs.client_lobechat_vault_kv_path,null)
   # KV vault path to headlamp client credentials
-  # headlamp_secret_path = try(data.terraform_remote_state.kc_man.outputs.client_headlamp_vault_kv_path,null)
+  # headlamp_secret_path = try(data.terraform_remote_state.kc_man[0].outputs.client_headlamp_vault_kv_path,null)
 }
 
 # External secret for SSO database credentials
@@ -266,13 +266,13 @@ resource "kubernetes_manifest" "alertmanager_oauth_secret" {
         "secretKey" = "client_id"
         "remoteRef" = {
           "key" = local.alertmanager_secret_path
-          "property" = "${data.terraform_remote_state.kc_man.outputs.kc_client_client_id_key}"
+          "property" = "${data.terraform_remote_state.kc_man[0].outputs.kc_client_client_id_key}"
         }
       },{
         "secretKey" = "client_secret"
         "remoteRef" = {
           "key" = local.alertmanager_secret_path
-          "property" = "${data.terraform_remote_state.kc_man.outputs.kc_client_client_secret_key}"
+          "property" = "${data.terraform_remote_state.kc_man[0].outputs.kc_client_client_secret_key}"
         }
       }]
     }
@@ -342,7 +342,7 @@ resource "kubernetes_manifest" "keycloak_metrics_database_external_secret" {
 #           "data" = {
 #             "clientID"     = "{{ .client_id }}",
 #             "clientSecret" = "{{ .client_secret }}",
-#             "issuerURL" = "https://${data.terraform_remote_state.kc.outputs.keycloak_domain}/realms/${data.terraform_remote_state.kc_man.outputs.keycloak_ops_realm}"
+#             "issuerURL" = "https://${data.terraform_remote_state.kc[0].outputs.keycloak_domain}/realms/${data.terraform_remote_state.kc_man[0].outputs.keycloak_ops_realm}"
 #             "scopes" = "email,profile"
 #           }
 #         }
@@ -351,13 +351,13 @@ resource "kubernetes_manifest" "keycloak_metrics_database_external_secret" {
 #         "secretKey" = "client_id"
 #         "remoteRef" = {
 #           "key" = local.headlamp_secret_path
-#           "property" = "${data.terraform_remote_state.kc_man.outputs.kc_client_client_id_key}"
+#           "property" = "${data.terraform_remote_state.kc_man[0].outputs.kc_client_client_id_key}"
 #         }
 #       },{
 #         "secretKey" = "client_secret"
 #         "remoteRef" = {
 #           "key" = local.headlamp_secret_path
-#           "property" = "${data.terraform_remote_state.kc_man.outputs.kc_client_client_secret_key}"
+#           "property" = "${data.terraform_remote_state.kc_man[0].outputs.kc_client_client_secret_key}"
 #         }
 #       }]
 #     }
@@ -415,13 +415,13 @@ resource "kubernetes_manifest" "lobechat_secret" {
         "secretKey" = "client_id"
         "remoteRef" = {
           "key" = local.lobechat_secret_path
-          "property" = "${data.terraform_remote_state.kc_man.outputs.kc_client_client_id_key}"
+          "property" = "${data.terraform_remote_state.kc_man[0].outputs.kc_client_client_id_key}"
         }
       },{
         "secretKey" = "client_secret"
         "remoteRef" = {
           "key" = local.lobechat_secret_path
-          "property" = "${data.terraform_remote_state.kc_man.outputs.kc_client_client_secret_key}"
+          "property" = "${data.terraform_remote_state.kc_man[0].outputs.kc_client_client_secret_key}"
         }
       }]
     }
@@ -466,13 +466,13 @@ resource "kubernetes_manifest" "opencost_oauth_secret" {
         "secretKey" = "client_id"
         "remoteRef" = {
           "key" = local.opencost_secret_path
-          "property" = "${data.terraform_remote_state.kc_man.outputs.kc_client_client_id_key}"
+          "property" = "${data.terraform_remote_state.kc_man[0].outputs.kc_client_client_id_key}"
         }
       },{
         "secretKey" = "client_secret"
         "remoteRef" = {
           "key" = local.opencost_secret_path
-          "property" = "${data.terraform_remote_state.kc_man.outputs.kc_client_client_secret_key}"
+          "property" = "${data.terraform_remote_state.kc_man[0].outputs.kc_client_client_secret_key}"
         }
       }]
     }
