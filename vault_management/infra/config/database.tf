@@ -15,10 +15,10 @@ locals {
   database_host = format("%s.%s.svc.cluster.local", var.pki_database_sso_service_name,local.namespace_sso)
 
   # Fetch the database name, username, and temporary password from remote state
-  database_name = data.terraform_remote_state.postgresql.outputs.database_name
-  database_username = data.terraform_remote_state.postgresql.outputs.database_username
-  database_temp_password = data.terraform_remote_state.postgresql.outputs.temp_password
-  database_metrics_username = data.terraform_remote_state.postgresql.outputs.database_username_metrics
+  database_name = data.terraform_remote_state.postgresql[0].outputs.database_name
+  database_username = data.terraform_remote_state.postgresql[0].outputs.database_username
+  database_temp_password = data.terraform_remote_state.postgresql[0].outputs.temp_password
+  database_metrics_username = data.terraform_remote_state.postgresql[0].outputs.database_username_metrics
 
   # Fetch the Vault mount path for the SSO secret
   database_sso_secret_mount_path = data.terraform_remote_state.vault.outputs.vault_mount_path_database_sso_secret
@@ -27,6 +27,7 @@ locals {
 
 # Enable Database SSO secrets engine in Vault
 resource "vault_mount" "database" {
+  count   = var.configure_sso_database ? 1 : 0
   type        = "database"
   path        = var.database_path
   description = "Database secrets engine."
@@ -34,7 +35,8 @@ resource "vault_mount" "database" {
 
 # Create a Database Secret Backend connection in Vault for PostgreSQL SSO
 resource "vault_database_secret_backend_connection" "postgres_sso" {
-  backend       = vault_mount.database.path
+  count   = var.configure_sso_database ? 1 : 0
+  backend       = vault_mount.database[0].path
   name          = "postgres-sso"
   allowed_roles = [var.database_sso_role_name, var.database_sso_keycloak_static_role, var.database_sso_metrics_static_role]
 
@@ -51,9 +53,10 @@ resource "vault_database_secret_backend_connection" "postgres_sso" {
 
 # Create a role to manage dynamic credentials in Vault for PostgreSQL SSO
 resource "vault_database_secret_backend_role" "postgresql_sso" {
-  backend    = vault_mount.database.path
+  count   = var.configure_sso_database ? 1 : 0
+  backend    = vault_mount.database[0].path
   name       = var.database_sso_role_name
-  db_name    = vault_database_secret_backend_connection.postgres_sso.name
+  db_name    = vault_database_secret_backend_connection.postgres_sso[0].name
   creation_statements = [
     "CREATE ROLE \"{{name}}\" WITH LOGIN ENCRYPTED PASSWORD '{{password}}' VALID UNTIL '{{expiration}}'",
     "GRANT ALL ON SCHEMA public TO \"{{name}}\" WITH GRANT OPTION",
@@ -77,9 +80,10 @@ resource "vault_database_secret_backend_role" "postgresql_sso" {
 
 # Create a static role for Keycloak database user in Vault for PostgreSQL SSO
 resource "vault_database_secret_backend_static_role" "postgresql_sso_keycloak" {
-  backend             = vault_mount.database.path
+  count   = var.configure_sso_database ? 1 : 0
+  backend             = vault_mount.database[0].path
   name                = var.database_sso_keycloak_static_role
-  db_name             = vault_database_secret_backend_connection.postgres_sso.name
+  db_name             = vault_database_secret_backend_connection.postgres_sso[0].name
   username            = local.database_username
   rotation_period     = var.database_sso_static_role_rotation_period
   rotation_statements = ["ALTER USER \"{{name}}\" WITH PASSWORD '{{password}}';"]
@@ -87,9 +91,10 @@ resource "vault_database_secret_backend_static_role" "postgresql_sso_keycloak" {
 
 # Create a static role for Metrics database user in Vault for PostgreSQL SSO
 resource "vault_database_secret_backend_static_role" "postgresql_sso_metrics" {
-  backend             = vault_mount.database.path
+  count   = var.configure_sso_database ? 1 : 0
+  backend             = vault_mount.database[0].path
   name                = var.database_sso_metrics_static_role
-  db_name             = vault_database_secret_backend_connection.postgres_sso.name
+  db_name             = vault_database_secret_backend_connection.postgres_sso[0].name
   username            = local.database_metrics_username
   rotation_period     = var.database_sso_static_role_rotation_period
   rotation_statements = ["ALTER USER \"{{name}}\" WITH PASSWORD '{{password}}';"]
