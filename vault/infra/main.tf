@@ -177,7 +177,7 @@ module "kubectl" {
 
 
 module "conditional_output" {
-  source                          = "${path.module}/modules/conditional_output"
+  source                          = "./modules/conditional_output"
   database_sso_volume_mount_path = var.database_sso_volume_mount_path
 
   count = var.configure_sso_database ? 1 : 0
