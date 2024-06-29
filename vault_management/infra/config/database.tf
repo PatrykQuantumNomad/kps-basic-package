@@ -21,7 +21,7 @@ locals {
   database_metrics_username = try(data.terraform_remote_state.postgresql[0].outputs.database_username_metrics, null)
 
   # Fetch the Vault mount path for the SSO secret
-  database_sso_secret_mount_path = data.terraform_remote_state.vault.outputs.vault_mount_path_database_sso_secret
+  database_sso_secret_mount_path = try(data.terraform_remote_state.vault.outputs.vault_mount_path_database_sso_secret,null)
 }
 
 
