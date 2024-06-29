@@ -46,6 +46,7 @@ data "terraform_remote_state" "vault_config" {
 
 # Retrieve Database SSO config from TF state
 data "terraform_remote_state" "database_sso" {
+  count   = var.configure_keycloak ? 1 : 0
   backend = "gcs"
   config = {
     bucket = var.data_database_sso_bucket

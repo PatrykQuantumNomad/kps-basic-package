@@ -6,6 +6,7 @@
 | alertmanager\_secret\_name | Name of Alertmanager secret | `string` | n/a | yes |
 | cluster\_location | Cluster zone or region. | `string` | n/a | yes |
 | cluster\_name | Cluster name. | `string` | n/a | yes |
+| configure\_keycloak | Flag to control Keycloak resource creation | `bool` | `false` | no |
 | data\_database\_sso\_bucket | TF state GCS bucket for Database SSO deployment. | `string` | n/a | yes |
 | data\_database\_sso\_bucket\_prefix | Folder for the GCS bucket for Database SSO deployment. | `string` | n/a | yes |
 | data\_gke\_man\_bucket | TF state GCS bucket for GKE management | `string` | n/a | yes |
@@ -33,7 +34,7 @@
 | vault\_keycloak\_admin\_secret\_name | The secret name of Kubernetes secret that contains Keycloak admin user credentials. | `string` | n/a | yes |
 | vault\_keycloak\_database\_secret\_name | The name of the Kubernetes secret where Keycloak database data is stored. | `string` | n/a | yes |
 | vault\_keycloak\_metrics\_secret\_name | The name of the Kubernetes secret where Keycloak Metrics user data is stored. | `string` | n/a | yes |
-| vault\_lobchat\_secret\_name | The secret name of Kubernetes secret that contains Lobchat credentials. | `string` | n/a | yes |
+| vault\_lobechat\_secret\_name | The secret name of Kubernetes secret that contains Lobe chat credentials. | `string` | n/a | yes |
 
 ## Outputs
 
@@ -50,7 +51,7 @@
 | keycloak\_database\_secret\_name | Name of the secret that contains database data for Keycloak. |
 | keycloak\_metrics\_database\_secret\_keys | Secret key names for the database keycloak metrics secret. |
 | keycloak\_metrics\_secret\_name | Name of the secret that contains Keycloak Metrics user credentials. |
-| lobchat\_secret\_name | Lobchat credentials secret name. |
+| lobechat\_secret\_name | Lobe chat credentials secret name. |
 | opencost\_secret\_name | OpenCost Oauth2 proxy secret name. |
 
 <!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->

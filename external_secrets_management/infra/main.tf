@@ -26,8 +26,8 @@ locals {
   vault_keycloak_metrics_database_name = "vault-keycloak-metrics-database-role"
 
   # Database service details, fetched from the database SSO Terraform state
-  database_sso_name = data.terraform_remote_state.database_sso.outputs.database_name
-  database_sso_port = data.terraform_remote_state.database_sso.outputs.database_port
+  database_sso_name = try(data.terraform_remote_state.database_sso[0].outputs.database_name, null)
+  database_sso_port = try(data.terraform_remote_state.database_sso[0].outputs.database_port, null)
 
   # The name of the SecretStore custom resource representing Vault
   vault_secret_store_name = "vault-backend"
@@ -121,6 +121,7 @@ resource "kubernetes_manifest" "vault_pki_external_secret" {
 # Leverages a static role generator for retrieving consistent database credentials for Keycloak,
 # managed and rotated by Vault.
 resource "kubernetes_manifest" "keycloak_database_external_secret" {
+  count   = var.configure_keycloak ? 1 : 0
   manifest = {
     "apiVersion" = "external-secrets.io/v1beta1"
     "kind" = "ExternalSecret"

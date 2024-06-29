@@ -148,8 +148,8 @@ variable "headlamp_secret_name" {
   description = "Name of Headlamp secret"
 }
 
-variable "vault_lobchat_secret_name" {
-  description = "The secret name of Kubernetes secret that contains Lobchat credentials."
+variable "vault_lobechat_secret_name" {
+  description = "The secret name of Kubernetes secret that contains Lobe chat credentials."
   type        = string
 }
 
@@ -161,4 +161,10 @@ variable "serpapi_api_key" {
 variable "opencost_secret_name" {
   type        = string
   description = "Name of OpenCost secret"
+}
+
+variable "configure_keycloak" {
+  description = "Flag to control Keycloak resource creation"
+  type        = bool
+  default     = false
 }

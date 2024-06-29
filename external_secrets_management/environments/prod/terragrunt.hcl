@@ -83,4 +83,6 @@ inputs = {
   serpapi_api_key = "36b1dacee6c8d0d6423d1d457682d55365b9f018"
 
   opencost_secret_name = "opencost-oauth"
+
+  configure_keycloak = false  # Default to false, change to true after keycloak database is deployed
 }
