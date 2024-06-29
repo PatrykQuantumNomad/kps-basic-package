@@ -13,7 +13,7 @@
 
 locals {
   # Fetch namespace for SSO from Terraform remote state
-  namespace_sso = try(data.terraform_remote_state.gke_man.outputs.kubert_sso_namespace, null)
+  namespace_sso = data.terraform_remote_state.gke_man_after.outputs.kubert_sso_namespace
 }
 
 # Create the root PKI backend on Vault for issuing root certificates
@@ -115,7 +115,6 @@ resource "vault_pki_secret_backend_issuer" "intermediate_database" {
 
 # Configure a role for issuing database SSO certificates
 resource "vault_pki_secret_backend_role" "intermediate_database_sso_role" {
-  count   = var.configure_sso_database ? 1 : 0
   backend          = vault_mount.pki_intermediate_databases.path
   issuer_ref       = vault_pki_secret_backend_issuer.intermediate_database.issuer_ref
   name             = var.pki_database_sso_cert_role

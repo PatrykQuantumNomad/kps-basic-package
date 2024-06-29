@@ -98,7 +98,7 @@ resource "vault_kubernetes_auth_backend_role" "kube_role_config" {
 
 module "conditional_output" {
   source                          = "./modules/conditional_output"
-  vault_pki_database_sso_issuer_role_path_rest = "${vault_mount.pki_intermediate_databases.path}/issuer/${vault_pki_secret_backend_issuer.intermediate_database.issuer_ref}/issue/${vault_pki_secret_backend_role.intermediate_database_sso_role[0].name}"
+  vault_pki_database_sso_issuer_role_path_rest = "${vault_mount.pki_intermediate_databases.path}/issuer/${vault_pki_secret_backend_issuer.intermediate_database.issuer_ref}/issue/${vault_pki_secret_backend_role.intermediate_database_sso_role.name}"
   vault_database_sso_keycloak_static_role_path_rest = "${vault_mount.database[0].path}/static-creds/${vault_database_secret_backend_static_role.postgresql_sso_keycloak[0].name}"
   vault_database_sso_metrics_static_role_path_rest = "${vault_mount.database[0].path}/static-creds/${vault_database_secret_backend_static_role.postgresql_sso_metrics[0].name}"
   pki_database_sso_service_name = var.pki_database_sso_service_name

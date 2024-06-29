@@ -44,6 +44,10 @@ inputs = {
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_gke_man_bucket_prefix = "gke/management/${local.environment}/initial"
 
+  # TF state for GKE management after Vault deployment
+  data_gke_man_after_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_gke_man_after_bucket_prefix = "gke/management/${local.environment}/after_security"
+
   # Vault TF state config
   data_vault_bucket          = "tc-tekstack-kps-terraform-state-bucket"
   data_vault_bucket_prefix   = "gke/security/vault/${local.environment}"
