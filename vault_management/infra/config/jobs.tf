@@ -54,8 +54,8 @@ module "vault_job_database_sso_rotate_root" {
   vault_tls_secret_name = local.vault_tls_secret_name
   script_path = "${path.module}/scripts/database_rotate_root.tftpl"
   script_args = {
-        vault_database_mount_path = vault_mount.database.path
-        database_connection_name  = vault_database_secret_backend_connection.postgres_sso.name
+        vault_database_mount_path = vault_mount.database[0].path
+        database_connection_name  = vault_database_secret_backend_connection.postgres_sso[0].name
       }
 }
 
