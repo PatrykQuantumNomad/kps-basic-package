@@ -14,7 +14,7 @@ locals {
   namespace = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
 
   // Mapping of dashboard names to their corresponding JSON files
-  dashboards = {
+  dashboards = var.enable_metrics ?  {
     "linkerd-deployment"  = "deployment.json"
     "linkerd-authority"   = "authority.json"
     "linkerd-cronjob"     = "cronjob.json"
@@ -28,7 +28,7 @@ locals {
     "linkerd-service"     = "service.json"
     "linkerd-statefulset" = "statefulset.json"
     "linkerd-top"         = "top.json"
-  }
+  } : {}
 
   metrics = <<EOF
 podMonitor:

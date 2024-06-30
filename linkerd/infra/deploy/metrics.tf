@@ -40,7 +40,6 @@ data "terraform_remote_state" "prom_stack" {
 
 # Create ConfigMaps for Grafana dashboards
 resource "kubernetes_config_map" "dashboards" {
-  count   = var.enable_metrics ? 1 : 0
   for_each = local.dashboards
 
   metadata {
