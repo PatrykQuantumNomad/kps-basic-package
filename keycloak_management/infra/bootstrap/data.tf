@@ -28,6 +28,15 @@ data "terraform_remote_state" "gke_man" {
   }
 }
 
+# Retrieve GKE Management deployed after Vault from TF state
+data "terraform_remote_state" "gke_man_after" {
+  backend = "gcs"
+  config = {
+    bucket = var.data_gke_man_after_bucket
+    prefix = var.data_gke_man_after_bucket_prefix
+  }
+}
+
 # Retrieve Vault from TF state
 data "terraform_remote_state" "vault" {
   backend = "gcs"
