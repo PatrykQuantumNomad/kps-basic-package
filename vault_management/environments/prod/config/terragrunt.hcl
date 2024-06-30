@@ -121,5 +121,5 @@ inputs = {
   kv_lobechat_openai_api_key = "api/openai/lobechat"
   kv_lobechat_access_key = "lobechat-access-key"
 
-  configure_sso_database = false # Default to flas, change to true once the SSO database is deployed
+  configure_sso_database = true # Default to flas, change to true once the SSO database is deployed
 }
