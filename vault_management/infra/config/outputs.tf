@@ -63,10 +63,10 @@ output "vault_pki_database_sso_issuer_role_path" {
 }
 
 output "vault_database_sso_keycloak_static_role_path" {
-  value = var.configure_sso_database ? module.conditional_output.vault_database_sso_keycloak_static_role_path : null
+  value = var.configure_sso_database ? module.conditional_output[0].vault_database_sso_keycloak_static_role_path : null
   description = "Database Keycloak static role REST path."
 }
 output "vault_database_sso_metrics_static_role_path" {
-  value = var.configure_sso_database ? module.conditional_output.vault_database_sso_metrics_static_role_path : null
+  value = var.configure_sso_database ? module.conditional_output[0].vault_database_sso_metrics_static_role_path : null
   description = "Database Metrics static role REST path."
 }
