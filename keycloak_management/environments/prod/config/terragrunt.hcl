@@ -67,13 +67,13 @@ inputs = {
     "mlagowski@translucentcomputing.com"
   ]
 
-  # Lobe chat Admin users
+  # Lobe chat Admin users - taken from admin_users or ops_users
   lobe_chat_admin_users = [
     "patryk@translucentcomputing.com",
     "robert@translucentcomputing.com"
   ]
 
-  # Lobe chat View only users
+  # Lobe chat View only users - taken from admin_users or ops_users
   lobe_chat_view_users = [
     "mlagowski@translucentcomputing.com"
   ]

@@ -130,12 +130,13 @@ EOT
 
 # Query Keycloak users by email
 data "keycloak_user" "lobe_chat_admin_users" {
+  depends_on = [ keycloak_user.users_admin, keycloak_user.users_ops ]
   for_each = { for email in var.lobe_chat_admin_users : email => email }
   realm_id = keycloak_realm.realm_ops.id
   username = each.value
 }
-
 data "keycloak_user" "lobe_chat_view_users" {
+  depends_on = [ keycloak_user.users_admin, keycloak_user.users_ops ]
   for_each = { for email in var.lobe_chat_view_users : email => email }
   realm_id = keycloak_realm.realm_ops.id
   username = each.value
