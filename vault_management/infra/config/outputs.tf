@@ -70,3 +70,8 @@ output "vault_database_sso_metrics_static_role_path" {
   value = var.configure_sso_database ? module.conditional_output[0].vault_database_sso_metrics_static_role_path : null
   description = "Database Metrics static role REST path."
 }
+
+output "kv_path_google_oauth" {
+  value = var.google_oauth_client_path
+  description = "KV secret engine path for Google Oauth credentials."
+}
