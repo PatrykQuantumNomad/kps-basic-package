@@ -207,12 +207,27 @@ resource "helm_release" "external_secrets" {
 }
 
 # Deploy CRDs for ES
-module "kubectl" {
-  depends_on             = [ helm_release.external_secrets ]
+module "kubectl_apply_crds" {
   source                 = "../../../../../../modules/kubectl_wrapper"
   cluster_name           = data.google_container_cluster.cluster.name
   cluster_ca_certificate = data.google_container_cluster.cluster.master_auth[0].cluster_ca_certificate
   kube_host              = "https://${data.google_container_cluster.cluster.private_cluster_config[0].private_endpoint}"
-  always-apply           = true
+  always-apply            = true
   command                = "kubectl apply -n ${local.namespace} -f crds.yaml"
+}
+
+module "kubectl_update_role" {
+  depends_on             = [module.kubectl_apply_crds]
+  source                 = "../../../../../../modules/kubectl_wrapper"
+  cluster_name           = data.google_container_cluster.cluster.name
+  cluster_ca_certificate = data.google_container_cluster.cluster.master_auth[0].cluster_ca_certificate
+  kube_host              = "https://${data.google_container_cluster.cluster.private_cluster_config[0].private_endpoint}"
+  always-apply            = true
+  command                = <<EOT
+    kubectl get clusterrole external-secrets-controller -o yaml | \
+    sed '/- apiGroups:$/,/verbs:$/ {
+      /verbs:/!b
+      n; s/\( *- update\)/\1\n  - get/
+    }' | kubectl apply -f -
+  EOT
 }
