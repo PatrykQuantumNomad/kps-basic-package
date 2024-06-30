@@ -46,13 +46,13 @@ variable "data_gke_man_bucket_prefix" {
   type        = string
 }
 
-variable "data_gke_man_bucket_prefix" {
-  description = "Folder for the GCS bucket for GKE management"
+variable "data_gke_man_after_bucket" {
+  description = "TF state GCS bucket for GKE management after Vault deployment."
   type        = string
 }
 
-variable "data_gke_man_after_bucket" {
-  description = "TF state GCS bucket for GKE management after Vault deployment."
+variable "data_gke_man_after_bucket_prefix" {
+  description = "Folder for the GCS bucket for GKE management after Vault deployment."
   type        = string
 }
 
