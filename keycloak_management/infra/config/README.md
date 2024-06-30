@@ -49,7 +49,6 @@
 | data\_vault\_config\_bucket | TF state GCS bucket for Vault configuration. | `string` | n/a | yes |
 | data\_vault\_config\_bucket\_prefix | Folder for the GCS bucket for Vault configuration. | `string` | n/a | yes |
 | environment | The deployment environment. | `string` | n/a | yes |
-| google\_vault\_client\_path | KV secret path to Google provider credentials in Vault. | `string` | n/a | yes |
 | group\_ops\_name | Name of Ops group | `string` | n/a | yes |
 | hosted\_domain | Domain that Google will only list accounts for. | `string` | n/a | yes |
 | impersonate\_account | The service account that TF used for Google provider. | `string` | n/a | yes |
