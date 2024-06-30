@@ -152,6 +152,6 @@ inputs = {
 
   prometheus_retention_time = "24h"
 
-  configure_sso_database = false # Default to flas, change to true once the SSO database is deployed
+  configure_sso_database = true # Default to flas, change to true once the SSO database is deployed
   enable_metrics = false  # Default to false, change to true after observability tools are deployed
 }
