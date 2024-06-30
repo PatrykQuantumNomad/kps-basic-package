@@ -118,14 +118,3 @@ policyValidator:
       operator: NotIn
       values:
       - disabled
-podMonitor:
-  enabled: true
-  controller:
-    enabled: true
-    namespaceSelector: |
-      matchNames:
-        - {{ .Release.Namespace }}
-  serviceMirror:
-    enabled: true
-  proxy:
-    enabled: true
