@@ -82,11 +82,6 @@ variable "hosted_domain" {
   description = "Domain that Google will only list accounts for."
 }
 
-variable "google_vault_client_path" {
-  type        = string
-  description = "KV secret path to Google provider credentials in Vault."
-}
-
 variable "admin_users" {
   type        = list(string)
   description = "List of admin usernames"

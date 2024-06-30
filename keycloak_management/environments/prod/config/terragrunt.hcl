@@ -80,7 +80,6 @@ inputs = {
 
   # Google provider
   hosted_domain            = "translucentcomputing.com"
-  google_vault_client_path = "client/google"
 
   # Ops realm
   realm_ops                                         = "ops"
