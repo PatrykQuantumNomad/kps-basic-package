@@ -113,7 +113,7 @@ resource "keycloak_realm_events" "realm_events" {
 
 # Retrieve google credentials
 data "vault_generic_secret" "google" {
-  path = "${data.terraform_remote_state.vault_config.outputs.vault_kv_2_path}/${data.terraform_remote_state.vault_config.outputs.vault_kv_2_path.kv_path_google_oauth}"
+  path = "${data.terraform_remote_state.vault_config.outputs.vault_kv_2_path}/${data.terraform_remote_state.vault_config.outputs.kv_path_google_oauth}"
 }
 
 # create custom flow
