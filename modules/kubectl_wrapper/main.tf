@@ -44,14 +44,14 @@ resource "null_resource" "kubectl" {
 
   triggers = {
     always_apply = var.always-apply ? timestamp() : 0
-    cmd = replace(var.command, "kubectl", "")
+    cmd = replace(var.command, "kubectl", "kubectl --kubeconfig /tmp/kubeconfig_temp")
   }
 
   provisioner "local-exec" {
     interpreter = ["/bin/sh", "-c"]
     command     = <<EOT
     echo "$KUBECONFIG" | base64 -d > /tmp/kubeconfig_temp
-    kubectl --kubeconfig /tmp/kubeconfig_temp ${self.triggers.cmd}
+    ${self.triggers.cmd}
     rm /tmp/kubeconfig_temp
     EOT
     environment = {
