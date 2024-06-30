@@ -29,6 +29,20 @@ locals {
     "linkerd-statefulset" = "statefulset.json"
     "linkerd-top"         = "top.json"
   }
+
+  metrics = <<EOF
+podMonitor:
+  enabled: ${var.enable_metrics}
+  controller:
+    enabled: ${var.enable_metrics}
+    namespaceSelector: |
+      matchNames:
+        - ${local.namespace}
+  serviceMirror:
+    enabled: ${var.enable_metrics}
+  proxy:
+    enabled: ${var.enable_metrics}
+EOF
 }
 
 # Deploy Linkerd CRDs using Helm
@@ -78,7 +92,8 @@ resource "helm_release" "linkerd_control_plane" {
     yamlencode({destinationResources=var.destination_resources}),
     yamlencode({spValidatorResources=var.sp_validator_resources}),
     yamlencode({heartbeatResources=var.heartbeat_resources}),
-    yamlencode({identityResources=var.identity_resources})
+    yamlencode({identityResources=var.identity_resources}),
+    local.metrics
   ]
 
   # Set the number of replicas for the control plane components
@@ -108,29 +123,18 @@ resource "helm_release" "linkerd_control_plane" {
   }
 
   # Set Prometheus configuration for metrics
-  set {
-    name = "podMonitor.labels.${data.terraform_remote_state.prom_stack.outputs.prometheus_selector_key}"
-    value = data.terraform_remote_state.prom_stack.outputs.prometheus_selector_value
-  }
-  set {
-    name = "prometheusUrl"
-    value = data.terraform_remote_state.prom_stack.outputs.prometheus_url
-  }
-}
-
-# Create ConfigMaps for Grafana dashboards
-resource "kubernetes_config_map" "dashboards" {
-  for_each = local.dashboards
-
-  metadata {
-    namespace = local.namespace
-    name      = "${each.key}-dashboards"
-    labels = {
-      (data.terraform_remote_state.prom_stack.outputs.grafana_dashboard_label_key) = data.terraform_remote_state.prom_stack.outputs.grafana_dashboard_label_value
+  dynamic "set" {
+    for_each = var.enable_metrics ? [1] : []
+    content {
+      name  = "podMonitor.labels.${data.terraform_remote_state.prom_stack[0].outputs.prometheus_selector_key}"
+      value = data.terraform_remote_state.prom_stack[0].outputs.prometheus_selector_value
     }
   }
-
-  data = {
-    "${each.key}.json" = file("${path.module}/dashboard/${each.value}")
+  dynamic "set" {
+    for_each = var.enable_metrics ? [1] : []
+    content {
+      name  = "prometheusUrl"
+      value = data.terraform_remote_state.prom_stack[0].outputs.prometheus_url
+    }
   }
 }
