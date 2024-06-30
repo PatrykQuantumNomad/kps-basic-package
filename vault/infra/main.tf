@@ -100,6 +100,7 @@ resource "helm_release" "vault" {
   name             = var.chart_release_name
   version          = var.chart_version
   namespace        = local.namespace
+  recreate_pods    = true # for the updates for the statefulset pods
 
   # helm values
   values = [
