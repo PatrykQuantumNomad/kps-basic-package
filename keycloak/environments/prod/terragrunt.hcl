@@ -81,5 +81,5 @@ inputs = {
   admin_username = "keycloak"
   keycloak_domain = "login.kubert.tekstackapps.com"
 
-  enable_metrics = false  # Default to false, change to true after observability tools are deployed
+  enable_metrics = true  # Default to false, change to true after observability tools are deployed
 }

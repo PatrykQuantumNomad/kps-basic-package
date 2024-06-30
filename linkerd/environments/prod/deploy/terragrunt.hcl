@@ -185,5 +185,5 @@ inputs = {
     ]
   }
 
-  enable_metrics = false  # Default to false, change to true after observability tools are deployed
+  enable_metrics = true  # Default to false, change to true after observability tools are deployed
 }

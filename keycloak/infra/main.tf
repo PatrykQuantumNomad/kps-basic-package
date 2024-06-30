@@ -105,6 +105,7 @@ resource "helm_release" "keycloak" {
   name             = var.chart_release_name
   version          = var.chart_version
   namespace        = local.namespace
+  recreate_pods    = true
 
   values = [
     "${file("values.yaml")}",
