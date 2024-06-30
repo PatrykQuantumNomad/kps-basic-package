@@ -128,7 +128,7 @@ module "vault_job_kv_lobechat_password" {
 }
 
 # Execute a job to create and store Google oauth credentials
-module "vault_job_kv_lobechat_password" {
+module "vault_job_kv_google_oauth" {
   source = "../../../../../../../modules/vault_job"
   name_prefix = "google-auth-cred"
   kube_job_image = var.kube_job_image
