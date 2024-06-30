@@ -279,3 +279,16 @@ variable "configure_sso_database" {
   type        = bool
   default     = false
 }
+
+variable "google_oauth_client_id" {
+  description = "Google Oauth client id"
+  type        = string
+}
+variable "google_oauth_client_secret" {
+  description = "Google Oauth client secret"
+  type        = string
+}
+variable "google_oauth_client_path" {
+  description = "Google Oauth KV path"
+  type        = string
+}

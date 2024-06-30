@@ -29,6 +29,9 @@
 | database\_sso\_role\_name | Vault SSO database role name. | `string` | n/a | yes |
 | database\_sso\_static\_role\_rotation\_period | PostgreSQL keycloak static role rotation period. | `number` | n/a | yes |
 | environment | The deployment environment. | `string` | n/a | yes |
+| google\_oauth\_client\_id | Google Oauth client id | `string` | n/a | yes |
+| google\_oauth\_client\_path | Google Oauth KV path | `string` | n/a | yes |
+| google\_oauth\_client\_secret | Google Oauth client secret | `string` | n/a | yes |
 | impersonate\_account | The service account that TF used for Google provider. | `string` | n/a | yes |
 | kube\_auth\_token\_ttl | Time to live for Kube auth token in seconds. | `number` | n/a | yes |
 | kube\_job\_image | Docker image to use to execute Kube job. | `string` | n/a | yes |
@@ -66,6 +69,7 @@
 | kv\_grafana\_admin\_cred | Name of the Grafana Admin credentials in KV secret engine. |
 | kv\_keycloak\_admin\_cred | Name of the Keycloak Admin credentials in KV secret engine. |
 | kv\_lobechat\_admin\_cred | Name of the Lobe chat access key in KV secret engine. |
+| kv\_path\_google\_oauth | KV secret engine path for Google Oauth credentials. |
 | kv\_path\_lobechat\_openai\_key | KV secret engine path for Lobe chat OpenAi API Key. |
 | kv\_path\_slack\_webhook\_critical | KV secret engine path for Slack webhook CRITICAL. |
 | kv\_path\_slack\_webhook\_info | KV secret engine path for Slack webhook INFO. |

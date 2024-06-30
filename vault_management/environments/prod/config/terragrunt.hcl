@@ -121,5 +121,9 @@ inputs = {
   kv_lobechat_openai_api_key = "api/openai/lobechat"
   kv_lobechat_access_key = "lobechat-access-key"
 
+  google_oauth_client_path = "client/google"
+  google_oauth_client_id = "1058729452937-bnn602otkjd47aom1ej5otc5r7pqg5go.apps.googleusercontent.com"
+  google_oauth_client_secret = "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"
+
   configure_sso_database = true # Default to flas, change to true once the SSO database is deployed
 }
