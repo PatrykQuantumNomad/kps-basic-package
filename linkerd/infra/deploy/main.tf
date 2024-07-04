@@ -138,3 +138,21 @@ resource "helm_release" "linkerd_control_plane" {
     }
   }
 }
+
+module "kubectl_apply_annotation" {
+  source                 = "../../../../../../../modules/kubectl_wrapper"
+  cluster_name           = data.google_container_cluster.cluster.name
+  cluster_ca_certificate = data.google_container_cluster.cluster.master_auth[0].cluster_ca_certificate
+  kube_host              = "https://${data.google_container_cluster.cluster.private_cluster_config[0].private_endpoint}"
+  always-apply            = true
+  command                = "kubectl annotate namespace kube-system linkerd.io/inject=disabled --overwrite"
+}
+
+module "kubectl_apply_label" {
+  source                 = "../../../../../../../modules/kubectl_wrapper"
+  cluster_name           = data.google_container_cluster.cluster.name
+  cluster_ca_certificate = data.google_container_cluster.cluster.master_auth[0].cluster_ca_certificate
+  kube_host              = "https://${data.google_container_cluster.cluster.private_cluster_config[0].private_endpoint}"
+  always-apply            = true
+  command                = "kubectl label namespace kube-system config.linkerd.io/admission-webhooks=disabled --overwrite"
+}

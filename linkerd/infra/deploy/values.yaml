@@ -95,12 +95,13 @@ proxyInjector:
       operator: NotIn
       values:
       - kube-system
-      - cert-manager
   objectSelector:
     matchExpressions:
     - key: linkerd.io/control-plane-component
       operator: DoesNotExist
     - key: linkerd.io/cni-resource
+      operator: DoesNotExist
+    - key: cert-manager-exclude
       operator: DoesNotExist
 profileValidator:
   externalSecret: true
