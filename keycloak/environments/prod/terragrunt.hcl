@@ -83,5 +83,5 @@ inputs = {
 
   enable_metrics = true  # Default to false, change to true after observability tools are deployed
 
-  keycloaK_theme_image = "northamerica-northeast2-docker.pkg.dev/tcinc-dev/tc-tekstack-kps-na-ne2-docker-images/keycloaK-theme:51a6b64"
+  keycloak_theme_image = "northamerica-northeast2-docker.pkg.dev/tcinc-dev/tc-tekstack-kps-na-ne2-docker-images/keycloaK-theme:5f29e8d"
 }
