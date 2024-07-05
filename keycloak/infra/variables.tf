@@ -132,3 +132,8 @@ variable "enable_metrics" {
   type        = bool
   default     = false
 }
+
+variable "keycloak_theme_image" {
+  description = "Docker image for kubert keycloak theme."
+  type        = string
+}
