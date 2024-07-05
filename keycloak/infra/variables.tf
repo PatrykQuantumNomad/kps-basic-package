@@ -133,7 +133,7 @@ variable "enable_metrics" {
   default     = false
 }
 
-variable "keycloaK_theme_image" {
+variable "keycloak_theme_image" {
   description = "Docker image for kubert keycloak theme."
   type        = string
 }
