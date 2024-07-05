@@ -53,22 +53,22 @@ inputs = {
 
   resources = {
     requests = {
-      cpu    = "60m"
+      cpu    = "65m"
       memory = "128Mi"
     }
     limits = {
-      cpu    = "60m"
+      cpu    = "65m"
       memory = "128Mi"
     }
   }
 
   webhook_resources = {
     requests = {
-      cpu    = "50m"
+      cpu    = "55m"
       memory = "128Mi"
     }
     limits = {
-      cpu    = "50m"
+      cpu    = "55m"
       memory = "128Mi"
     }
   }
