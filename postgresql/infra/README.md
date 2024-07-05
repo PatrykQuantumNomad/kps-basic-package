@@ -11,6 +11,8 @@
 | cluster\_name | Cluster name. | `string` | n/a | yes |
 | data\_external\_secret\_management\_bucket | TF state GCS bucket for External Secret management. | `string` | n/a | yes |
 | data\_external\_secret\_management\_bucket\_prefix | Folder for the GCS bucket for External Secret management. | `string` | n/a | yes |
+| data\_gke\_man\_after\_bucket | TF state GCS bucket for GKE management after Vault deployment. | `string` | n/a | yes |
+| data\_gke\_man\_after\_bucket\_prefix | Folder for the GCS bucket for GKE management after Vault deployment. | `string` | n/a | yes |
 | data\_gke\_man\_bucket | TF state GCS bucket for GKE management | `string` | n/a | yes |
 | data\_gke\_man\_bucket\_prefix | Folder for the GCS bucket for GKE management | `string` | n/a | yes |
 | data\_vault\_bucket | TF state GCS bucket for Vault deployment. | `string` | n/a | yes |

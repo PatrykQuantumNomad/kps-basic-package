@@ -13,7 +13,7 @@
 
 locals {
   # Fetch namespace for SSO from Terraform remote state
-  namespace_sso = data.terraform_remote_state.gke_man.outputs.kubert_sso_namespace
+  namespace_sso = data.terraform_remote_state.gke_man_after.outputs.kubert_sso_namespace
 }
 
 # Create the root PKI backend on Vault for issuing root certificates

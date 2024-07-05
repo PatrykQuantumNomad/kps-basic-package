@@ -28,6 +28,15 @@ data "terraform_remote_state" "gke_man" {
   }
 }
 
+# Retrieve GKE Management deployed after Vault from TF state
+data "terraform_remote_state" "gke_man_after" {
+  backend = "gcs"
+  config = {
+    bucket = var.data_gke_man_after_bucket
+    prefix = var.data_gke_man_after_bucket_prefix
+  }
+}
+
 # Retrieve Vault from TF state
 data "terraform_remote_state" "vault" {
   backend = "gcs"
@@ -39,6 +48,7 @@ data "terraform_remote_state" "vault" {
 
 # Retrieve PostgreSQL from TF state
 data "terraform_remote_state" "postgresql" {
+  count   = var.configure_sso_database ? 1 : 0
   backend = "gcs"
   config = {
     bucket = var.data_postgresql_bucket

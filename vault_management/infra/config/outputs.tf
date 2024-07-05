@@ -19,26 +19,6 @@ output "vault_kv_2_path" {
   description = "Vault Key/Value 2 path."
 }
 
-output "vault_pki_database_sso_issuer_role_path" {
-  value = "${vault_mount.pki_intermediate_databases.path}/issuer/${vault_pki_secret_backend_issuer.intermediate_database.issuer_ref}/issue/${vault_pki_secret_backend_role.intermediate_database_sso_role.name}"
-  description = "PKI database SSO intermediate certificate issuer role REST path."
-}
-
-output "pki_database_sso_service_name" {
-  value = var.pki_database_sso_service_name
-  description = "Database SSO service name"
-}
-
-output "vault_database_sso_keycloak_static_role_path" {
-  value = "${vault_mount.database.path}/static-creds/${vault_database_secret_backend_static_role.postgresql_sso_keycloak.name}"
-  description = "Database Keycloak static role REST path."
-}
-
-output "vault_database_sso_metrics_static_role_path" {
-  value = "${vault_mount.database.path}/static-creds/${vault_database_secret_backend_static_role.postgresql_sso_metrics.name}"
-  description = "Database Metrics static role REST path."
-}
-
 output "kv_keycloak_admin_cred" {
   value = local.kv_keycloak_admin_name
   description = "Name of the Keycloak Admin credentials in KV secret engine."
@@ -62,12 +42,36 @@ output "kv_path_slack_webhook_critical" {
   description = "KV secret engine path for Slack webhook CRITICAL."
 }
 
-output "kv_path_lobchat_openai_key" {
-  value = var.kv_lobchat_openai_api_key
-  description = "KV secret engine path for Lobchat OpenAi API Key."
+output "kv_path_lobechat_openai_key" {
+  value = var.kv_lobechat_openai_api_key
+  description = "KV secret engine path for Lobe chat OpenAi API Key."
 }
 
-output "kv_lobchat_admin_cred" {
-  value = var.kv_lobchat_access_key
-  description = "Name of the Lobchat access key in KV secret engine."
+output "kv_lobechat_admin_cred" {
+  value = var.kv_lobechat_access_key
+  description = "Name of the Lobe chat access key in KV secret engine."
+}
+
+output "pki_database_sso_service_name" {
+  value = var.pki_database_sso_service_name
+  description = "Database SSO service name"
+}
+
+output "vault_pki_database_sso_issuer_role_path" {
+  value = "${vault_mount.pki_intermediate_databases.path}/issuer/${vault_pki_secret_backend_issuer.intermediate_database.issuer_ref}/issue/${vault_pki_secret_backend_role.intermediate_database_sso_role.name}"
+  description = "PKI database SSO intermediate certificate issuer role REST path."
+}
+
+output "vault_database_sso_keycloak_static_role_path" {
+  value = var.configure_sso_database ? module.conditional_output[0].vault_database_sso_keycloak_static_role_path : null
+  description = "Database Keycloak static role REST path."
+}
+output "vault_database_sso_metrics_static_role_path" {
+  value = var.configure_sso_database ? module.conditional_output[0].vault_database_sso_metrics_static_role_path : null
+  description = "Database Metrics static role REST path."
+}
+
+output "kv_path_google_oauth" {
+  value = var.google_oauth_client_path
+  description = "KV secret engine path for Google Oauth credentials."
 }

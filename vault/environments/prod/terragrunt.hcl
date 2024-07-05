@@ -42,7 +42,7 @@ inputs = {
 
   # TF state for GKE management
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
-  data_gke_man_bucket_prefix = "gke/management/${local.environment}"
+  data_gke_man_bucket_prefix = "gke/management/${local.environment}/initial"
 
   # VPC TF state config
   data_vpc_bucket        = "tc-tekstack-kps-terraform-state-bucket"
@@ -151,4 +151,7 @@ inputs = {
   database_sso_volume_mount_path = "/vault/database_sso"
 
   prometheus_retention_time = "24h"
+
+  configure_sso_database = true # Default to flas, change to true once the SSO database is deployed
+  enable_metrics = true  # Default to false, change to true after observability tools are deployed
 }

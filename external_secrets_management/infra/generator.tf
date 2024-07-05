@@ -68,6 +68,7 @@ resource "kubernetes_manifest" "vault_pki_generator" {
 # and rotated by Vault according to its configuration. This setup leverages the static secret
 # mechanism in Vault, providing stable credentials with automatic rotation.
 resource "kubernetes_manifest" "vault_database_sso_static_role_generator" {
+  count   = var.configure_sso_database ? 1 : 0
   manifest = {
     "apiVersion" = "generators.external-secrets.io/v1alpha1"
     "kind" = "VaultDynamicSecret"
@@ -107,6 +108,7 @@ resource "kubernetes_manifest" "vault_database_sso_static_role_generator" {
 }
 
 resource "kubernetes_manifest" "vault_database_sso_static_role_generator_metrics" {
+  count   = var.configure_sso_database ? 1 : 0
   manifest = {
     "apiVersion" = "generators.external-secrets.io/v1alpha1"
     "kind" = "VaultDynamicSecret"

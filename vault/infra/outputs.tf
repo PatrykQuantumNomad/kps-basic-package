@@ -65,6 +65,6 @@ output "vault_internal_ingress_url" {
 }
 
 output "vault_mount_path_database_sso_secret" {
-  value = var.database_sso_volume_mount_path
-  description = "Mount path for the database sso secret."
+  value       = var.configure_sso_database ? module.conditional_output[0].vault_mount_path_database_sso_secret : null
+  description = "Mount path for the database SSO secret."
 }

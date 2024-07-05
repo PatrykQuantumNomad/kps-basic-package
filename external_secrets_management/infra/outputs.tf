@@ -64,7 +64,7 @@ output "headlamp_secret_name" {
   description = "Headlamp KC client secret name."
 }
 
-output "lobchat_secret_name" {
-  value = var.vault_lobchat_secret_name
-  description = "Lobchat credentials secret name."
+output "lobechat_secret_name" {
+  value = var.vault_lobechat_secret_name
+  description = "Lobe chat credentials secret name."
 }

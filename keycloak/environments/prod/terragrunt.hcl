@@ -42,7 +42,11 @@ inputs = {
 
   # TF state for GKE management
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
-  data_gke_man_bucket_prefix = "gke/management/${local.environment}"
+  data_gke_man_bucket_prefix = "gke/management/${local.environment}/initial"
+
+  # TF state for GKE management after Vault deployment
+  data_gke_man_after_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_gke_man_after_bucket_prefix = "gke/management/${local.environment}/after_security"
 
   # TF state for external secrets management
   data_es_man_bucket = "tc-tekstack-kps-terraform-state-bucket"
@@ -76,6 +80,8 @@ inputs = {
 
   admin_username = "keycloak"
   keycloak_domain = "login.kubert.tekstackapps.com"
+
+  enable_metrics = true  # Default to false, change to true after observability tools are deployed
 
   keycloaK_theme_image = "northamerica-northeast2-docker.pkg.dev/tcinc-dev/tc-tekstack-kps-na-ne2-docker-images/keycloaK-theme:51a6b64"
 }

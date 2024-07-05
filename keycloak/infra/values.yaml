@@ -60,18 +60,12 @@ service:
       timeoutSeconds: 300
 networkPolicy:
   enabled: false
-replicaCount: 2
+replicaCount: 1
 pdb:
   create: true
   minAvailable: 1
 autoscaling:
   enabled: false
-metrics:
-  enabled: true
-  serviceMonitor:
-    enabled: true
-  prometheusRule:
-    enabled: true
 keycloakConfigCli:
   enabled: false
 postgresql:

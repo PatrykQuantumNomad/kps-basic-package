@@ -218,3 +218,9 @@ variable "cp_replicas" {
   description = "Replicas of the control plane pods."
   type        = number
 }
+
+variable "enable_metrics" {
+  description = "Flag to metrics resource creation"
+  type        = bool
+  default     = false
+}

@@ -27,6 +27,15 @@ data "terraform_remote_state" "gke_man" {
   }
 }
 
+# Retrieve GKE Management deployed after Vault from TF state
+data "terraform_remote_state" "gke_man_after" {
+  backend = "gcs"
+  config = {
+    bucket = var.data_gke_man_after_bucket
+    prefix = var.data_gke_man_after_bucket_prefix
+  }
+}
+
 # Retrieve external secrets management from TF state
 data "terraform_remote_state" "es_man" {
   backend = "gcs"
@@ -51,14 +60,5 @@ data "terraform_remote_state" "certs" {
   config = {
     bucket = var.data_certs_bucket
     prefix = var.data_certs_bucket_prefix
-  }
-}
-
-# Retrieve Prom stack from TF state
-data "terraform_remote_state" "prom_stack" {
-  backend = "gcs"
-  config = {
-    bucket = var.data_prom_stack_bucket
-    prefix = var.data_prom_stack_bucket_prefix
   }
 }

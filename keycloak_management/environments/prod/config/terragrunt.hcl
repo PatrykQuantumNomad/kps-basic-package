@@ -42,7 +42,7 @@ inputs = {
 
   # TF state for GKE management
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
-  data_gke_man_bucket_prefix = "gke/management/${local.environment}"
+  data_gke_man_bucket_prefix = "gke/management/${local.environment}/initial"
 
   # Vault TF state config
   data_vault_bucket          = "tc-tekstack-kps-terraform-state-bucket"
@@ -63,12 +63,23 @@ inputs = {
 
   # Ops users
   ops_users = [
+    "robert@translucentcomputing.com",
+    "mlagowski@translucentcomputing.com"
+  ]
+
+  # Lobe chat Admin users - taken from admin_users or ops_users
+  lobe_chat_admin_users = [
+    "patryk@translucentcomputing.com",
     "robert@translucentcomputing.com"
+  ]
+
+  # Lobe chat View only users - taken from admin_users or ops_users
+  lobe_chat_view_users = [
+    "mlagowski@translucentcomputing.com"
   ]
 
   # Google provider
   hosted_domain            = "translucentcomputing.com"
-  google_vault_client_path = "client/google"
 
   # Ops realm
   realm_ops                                         = "ops"
@@ -120,8 +131,22 @@ inputs = {
   client_lc_client_id         = "lobechat"
   client_lc_name              = "Lobechat Login"
   client_lc_description       = "Login config for Lobechat for for Kubert cluster."
-  client_lc_redirect_urls     = ["https://lobchat.kubert.tekstackapps.com/api/auth/callback/kecloak","https://lobchat.kubert.tekstackapps.com/api/auth/*"]
+  client_lc_redirect_urls     = ["https://ai.kubert.tekstackapps.com/api/auth/callback/keycloak", "http://localhost:3010/api/auth/callback/keycloak"]
   client_lc_vault_client_path = "client/keycloak/lobechat"
+
+  lobe_chat_roles = {
+    kubert_assistant_opencost      = "kubert-assistant-opencost"
+    kubert_assistant_popeye        = "kubert-assistant-popeye"
+    kubert_assistant_helm_view     = "kubert-assistant-helm-view"
+    kubert_assistant_kubectl_view  = "kubert-assistant-kubectl-view"
+    kubert_assistant_helm_admin    = "kubert-assistant-helm-admin"
+    kubert_assistant_kubectl_admin = "kubert-assistant-kubectl-admin"
+    kubert_assistant_admin         = "kubert-assistant-admin"
+    kubert_assistant_view          = "kubert_assistant_view"
+  }
+
+  lobe_chat_view_user_password = "MYOqM6y0uv3c"
+  lobe_chat_admin_user_password = "RCiw6S6P5777"
 
   # OpenCost Client
   client_oc_client_id         = "opencost"

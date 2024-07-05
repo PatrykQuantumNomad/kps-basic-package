@@ -40,6 +40,9 @@
         "alermanager",
         "Alertmanager",
         "alertmanger",
+        "lobechat",
+        "openai",
+        "opencost",
         "quantile",
         "workqueue"
     ]

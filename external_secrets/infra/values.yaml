@@ -21,6 +21,13 @@ controllerClass: ""
 extendedMetricLabels: false
 scopedNamespace: ""
 scopedRBAC: false
+serviceAccount:
+  create: true
+  automount: true
+rbac:
+  create: true
+  servicebindings:
+    create: true
 processClusterExternalSecret: true
 processClusterStore: true
 processPushSecret: true
@@ -36,8 +43,6 @@ securityContext:
   runAsUser: 1000
   seccompProfile:
     type: RuntimeDefault
-serviceMonitor:
-  enabled: true
 webhook:
   create: true
   image:

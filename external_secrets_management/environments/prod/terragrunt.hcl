@@ -42,7 +42,11 @@ inputs = {
 
   # TF state for GKE management
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
-  data_gke_man_bucket_prefix = "gke/management/${local.environment}"
+  data_gke_man_bucket_prefix = "gke/management/${local.environment}/initial"
+
+  # TF state for GKE management after Vault deployment
+  data_gke_man_after_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_gke_man_after_bucket_prefix = "gke/management/${local.environment}/after_security"
 
   # Vault TF state config
   data_vault_bucket        = "tc-tekstack-kps-terraform-state-bucket"
@@ -78,9 +82,12 @@ inputs = {
   alertmanager_secret_name = "alertmanager-oauth"
   headlamp_secret_name = "headlamp-kc-client"
 
-  vault_lobchat_secret_name = "lobchat-credentials"
+  vault_lobechat_secret_name = "lobechat-credentials"
 
   serpapi_api_key = "36b1dacee6c8d0d6423d1d457682d55365b9f018"
 
   opencost_secret_name = "opencost-oauth"
+
+  configure_sso_database = true # Default to flas, change to true once the SSO database is deployed
+  configure_keycloak = true # Default to false, change to true after keycloak database is deployed
 }

@@ -42,7 +42,7 @@ inputs = {
 
   # TF state for GKE management
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
-  data_gke_man_bucket_prefix = "gke/management/${local.environment}"
+  data_gke_man_bucket_prefix = "gke/management/${local.environment}/initial"
 
   # Prom stack TF state config
   data_prom_stack_bucket          = "tc-tekstack-kps-terraform-state-bucket"
@@ -61,4 +61,6 @@ inputs = {
       memory = "512Mi"
     }
   }
+
+  enable_metrics = true  # Default to false, change to true after observability tools are deployed
 }

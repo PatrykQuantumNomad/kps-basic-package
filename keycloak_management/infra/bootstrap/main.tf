@@ -9,7 +9,7 @@ module "kc_job_create_tf_client" {
   source = "../../../../../../../modules/vault_job"
   name_prefix = "kc-create-tf-client"
   kube_job_image = var.kube_job_image
-  namespace = data.terraform_remote_state.gke_man.outputs.kubert_sso_namespace
+  namespace = data.terraform_remote_state.gke_man_after.outputs.kubert_sso_namespace
   vault_url = data.terraform_remote_state.vault.outputs.vault_url
   vault_kubernetes_auth_role = data.terraform_remote_state.vault_config.outputs.generic_kubernetes_vault_auth_role_name
   vault_tls_secret_name = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name

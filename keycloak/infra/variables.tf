@@ -41,6 +41,16 @@ variable "data_gke_man_bucket_prefix" {
   type        = string
 }
 
+variable "data_gke_man_after_bucket" {
+  description = "TF state GCS bucket for GKE management after Vault deployment."
+  type        = string
+}
+
+variable "data_gke_man_after_bucket_prefix" {
+  description = "Folder for the GCS bucket for GKE management after Vault deployment."
+  type        = string
+}
+
 variable "data_es_man_bucket" {
   description = "TF state GCS bucket for external secrets management"
   type        = string
@@ -115,6 +125,12 @@ variable "admin_username" {
 variable "keycloak_domain" {
   type        = string
   description = "Keycloak Ingress domain."
+}
+
+variable "enable_metrics" {
+  description = "Flag to metrics resource creation"
+  type        = bool
+  default     = false
 }
 
 variable "keycloaK_theme_image" {

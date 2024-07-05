@@ -7,7 +7,7 @@
 locals {
   namespace = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
   sa_secret_name = "kms-sa"
-  sa_secert_key_name = "credentials.json"
+  sa_secret_key_name = "credentials.json"
 
   vault_key_ring_id = data.terraform_remote_state.kms.outputs.key_ids["tc-tekstack-na-ne2-gke-vault-key"]
   split_id = split("/", local.vault_key_ring_id)
@@ -22,90 +22,26 @@ locals {
   vault_init_script_config_name = "vault-init-script-config"
   vault_init_script_file = "vault-init-script.sh"
 
-  values_config = <<EOF
-server:
-  ha:
-    raft:
-      config: |
-          ui = true
-
-          listener "tcp" {
-            tls_disable = 0
-            address = "[::]:8200"
-            cluster_address = "[::]:8201"
-
-            tls_cert_file      = "${local.vault_cert_path}/tls.crt"
-            tls_key_file       = "${local.vault_cert_path}/tls.key"
-
-            tls_require_and_verify_client_cert = "true"
-            tls_client_ca_file = "${local.vault_cert_path}/ca.crt"
-          }
-
-          telemetry {
-            prometheus_retention_time = "${var.prometheus_retention_time}"
-            disable_hostname          = true
-          }
-
-          storage "raft" {
-            path = "${var.vault_data_mount_path}"
-            retry_join {
-              auto_join = "provider=k8s label_selector=\"app.kubernetes.io/name=${var.fullname_override},component=server\" namespace=\"${local.namespace}\""
-              auto_join_port = 8200
-              leader_tls_servername = "${var.fullname_override}"
-              auto_join_scheme = "https"
-              leader_ca_cert_file = "${local.vault_cert_path}/ca.crt"
-              leader_client_cert_file = "${local.vault_cert_path}/tls.crt"
-              leader_client_key_file = "${local.vault_cert_path}/tls.key"
-            }
-          }
-
-          service_registration "kubernetes" {}
-
-          seal "gcpckms" {
-              credentials = "/vault/kms/${local.sa_secert_key_name}"
-              project     = "${local.key_project}"
-              region      = "${local.key_region}"
-              key_ring    = "${local.keyring}"
-              crypto_key  = "${local.key_name}"
-          }
-  volumes:
-    - name: "certs"
-      secret:
-        secretName: "${var.vault_server_cert_secret_name}"
-    - name: "kms"
-      secret:
-        secretName: "${local.sa_secret_name}"
-    - name: "scripts"
-      configMap:
-        name: "${local.vault_init_script_config_name}"
-        defaultMode: 0777
-    - name: "database-sso"
-      secret:
-        secretName: "${data.terraform_remote_state.es_man.outputs.database_sso_tls_secret_name}"
-  volumeMounts:
-    - name: "certs"
-      readOnly: true
-      mountPath: "${local.vault_cert_path}/"
-    - name: "kms"
-      readOnly: true
-      mountPath: "/vault/kms"
-    - name: "scripts"
-      mountPath: "/vault/scripts"
-    - name: "database-sso"
-      readOnly: true
-      mountPath: "${var.database_sso_volume_mount_path}"
-  extraEnvironmentVars:
-    VAULT_CACERT: "${local.vault_cert_path}/ca.crt"
-    VAULT_CLIENT_CERT: "${local.vault_cert_path}/tls.crt"
-    VAULT_CLIENT_KEY: "${local.vault_cert_path}/tls.key"
-    GOOGLE_APPLICATION_CREDENTIALS: "/vault/kms/${local.sa_secert_key_name}"
-    GOOGLE_REGION: "${local.key_region}"
-    GOOGLE_PROJECT: "${local.key_project}"
-  postStart:
-    - /bin/sh
-    - -c
-    - /vault/scripts/${local.vault_init_script_file}
-EOF
+  values_config = templatefile("${path.module}/vault_config.tpl", {
+    enable_metrics = var.enable_metrics
+    configure_sso_database = var.configure_sso_database
+    prometheus_retention_time = var.prometheus_retention_time
+    vault_data_mount_path = var.vault_data_mount_path
+    fullname_override = var.fullname_override
+    namespace = local.namespace
+    vault_cert_path = local.vault_cert_path
+    sa_secret_key_name = local.sa_secret_key_name
+    key_project = local.key_project
+    key_region = local.key_region
+    keyring = local.keyring
+    key_name = local.key_name
+    vault_server_cert_secret_name = var.vault_server_cert_secret_name
+    sa_secret_name = local.sa_secret_name
+    vault_init_script_config_name = local.vault_init_script_config_name
+    database_sso_tls_secret_name = var.configure_sso_database ? try(data.terraform_remote_state.es_man[0].outputs.database_sso_tls_secret_name, null) : ""
+    database_sso_volume_mount_path = var.database_sso_volume_mount_path
+    vault_init_script_file = local.vault_init_script_file
+  })
 }
 
 # Create service account for KMS access
@@ -135,7 +71,7 @@ resource "kubernetes_secret" "sa" {
     namespace = local.namespace
   }
   data = {
-    "${local.sa_secert_key_name}" = base64decode(module.sa.key.private_key)
+    "${local.sa_secret_key_name}" = base64decode(module.sa.key.private_key)
   }
 }
 
@@ -164,6 +100,7 @@ resource "helm_release" "vault" {
   name             = var.chart_release_name
   version          = var.chart_version
   namespace        = local.namespace
+  recreate_pods    = true # for the updates for the statefulset pods
 
   # helm values
   values = [
@@ -240,16 +177,10 @@ module "kubectl" {
   command                = "kubectl patch svc ${data.kubernetes_service.active_service.metadata[0].name} -n ${local.namespace} --type=merge -p '{\"spec\": {\"type\": \"LoadBalancer\", \"loadBalancerIP\": \"${data.terraform_remote_state.vpc.outputs.gke_internal_ingress_ip.address}\"}, \"metadata\": {\"annotations\": {\"networking.gke.io/load-balancer-type\": \"Internal\"}}}'"
 }
 
-# Deploy grafana dashboard
-resource "kubernetes_config_map" "dashboards" {
-  metadata {
-    namespace = local.namespace
-    name = "vault-dashboards"
-    labels = {
-      "${data.terraform_remote_state.prom_stack.outputs.grafana_dashboard_label_key}" = "${data.terraform_remote_state.prom_stack.outputs.grafana_dashboard_label_value}"
-    }
-  }
-  data = {
-    "vault.json" = file("${path.module}/dashboard/main.json")
-  }
+
+module "conditional_output" {
+  source                          = "./modules/conditional_output"
+  database_sso_volume_mount_path = var.database_sso_volume_mount_path
+
+  count = var.configure_sso_database ? 1 : 0
 }

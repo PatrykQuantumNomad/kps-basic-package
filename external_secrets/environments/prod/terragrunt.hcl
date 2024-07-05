@@ -42,22 +42,22 @@ inputs = {
 
   # TF state for GKE management
   data_gke_man_bucket        = "tc-tekstack-kps-terraform-state-bucket"
-  data_gke_man_bucket_prefix = "gke/management/${local.environment}"
+  data_gke_man_bucket_prefix = "gke/management/${local.environment}/initial"
 
   # Prom stack TF state config
   data_prom_stack_bucket          = "tc-tekstack-kps-terraform-state-bucket"
   data_prom_stack_bucket_prefix = "gke/observability/prometheus-stack/${local.environment}"
 
-  chart_version = "0.9.18"
+  chart_version = "0.9.19"
   chart_release_name = "external-secrets"
 
   resources = {
     requests = {
-      cpu    = "50m"
+      cpu    = "60m"
       memory = "128Mi"
     }
     limits = {
-      cpu    = "50m"
+      cpu    = "60m"
       memory = "128Mi"
     }
   }
@@ -86,6 +86,8 @@ inputs = {
   cert_duration = "8760h0m0s" # 365 days
   cert_renew    = "70080m0s"  # 293 days
 
-  replica_count         = 2
-  replica_count_webhook = 2
+  replica_count         = 1
+  replica_count_webhook = 1
+
+  enable_metrics = true  # Default to false, change to true after observability tools are deployed
 }

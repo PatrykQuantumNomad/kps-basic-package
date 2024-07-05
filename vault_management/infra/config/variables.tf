@@ -46,6 +46,17 @@ variable "data_gke_man_bucket_prefix" {
   type        = string
 }
 
+variable "data_gke_man_after_bucket" {
+  description = "TF state GCS bucket for GKE management after Vault deployment."
+  type        = string
+}
+
+variable "data_gke_man_after_bucket_prefix" {
+  description = "Folder for the GCS bucket for GKE management after Vault deployment."
+  type        = string
+}
+
+
 variable "data_vault_bucket" {
   description = "TF state GCS bucket for Vault deployment."
   type        = string
@@ -248,17 +259,36 @@ variable "kv_slack_api_critical" {
   type        = string
 }
 
-variable "lobchat_openai_api_key" {
-  description = "OpenAI API Key for Lobchat"
+variable "lobechat_openai_api_key" {
+  description = "OpenAI API Key for Lobe chat"
   type        = string
 }
 
-variable "kv_lobchat_openai_api_key" {
-  description = "KV path for OpenAI Lobchat API Key"
+variable "kv_lobechat_openai_api_key" {
+  description = "KV path for OpenAI Lobe chat API Key"
   type        = string
 }
 
-variable "kv_lobchat_access_key" {
-  description = "KV path for Lobchat access key"
+variable "kv_lobechat_access_key" {
+  description = "KV path for Lobe chat access key"
+  type        = string
+}
+
+variable "configure_sso_database" {
+  description = "Flag to control the SSO database configuration."
+  type        = bool
+  default     = false
+}
+
+variable "google_oauth_client_id" {
+  description = "Google Oauth client id"
+  type        = string
+}
+variable "google_oauth_client_secret" {
+  description = "Google Oauth client secret"
+  type        = string
+}
+variable "google_oauth_client_path" {
+  description = "Google Oauth KV path"
   type        = string
 }

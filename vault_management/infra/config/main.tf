@@ -8,6 +8,24 @@ locals {
   namespace = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
   password_policy = data.terraform_remote_state.vault_bootstrap.outputs.password_policy
   vault_tls_secret_name  = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
+
+  generic_pod_policy = templatefile("${path.module}/generic_pod_policy.tpl", {
+    configure_sso_database = var.configure_sso_database
+    vault_mount = {
+      kv_v2 = {
+        path = vault_mount.kv_v2.path
+      }
+      pki = {
+        path = vault_mount.pki.path
+      }
+      pki_intermediate_databases = {
+        path = vault_mount.pki_intermediate_databases.path
+      }
+      database = {
+        path = var.configure_sso_database ? vault_mount.database[0].path : ""
+      }
+    }
+  })
 }
 
 # Configure Vault provider
@@ -65,44 +83,7 @@ resource "vault_kubernetes_auth_backend_config" "backend_config" {
 # Create pod policy to be used by kube auth
 resource "vault_policy" "generic_pod_policy" {
   name   = "generic_kuberntes_pod_policy"
-  policy = <<EOT
-# Allow access to KV
-path "${vault_mount.kv_v2.path}/*" {
-  capabilities = ["read", "create", "update"]
-}
-# Access to metrics endpoint
-path "sys/metrics" {
-  capabilities = ["read"]
-}
-# Access to Root PKI issuer
-path "${vault_mount.pki.path}/*" {
-  capabilities = ["read","list"]
-}
-# Access to Intermediate PKI issuer
-path "${vault_mount.pki_intermediate_databases.path}/*" {
-  capabilities = ["read","update","create","list"]
-}
-# Rotate DB root password
-path "${vault_mount.database.path}/rotate-root/*" {
-  capabilities = ["read", "update"]
-}
-# Get static database role
-path "${vault_mount.database.path}/static-creds/*" {
-  capabilities = ["read", "update"]
-}
-# Read password policy
-path "sys/policies/password/*" {
-  capabilities = ["read"]
-}
-# Access to metrics endpoint
-path "sys/metrics" {
-  capabilities = ["read", "list"]
-}
-# Access to mount endpoint
-path "sys/mounts" {
-  capabilities = ["read", "list"]
-}
-EOT
+  policy = local.generic_pod_policy
 }
 
 # Create kubernetes Auth backend role
@@ -113,4 +94,12 @@ resource "vault_kubernetes_auth_backend_role" "kube_role_config" {
   bound_service_account_namespaces = ["*"]
   token_ttl                        = var.kube_auth_token_ttl
   token_policies                   = ["${vault_policy.generic_pod_policy.name}"]
+}
+
+module "conditional_output" {
+  source                          = "./modules/conditional_output"
+
+  vault_database_sso_keycloak_static_role_path_rest = "${vault_mount.database[0].path}/static-creds/${vault_database_secret_backend_static_role.postgresql_sso_keycloak[0].name}"
+  vault_database_sso_metrics_static_role_path_rest = "${vault_mount.database[0].path}/static-creds/${vault_database_secret_backend_static_role.postgresql_sso_metrics[0].name}"
+  count = var.configure_sso_database ? 1 : 0
 }

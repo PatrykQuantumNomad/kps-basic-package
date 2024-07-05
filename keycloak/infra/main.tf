@@ -5,7 +5,7 @@
  */
 
 locals {
-  namespace = data.terraform_remote_state.gke_man.outputs.kubert_sso_namespace
+  namespace = data.terraform_remote_state.gke_man_after.outputs.kubert_sso_namespace
 
   ingress = <<EOF
 ingress:
@@ -105,6 +105,15 @@ commonAnnotations:
   secret.reloader.stakater.com/reload: "${data.terraform_remote_state.es_man.outputs.database_sso_tls_secret_name},${data.terraform_remote_state.es_man.outputs.keycloak_database_secret_name},${data.terraform_remote_state.es_man.outputs.keycloak_admin_secret_name}"
 EOF
 
+  metrics = <<EOF
+metrics:
+  enabled: ${var.enable_metrics}
+  serviceMonitor:
+    enabled: ${var.enable_metrics}
+  prometheusRule:
+    enabled: ${var.enable_metrics}
+EOF
+
 
 }
 
@@ -116,6 +125,7 @@ resource "helm_release" "keycloak" {
   name             = var.chart_release_name
   version          = var.chart_version
   namespace        = local.namespace
+  recreate_pods    = true
 
   values = [
     "${file("values.yaml")}",
@@ -124,7 +134,8 @@ resource "helm_release" "keycloak" {
     yamlencode(local.topologySpreadConstraints),
     local.extra_vars,
     local.reloader,
-    local.rules
+    local.metrics,
+    var.enable_metrics ? local.rules: "",
   ]
 
   # Database config
@@ -168,26 +179,18 @@ resource "helm_release" "keycloak" {
   }
 
   # Metrics
-  set {
-    name = "metrics.serviceMonitor.labels.${data.terraform_remote_state.prom_stack.outputs.prometheus_selector_key}"
-    value = data.terraform_remote_state.prom_stack.outputs.prometheus_selector_value
-  }
-  set {
-    name = "metrics.prometheusRule.labels.${data.terraform_remote_state.prom_stack.outputs.prometheus_selector_key}"
-    value = data.terraform_remote_state.prom_stack.outputs.prometheus_selector_value
-  }
-}
-
-
-resource "kubernetes_config_map" "dashboards" {
-  metadata {
-    namespace = local.namespace
-    name = "keycloak-dashboards"
-    labels = {
-      "${data.terraform_remote_state.prom_stack.outputs.grafana_dashboard_label_key}" = "${data.terraform_remote_state.prom_stack.outputs.grafana_dashboard_label_value}"
+  dynamic "set" {
+    for_each = var.enable_metrics ? [1] : []
+    content {
+      name  = "metrics.serviceMonitor.labels.${data.terraform_remote_state.prom_stack[0].outputs.prometheus_selector_key}"
+      value = data.terraform_remote_state.prom_stack[0].outputs.prometheus_selector_value
     }
   }
-  data = {
-    "keycloak.json" = file("${path.module}/dashboard/main.json")
+  dynamic "set" {
+    for_each = var.enable_metrics ? [1] : []
+    content {
+      name  = "metrics.prometheusRule.labels.${data.terraform_remote_state.prom_stack[0].outputs.prometheus_selector_key}"
+      value = data.terraform_remote_state.prom_stack[0].outputs.prometheus_selector_value
+    }
   }
 }

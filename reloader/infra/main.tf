@@ -42,6 +42,12 @@ locals {
     ]
   }
 
+  metrics = <<EOF
+reloader:
+  podMonitor:
+    enabled: ${var.enable_metrics}
+EOF
+
 }
 
 # Deploy reloader chart
@@ -58,6 +64,7 @@ resource "helm_release" "reloader" {
     yamlencode({reloader={deployment={resources=var.resources}}}),
     yamlencode(local.affinity),
     yamlencode(local.topologySpreadConstraints),
+    local.metrics
   ]
 
   set {
@@ -65,9 +72,12 @@ resource "helm_release" "reloader" {
     value = local.fullname
   }
 
-  # Metrics
-  set {
-    name = "reloader.podMonitor.labels.${data.terraform_remote_state.prom_stack.outputs.prometheus_selector_key}"
-    value = data.terraform_remote_state.prom_stack.outputs.prometheus_selector_value
+  # Conditional set for metrics
+  dynamic "set" {
+    for_each = var.enable_metrics ? [1] : []
+    content {
+      name  = "reloader.podMonitor.labels.${data.terraform_remote_state.prom_stack[0].outputs.prometheus_selector_key}"
+      value = data.terraform_remote_state.prom_stack[0].outputs.prometheus_selector_value
+    }
   }
 }

@@ -15,7 +15,7 @@
  */
 
 locals {
-  namespace = data.terraform_remote_state.gke_man.outputs.kubert_sso_namespace
+  namespace = data.terraform_remote_state.gke_man_after.outputs.kubert_sso_namespace
 
   service_name = data.terraform_remote_state.vault_config.outputs.pki_database_sso_service_name
 
