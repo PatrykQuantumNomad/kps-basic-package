@@ -69,7 +69,7 @@ extraVolumes:
     emptyDir: {}
 extraInitContainers:
   - name: theme-provider
-    image: ${var.keycloaK_theme_image}
+    image: ${var.keycloak_theme_image}
     imagePullPolicy: IfNotPresent
     command:
       - sh
