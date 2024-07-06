@@ -48,7 +48,7 @@ inputs = {
   data_prom_stack_bucket          = "tc-tekstack-kps-terraform-state-bucket"
   data_prom_stack_bucket_prefix = "gke/observability/prometheus-stack/${local.environment}"
 
-  chart_version = "0.9.19"
+  chart_version = "0.9.20"
   chart_release_name = "external-secrets"
 
   resources = {
