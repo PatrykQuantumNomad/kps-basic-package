@@ -60,24 +60,19 @@ extraVolumeMounts:
   - name: database-sso-tls
     mountPath: /certs
   - name: theme
-    mountPath: /opt/jboss/keycloak/themes/mytheme
+    mountPath: /opt/jboss/keycloak/themes/kubert_theme
 extraVolumes:
   - name: database-sso-tls
     secret:
       secretName: "${data.terraform_remote_state.es_man.outputs.database_sso_tls_secret_name}"
   - name: theme
     emptyDir: {}
-extraInitContainers:
+initContainers:
   - name: theme-provider
     image: ${var.keycloak_theme_image}
     imagePullPolicy: IfNotPresent
-    command:
-      - sh
-    args:
-      - -c
-      - |
-        echo "Copying theme..."
-        cp -R /kubert_theme/* /theme
+    command: ["sh", "-c"]
+    args: ["echo 'Copying theme...'; cp -R /kubert_theme/* /theme"]
     volumeMounts:
       - name: theme
         mountPath: /theme
