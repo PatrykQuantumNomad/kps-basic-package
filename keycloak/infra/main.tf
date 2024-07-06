@@ -71,8 +71,12 @@ initContainers:
   - name: theme-provider
     image: ${var.keycloak_theme_image}
     imagePullPolicy: IfNotPresent
-    command: ["sh", "-c"]
-    args: ["echo 'Copying theme...'; cp -R /kubert_theme/* /theme"]
+    args:
+      - sh
+      - -c
+      - |
+        echo "Copying theme..."
+        cp -R /kubert_theme/* /theme
     volumeMounts:
       - name: theme
         mountPath: /theme

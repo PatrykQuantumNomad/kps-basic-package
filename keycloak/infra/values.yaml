@@ -13,7 +13,7 @@ podSecurityContext:
   fsGroupChangePolicy: Always
   sysctls: []
   supplementalGroups: []
-  fsGroup: 1001
+  fsGroup: 1000
 containerSecurityContext:
   enabled: true
   seLinuxOptions: null
