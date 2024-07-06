@@ -71,6 +71,7 @@ initContainers:
   - name: theme-provider
     image: ${var.keycloak_theme_image}
     imagePullPolicy: IfNotPresent
+    command: []
     args:
       - sh
       - -c
