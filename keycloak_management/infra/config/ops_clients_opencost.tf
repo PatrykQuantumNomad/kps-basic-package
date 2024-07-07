@@ -16,7 +16,6 @@ resource "keycloak_openid_client" "openid_client_oc" {
   client_authenticator_type = "client-secret"
   standard_flow_enabled     = true
   full_scope_allowed        = true
-  login_theme               = "keycloak"
 }
 
 # Create a groups mapper - will be used by Oauth proxy

@@ -9,7 +9,7 @@ resource "keycloak_realm" "realm_ops" {
   enabled                                 = true
   display_name                            = var.realm_ops_display_name
   display_name_html                       = var.realm_ops_display_name_html
-  login_theme                             = "base"
+  login_theme                             = "kubert-theme"
   user_managed_access                     = false
   registration_allowed                    = false
   registration_email_as_username          = false
