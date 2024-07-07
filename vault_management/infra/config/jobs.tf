@@ -111,7 +111,7 @@ module "vault_job_kv_lobechat_openai_api_info" {
 }
 
 # Execute a job to create and store Anthropic API
-module "vault_job_kv_lobechat_openai_api_info" {
+module "vault_job_kv_lobechat_anthropic_api_info" {
   source = "../../../../../../../modules/vault_job"
   name_prefix = "lobechat-anthropic-api-key"
   kube_job_image = var.kube_job_image
