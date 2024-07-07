@@ -110,6 +110,22 @@ module "vault_job_kv_lobechat_openai_api_info" {
   job_args_additional = [var.kv_lobechat_openai_api_key, var.lobechat_openai_api_key]
 }
 
+# Execute a job to create and store Anthropic API
+module "vault_job_kv_lobechat_anthropic_api_info" {
+  source = "../../../../../../../modules/vault_job"
+  name_prefix = "lobechat-anthropic-api-key"
+  kube_job_image = var.kube_job_image
+  namespace = local.namespace
+  vault_url = data.terraform_remote_state.vault.outputs.vault_url
+  vault_kubernetes_auth_role = vault_kubernetes_auth_backend_role.kube_role_config.role_name
+  vault_tls_secret_name = local.vault_tls_secret_name
+  script_path = "${path.module}/scripts/create_api_key_kv.tftpl"
+  script_args = {
+        vault_kv_mount_path            = vault_mount.kv_v2.path
+      }
+  job_args_additional = [var.kv_lobechat_anthropic_api_key, var.lobechat_anthropic_api_key]
+}
+
 # Execute a job to create and store password for Lobechat access key
 module "vault_job_kv_lobechat_password" {
   source = "../../../../../../../modules/vault_job"

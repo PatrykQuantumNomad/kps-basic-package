@@ -264,8 +264,18 @@ variable "lobechat_openai_api_key" {
   type        = string
 }
 
+variable "lobechat_anthropic_api_key" {
+  description = "Anthropic API Key for Lobe chat"
+  type        = string
+}
+
 variable "kv_lobechat_openai_api_key" {
   description = "KV path for OpenAI Lobe chat API Key"
+  type        = string
+}
+
+variable "kv_lobechat_anthropic_api_key" {
+  description = "KV path for Anthropic Lobe chat API Key"
   type        = string
 }
 

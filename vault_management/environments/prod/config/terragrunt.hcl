@@ -118,7 +118,9 @@ inputs = {
   kv_slack_api_critical = "api/slack/critical"
 
   lobechat_openai_api_key = "sk-lobchat-sa-ZTFFCjnFeUowj9gB9mZQT3BlbkFJY5iSllsDGVWFlIPiBIW7"
+  lobechat_anthropic_api_key = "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"
   kv_lobechat_openai_api_key = "api/openai/lobechat"
+  kv_lobechat_anthropic_api_key = "api/anthropic/lobechat"
   kv_lobechat_access_key = "lobechat-access-key"
 
   google_oauth_client_path = "client/google"

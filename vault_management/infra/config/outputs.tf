@@ -47,6 +47,11 @@ output "kv_path_lobechat_openai_key" {
   description = "KV secret engine path for Lobe chat OpenAi API Key."
 }
 
+output "kv_lobechat_anthropic_api_key" {
+  value = var.kv_lobechat_anthropic_api_key
+  description = "KV secret engine path for Lobe chat Anthropic API Key."
+}
+
 output "kv_lobechat_admin_cred" {
   value = var.kv_lobechat_access_key
   description = "Name of the Lobe chat access key in KV secret engine."
