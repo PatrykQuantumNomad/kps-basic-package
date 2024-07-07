@@ -60,7 +60,7 @@ extraVolumeMounts:
   - name: database-sso-tls
     mountPath: /certs
   - name: theme
-    mountPath: /opt/jboss/keycloak/themes/kubert_theme
+    mountPath: /opt/bitnami/keycloak/themes/kubert-theme
 extraVolumes:
   - name: database-sso-tls
     secret:
@@ -71,7 +71,17 @@ initContainers:
   - name: theme-provider
     image: ${var.keycloak_theme_image}
     imagePullPolicy: IfNotPresent
-    command: []
+    securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: false
+          runAsNonRoot: true
+          runAsUser: 1001
+          seccompProfile:
+            type: RuntimeDefault
     args:
       - sh
       - -c
