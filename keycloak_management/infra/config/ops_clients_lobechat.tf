@@ -17,6 +17,7 @@ resource "keycloak_openid_client" "openid_client_lc" {
   standard_flow_enabled     = true
   full_scope_allowed        = true
   use_refresh_tokens        = true
+  login_theme               = "keycloak"
   access_token_lifespan     = 1800 # set it to 30 min = 60 * 30
 }
 
