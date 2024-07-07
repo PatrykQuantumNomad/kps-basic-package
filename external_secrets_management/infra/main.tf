@@ -50,8 +50,10 @@ locals {
   kv_keycloak_admin_cred = data.terraform_remote_state.vault_config.outputs.kv_keycloak_admin_cred
   # Grafana admin credentials key, retrieved from the Vault Terraform state
   kv_grafana_admin_cred = data.terraform_remote_state.vault_config.outputs.kv_grafana_admin_cred
-  # KV vault path to lobechat api key
+  # KV vault path to lobechat openai api key
   kv_lobechat_openai_api_key = data.terraform_remote_state.vault_config.outputs.kv_path_lobechat_openai_key
+  # KV vault path to lobechat anthropic api key
+  kv_lobechat_anthropic_api_key = data.terraform_remote_state.vault_config.outputs.kv_lobechat_anthropic_api_key
   # KV vault path to lobechat access key
   kv_lobechat_access_key = data.terraform_remote_state.vault_config.outputs.kv_lobechat_admin_cred
 
@@ -390,8 +392,9 @@ resource "kubernetes_manifest" "lobechat_secret" {
           "type" = "Opaque"
           "metadata" = {}
           "data" = {
-            "ACCESS_CODE" = "{{ .password }}",
-            "OPENAI_API_KEY" = "{{ .api_key }}"
+            "ACCESS_CODE" = "{{ .password }}"
+            "OPENAI_API_KEY" = "{{ .openai_api_key }}"
+            "ANTHROPIC_API_KEY" = "{{ .anthropic_api_key }}"
             "KEYCLOAK_CLIENT_ID" = "{{ .client_id }}"
             "KEYCLOAK_CLIENT_SECRET" = "{{ .client_secret }}"
             "NEXT_AUTH_SECRET" = base64encode(random_id.lobechat_random_base64.b64_std)
@@ -406,12 +409,20 @@ resource "kubernetes_manifest" "lobechat_secret" {
           "property" = "password"
         }
       },{
-        "secretKey" = "api_key"
+        "secretKey" = "openai_api_key"
         "remoteRef" = {
           "key" = local.kv_lobechat_openai_api_key
           "property" = "api_key"
         }
-      },{
+      },
+      {
+        "secretKey" = "anthropic_api_key"
+        "remoteRef" = {
+          "key" = local.kv_lobechat_anthropic_api_key
+          "property" = "api_key"
+        }
+      },
+      {
         "secretKey" = "client_id"
         "remoteRef" = {
           "key" = local.lobechat_secret_path
