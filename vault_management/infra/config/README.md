@@ -38,10 +38,12 @@
 | kube\_vault\_auth\_role\_name | Generic Vault kubernetes auth role name | `string` | n/a | yes |
 | kv\_2\_path | Key/Value 2 path | `string` | n/a | yes |
 | kv\_lobechat\_access\_key | KV path for Lobe chat access key | `string` | n/a | yes |
+| kv\_lobechat\_anthropic\_api\_key | KV path for Anthropic Lobe chat API Key | `string` | n/a | yes |
 | kv\_lobechat\_openai\_api\_key | KV path for OpenAI Lobe chat API Key | `string` | n/a | yes |
 | kv\_slack\_api\_critical | KV path for Slack CRITICAL webhook | `string` | n/a | yes |
 | kv\_slack\_api\_info | KV path for Slack INFO webhook | `string` | n/a | yes |
 | kv\_slack\_api\_warning | KV path for Slack WARNING webhook | `string` | n/a | yes |
+| lobechat\_anthropic\_api\_key | Anthropic API Key for Lobe chat | `string` | n/a | yes |
 | lobechat\_openai\_api\_key | OpenAI API Key for Lobe chat | `string` | n/a | yes |
 | password\_policy | Vault password policy. | `string` | n/a | yes |
 | pki\_database\_key\_bits | Specifies the number of bits to use. This must be changed to a valid value if the key\_type is ec, e.g., 224, 256, 384 or 521. | `string` | n/a | yes |
@@ -69,6 +71,7 @@
 | kv\_grafana\_admin\_cred | Name of the Grafana Admin credentials in KV secret engine. |
 | kv\_keycloak\_admin\_cred | Name of the Keycloak Admin credentials in KV secret engine. |
 | kv\_lobechat\_admin\_cred | Name of the Lobe chat access key in KV secret engine. |
+| kv\_lobechat\_anthropic\_api\_key | KV secret engine path for Lobe chat Anthropic API Key. |
 | kv\_path\_google\_oauth | KV secret engine path for Google Oauth credentials. |
 | kv\_path\_lobechat\_openai\_key | KV secret engine path for Lobe chat OpenAi API Key. |
 | kv\_path\_slack\_webhook\_critical | KV secret engine path for Slack webhook CRITICAL. |
