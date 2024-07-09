@@ -64,7 +64,6 @@ inputs = {
 
   # Ops users
   ops_users = [
-    "robert@translucentcomputing.com",
     "mlagowski@translucentcomputing.com"
   ]
 
