@@ -16,6 +16,7 @@ resource "keycloak_openid_client" "openid_client_lc" {
   client_authenticator_type    = "client-secret"
   standard_flow_enabled        = true
   direct_access_grants_enabled = true
+  service_accounts_enabled     = true
   full_scope_allowed           = true
   use_refresh_tokens           = true
   login_theme                  = "kubert-theme"
