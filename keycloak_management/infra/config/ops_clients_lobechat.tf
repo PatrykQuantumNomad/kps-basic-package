@@ -6,19 +6,20 @@
 
 # Create client for Lobechat login
 resource "keycloak_openid_client" "openid_client_lc" {
-  realm_id                  = keycloak_realm.realm_ops.id
-  enabled                   = true
-  client_id                 = var.client_lc_client_id
-  name                      = var.client_lc_name
-  description               = var.client_lc_description
-  valid_redirect_uris       = var.client_lc_redirect_urls
-  access_type               = "CONFIDENTIAL"
-  client_authenticator_type = "client-secret"
-  standard_flow_enabled     = true
-  full_scope_allowed        = true
-  use_refresh_tokens        = true
-  login_theme               = "kubert-theme"
-  access_token_lifespan     = 1800 # set it to 30 min = 60 * 30
+  realm_id                     = keycloak_realm.realm_ops.id
+  enabled                      = true
+  client_id                    = var.client_lc_client_id
+  name                         = var.client_lc_name
+  description                  = var.client_lc_description
+  valid_redirect_uris          = var.client_lc_redirect_urls
+  access_type                  = "CONFIDENTIAL"
+  client_authenticator_type    = "client-secret"
+  standard_flow_enabled        = true
+  direct_access_grants_enabled = true
+  full_scope_allowed           = true
+  use_refresh_tokens           = true
+  login_theme                  = "kubert-theme"
+  access_token_lifespan        = 1800 # set it to 30 min = 60 * 30
 }
 
 # Create default scope for client
