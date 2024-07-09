@@ -142,7 +142,7 @@ inputs = {
     kubert_assistant_helm_admin    = "kubert-assistant-helm-admin"
     kubert_assistant_kubectl_admin = "kubert-assistant-kubectl-admin"
     kubert_assistant_admin         = "kubert-assistant-admin"
-    kubert_assistant_view          = "kubert_assistant_view"
+    kubert_assistant_view          = "kubert-assistant-view"
   }
 
   lobe_chat_view_user_password = "MYOqM6y0uv3c"
