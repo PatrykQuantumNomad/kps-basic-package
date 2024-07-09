@@ -58,7 +58,8 @@ inputs = {
 
   # Admin users
   admin_users = [
-    "patryk@translucentcomputing.com"
+    "patryk@translucentcomputing.com",
+    "robert@translucentcomputing.com"
   ]
 
   # Ops users
