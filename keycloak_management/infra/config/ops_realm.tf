@@ -21,8 +21,7 @@ resource "keycloak_realm" "realm_ops" {
   duplicate_emails_allowed                = false
   ssl_required                            = "external"
   default_signature_algorithm             = "RS256"
-  revoke_refresh_token                    = true
-  refresh_token_max_reuse                 = 0
+  revoke_refresh_token                    = false
   access_token_lifespan                   = var.realm_ops_access_token_lifespan
   access_token_lifespan_for_implicit_flow = var.realm_ops_access_token_lifespan_for_implicit_flow
   access_code_lifespan                    = "1m"
