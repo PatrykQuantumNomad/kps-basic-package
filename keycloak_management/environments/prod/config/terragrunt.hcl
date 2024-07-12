@@ -143,7 +143,7 @@ inputs = {
     kubert_assistant_kubectl_admin = "kubert-assistant-kubectl-admin"
     kubert_assistant_admin         = "kubert-assistant-admin"
     kubert_assistant_view          = "kubert-assistant-view"
-    kubert_assistant_sql_server_viewer = "kubert-assistant-sql-server-viewer"
+    kubert_assistant_sql_server_view = "kubert-assistant-sql-server-view"
     kubert_assistant_sql_server_admin = "kubert-assistant-sql-server-admin"
   }
 
