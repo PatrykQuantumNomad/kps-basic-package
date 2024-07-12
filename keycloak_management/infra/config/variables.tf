@@ -327,6 +327,8 @@ variable "lobe_chat_roles" {
     kubert_assistant_kubectl_admin = string
     kubert_assistant_admin         = string
     kubert_assistant_view          = string
+    kubert_assistant_sql_server_view = string
+    kubert_assistant_sql_server_admin  = string
   })
 }
 

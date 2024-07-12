@@ -143,3 +143,13 @@ output "kubert_assistant_view_role" {
   description = "Name of the Lobe Chat kubert-assistant-view role"
   value       = keycloak_role.kubert_assistant_view.name
 }
+
+output "kubert_assistant_sql_server_view_role" {
+  description = "Name of the Lobe Chat kubert assistant SQL Server view role"
+  value       = keycloak_role.kubert_assistant_sql_server_view.name
+}
+
+output "kubert_assistant_sql_server_admin_role" {
+  description = "Name of the Lobe Chat kubert assistant SQL Server admin role"
+  value       = keycloak_role.kubert_assistant_sql_server_admin.name
+}
