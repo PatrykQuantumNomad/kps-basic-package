@@ -62,7 +62,7 @@ resource "keycloak_role" "client_role_ol_admin" {
   name      = var.client_ol_role_admin
 }
 
-# save OpenCost client secret into Vault
+# save Ollama client secret into Vault
 resource "vault_generic_secret" "kv_ol" {
   path = "${data.terraform_remote_state.vault_config.outputs.vault_kv_2_path}/${var.client_ol_vault_client_path}"
   data_json = <<EOT

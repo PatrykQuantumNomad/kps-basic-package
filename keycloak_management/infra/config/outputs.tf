@@ -153,3 +153,18 @@ output "kubert_assistant_sql_server_admin_role" {
   description = "Name of the Lobe Chat kubert assistant SQL Server admin role"
   value       = keycloak_role.kubert_assistant_sql_server_admin.name
 }
+
+output "client_ollama_vault_kv_path" {
+  value       = var.client_ol_vault_client_path
+  description = "Ollama Vault KV path to credentials"
+}
+
+output "client_ollama_client_id" {
+  value       = var.client_ol_client_id
+  description = "Ollama Client ID"
+}
+
+output "client_ollama_role_admin" {
+  value       = var.client_ol_role_admin
+  description = "Ollama Client Admin role"
+}

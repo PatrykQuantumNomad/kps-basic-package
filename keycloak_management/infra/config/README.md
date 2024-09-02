@@ -37,6 +37,12 @@
 | client\_oc\_redirect\_url | Redirect URL for OpenCost | `string` | n/a | yes |
 | client\_oc\_role\_admin | Admin OpenCost role | `string` | n/a | yes |
 | client\_oc\_vault\_client\_path | KV secret path to OpenCost client in Vault. | `string` | n/a | yes |
+| client\_ol\_client\_id | The Client ID for Ollama client, referenced in the URI during authentication and in issued tokens. | `string` | n/a | yes |
+| client\_ol\_description | The description of Ollama client in the GUI. | `string` | n/a | yes |
+| client\_ol\_name | The display name of Ollama client in the GUI. | `string` | n/a | yes |
+| client\_ol\_redirect\_url | Redirect URL for Ollama | `string` | n/a | yes |
+| client\_ol\_role\_admin | Admin Ollama role | `string` | n/a | yes |
+| client\_ol\_vault\_client\_path | KV secret path to Ollama client in Vault. | `string` | n/a | yes |
 | client\_secret\_key | Client Secret key use to store the Client Secret | `string` | n/a | yes |
 | cluster\_location | Cluster zone or region. | `string` | n/a | yes |
 | cluster\_name | Cluster name. | `string` | n/a | yes |
@@ -54,7 +60,7 @@
 | impersonate\_account | The service account that TF used for Google provider. | `string` | n/a | yes |
 | lobe\_chat\_admin\_user\_password | Password for Lobe chat assistant admin user. | `string` | n/a | yes |
 | lobe\_chat\_admin\_users | List of admin user emails who will have the kubert-assistant-admin role | `list(string)` | n/a | yes |
-| lobe\_chat\_roles | Keycloak role names for Lobe chat | <pre>object({<br>    kubert_assistant_opencost      = string<br>    kubert_assistant_popeye        = string<br>    kubert_assistant_helm_view     = string<br>    kubert_assistant_kubectl_view  = string<br>    kubert_assistant_helm_admin    = string<br>    kubert_assistant_kubectl_admin = string<br>    kubert_assistant_admin         = string<br>    kubert_assistant_view          = string<br>  })</pre> | n/a | yes |
+| lobe\_chat\_roles | Keycloak role names for Lobe chat | <pre>object({<br>    kubert_assistant_opencost      = string<br>    kubert_assistant_popeye        = string<br>    kubert_assistant_helm_view     = string<br>    kubert_assistant_kubectl_view  = string<br>    kubert_assistant_helm_admin    = string<br>    kubert_assistant_kubectl_admin = string<br>    kubert_assistant_admin         = string<br>    kubert_assistant_view          = string<br>    kubert_assistant_sql_server_view = string<br>    kubert_assistant_sql_server_admin  = string<br>  })</pre> | n/a | yes |
 | lobe\_chat\_view\_user\_password | Password for Lobe chat assistant view user. | `string` | n/a | yes |
 | lobe\_chat\_view\_users | List of view only user emails who will have the kubert-assistant-admin role | `list(string)` | n/a | yes |
 | ops\_users | List of Ops usernames | `list(string)` | n/a | yes |
@@ -84,6 +90,9 @@
 | client\_grafana\_vault\_kv\_path | Grafana Vault KV path to credentials |
 | client\_lobechat\_client\_id | Lobechat Client ID |
 | client\_lobechat\_vault\_kv\_path | Lobechat Vault KV path to credentials |
+| client\_ollama\_client\_id | Ollama Client ID |
+| client\_ollama\_role\_admin | Ollama Client Admin role |
+| client\_ollama\_vault\_kv\_path | Ollama Vault KV path to credentials |
 | client\_opencost\_client\_id | OpenCost Client ID |
 | client\_opencost\_role\_admin | OpenCost Client Admin role |
 | client\_opencost\_vault\_kv\_path | OpenCost Vault KV path to credentials |
@@ -97,6 +106,8 @@
 | kubert\_assistant\_kubectl\_view\_role | Name of the Lobe Chat kubert-assistant-kubectl-view role |
 | kubert\_assistant\_opencost\_role | Name of the Lobe Chat kubert-assistant-opencost role |
 | kubert\_assistant\_popeye\_role | Name of the Lobe Chat kubert-assistant-popeye role |
+| kubert\_assistant\_sql\_server\_admin\_role | Name of the Lobe Chat kubert assistant SQL Server admin role |
+| kubert\_assistant\_sql\_server\_view\_role | Name of the Lobe Chat kubert assistant SQL Server view role |
 | kubert\_assistant\_view\_role | Name of the Lobe Chat kubert-assistant-view role |
 | trusted\_domain | Keycloak domain trusted for Google provider. |
 
