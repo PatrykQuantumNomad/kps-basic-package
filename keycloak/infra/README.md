@@ -24,6 +24,7 @@
 | environment | The deployment environment. | `string` | n/a | yes |
 | impersonate\_account | The service account that TF used for Google provider. | `string` | n/a | yes |
 | keycloak\_domain | Keycloak Ingress domain. | `string` | n/a | yes |
+| keycloak\_theme\_image | Docker image for kubert keycloak theme. | `string` | n/a | yes |
 | project\_id | Project ID. | `string` | n/a | yes |
 | resources | Compute Resources required by the container. CPU/RAM requests/limits | <pre>object({<br>    requests = object({<br>      cpu    = string<br>      memory = string<br>    })<br>    limits = object({<br>      cpu    = string<br>      memory = string<br>    })<br>  })</pre> | n/a | yes |
 
