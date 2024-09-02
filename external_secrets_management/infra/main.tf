@@ -65,6 +65,8 @@ locals {
   lobechat_secret_path = try(data.terraform_remote_state.kc_man[0].outputs.client_lobechat_vault_kv_path,null)
   # KV vault path to headlamp client credentials
   # headlamp_secret_path = try(data.terraform_remote_state.kc_man[0].outputs.client_headlamp_vault_kv_path,null)
+  # KV vault path to ollama client credentials
+  ollama_secret_path = try(data.terraform_remote_state.kc_man[0].outputs.client_ollama_vault_kv_path,null)
 }
 
 # External secret for SSO database credentials
@@ -483,6 +485,57 @@ resource "kubernetes_manifest" "opencost_oauth_secret" {
         "secretKey" = "client_secret"
         "remoteRef" = {
           "key" = local.opencost_secret_path
+          "property" = "${data.terraform_remote_state.kc_man[0].outputs.kc_client_client_secret_key}"
+        }
+      }]
+    }
+  }
+}
+
+# Valid 32 Byte Base64 URL encoding set that will decode to 24 []byte AES-192 secret
+resource "random_password" "cookie_secret_ollama" {
+  length           = 32
+  override_special = "-_"
+}
+
+# External secret for Ollama Keycloak Client credentials
+resource "kubernetes_manifest" "ollama_oauth_secret" {
+  count   = var.configure_keycloak ? 1 : 0
+  manifest = {
+    "apiVersion" = "external-secrets.io/v1beta1"
+    "kind" = "ExternalSecret"
+    "metadata" = {
+      "name" = "ollama-client"
+      "namespace" = local.namespace_assistant
+    }
+    "spec" = {
+      "refreshInterval" = "0"
+      "secretStoreRef" = {
+        "name" = local.vault_secret_store_name
+        "kind" = "SecretStore"
+      }
+      "target" = {
+        "name" = var.ollama_secret_name
+        "template" = {
+          "type" = "Opaque"
+          "metadata" = {}
+          "data" = {
+            "cookie-secret" = "${random_password.cookie_secret_ollama.result}",
+            "client-id"     = "{{ .client_id }}",
+            "client-secret" = "{{ .client_secret }}",
+          }
+        }
+      }
+      "data" = [{
+        "secretKey" = "client_id"
+        "remoteRef" = {
+          "key" = local.ollama_secret_path
+          "property" = "${data.terraform_remote_state.kc_man[0].outputs.kc_client_client_id_key}"
+        }
+      },{
+        "secretKey" = "client_secret"
+        "remoteRef" = {
+          "key" = local.ollama_secret_path
           "property" = "${data.terraform_remote_state.kc_man[0].outputs.kc_client_client_secret_key}"
         }
       }]

@@ -90,4 +90,6 @@ inputs = {
 
   configure_sso_database = true # Default to flas, change to true once the SSO database is deployed
   configure_keycloak = true # Default to false, change to true after keycloak database is deployed
+
+  ollama_secret_name = "ollama-oauth"
 }

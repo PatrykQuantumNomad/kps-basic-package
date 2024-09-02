@@ -184,3 +184,8 @@ variable "configure_sso_database" {
   type        = bool
   default     = false
 }
+
+variable "ollama_secret_name" {
+  type        = string
+  description = "Name of Ollama Keycloak Client secret"
+}
