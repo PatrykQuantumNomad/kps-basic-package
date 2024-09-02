@@ -41,6 +41,7 @@
         "Alertmanager",
         "alertmanger",
         "lobechat",
+        "ollama",
         "openai",
         "opencost",
         "quantile",

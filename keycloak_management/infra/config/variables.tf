@@ -351,3 +351,33 @@ variable "lobe_chat_admin_user_password" {
   description = "Password for Lobe chat assistant admin user."
   type = string
 }
+
+variable "client_ol_client_id" {
+  type        = string
+  description = "The Client ID for Ollama client, referenced in the URI during authentication and in issued tokens."
+}
+
+variable "client_ol_name" {
+  type        = string
+  description = "The display name of Ollama client in the GUI."
+}
+
+variable "client_ol_description" {
+  type        = string
+  description = "The description of Ollama client in the GUI."
+}
+
+variable "client_ol_redirect_url" {
+  type        = string
+  description = "Redirect URL for Ollama"
+}
+
+variable "client_ol_role_admin" {
+  type        = string
+  description = "Admin Ollama role"
+}
+
+variable "client_ol_vault_client_path" {
+  type        = string
+  description = "KV secret path to Ollama client in Vault."
+}

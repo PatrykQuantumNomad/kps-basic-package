@@ -157,4 +157,12 @@ inputs = {
   client_oc_redirect_url      = "https://cost.kubert.tekstackapps.com/oauth2/callback"
   client_oc_role_admin        = "Admin"
   client_oc_vault_client_path = "client/keycloak/opencost"
+
+  # Ollama Client
+  client_ol_client_id         = "ollama"
+  client_ol_name              = "Ollama Login"
+  client_ol_description       = "Login config for Ollama for for Kubert cluster."
+  client_ol_redirect_url      = "https://ollama.kubert.tekstackapps.com/oauth2/callback"
+  client_ol_role_admin        = "Admin"
+  client_ol_vault_client_path = "client/keycloak/ollama"
 }
