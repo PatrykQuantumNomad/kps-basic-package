@@ -57,8 +57,8 @@ resource "keycloak_group_roles" "group_admin_roles_ops" {
     keycloak_role.client_role_grafana_viewer.id,
     keycloak_role.client_role_am_admin.id,
     keycloak_role.client_role_oc_admin.id,
-    data.keycloak_role.realm_ops_offline.id
-    # keycloak_role.client_role_hl_admin.id
+    data.keycloak_role.realm_ops_offline.id,
+    # keycloak_role.client_role_hl_admin.id,
     keycloak_role.client_role_ol_admin.id
   ]
 }
