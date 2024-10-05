@@ -74,7 +74,7 @@ inputs = {
     }
     limits = {
       cpu    = "700m"
-      memory = "896Mi"
+      memory = "1024Mi"
     }
   }
 

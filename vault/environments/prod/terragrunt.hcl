@@ -86,18 +86,18 @@ inputs = {
 
   server_resources = {
     requests = {
-      cpu    = "250m"
+      cpu    = "200m"
       memory = "256Mi"
     }
     limits = {
-      cpu    = "250m"
+      cpu    = "200m"
       memory = "256Mi"
     }
   }
 
   injector_resources = {
     requests = {
-      cpu    = "40m"
+      cpu    = "35m"
       memory = "64Mi"
     }
     limits = {
