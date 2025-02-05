@@ -1,13 +1,14 @@
 image:
-  repository: ghcr.io/external-secrets/external-secrets
-  tag: "main"
+  repository: oci.external-secrets.io/external-secrets/external-secrets
+  tag: ""
+  flavour: ""
 concurrent: 1
 podDisruptionBudget:
   enabled: false
   minAvailable: 1
   # maxUnavailable: 1
 revisionHistoryLimit: 10
-installCRDs: false
+installCRDs: true
 crds:
   createClusterExternalSecret: true
   createClusterSecretStore: true
