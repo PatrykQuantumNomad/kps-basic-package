@@ -113,6 +113,16 @@ variable "vault_database_sso_tls_ttl" {
   type        = string
 }
 
+variable "vault_database_langflow_tls_secret_name" {
+  description = "Name of the secret where the Vault certificated is stored for Langflow database."
+  type        = string
+}
+
+variable "vault_database_langflow_tls_ttl" {
+  description = "The time after which this certificate will no longer be valid for langflow database."
+  type        = string
+}
+
 variable "vault_keycloak_database_secret_name" {
   description = "The name of the Kubernetes secret where Keycloak database data is stored."
   type        = string

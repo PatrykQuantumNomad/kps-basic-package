@@ -9,6 +9,11 @@ output "database_sso_tls_secret_name" {
   description = "Name of the secret that contains the TLS for PostgreSQL in SSO namespace."
 }
 
+output "database_langflow_tls_secret_name" {
+  value = var.vault_database_langflow_tls_secret_name
+  description = "Name of the secret that contains the TLS for Langflow PostgreSQL in Langflow namespace."
+}
+
 output "keycloak_database_secret_name" {
   value = var.vault_keycloak_database_secret_name
   description = "Name of the secret that contains database data for Keycloak."

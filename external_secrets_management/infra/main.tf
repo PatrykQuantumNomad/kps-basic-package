@@ -14,14 +14,19 @@ locals {
   # Retrieve the database SSO service name from the Vault Terraform state
   database_sso_service_name = data.terraform_remote_state.vault_config.outputs.pki_database_sso_service_name
 
+  # Retrieve the database Langflow service name from the Vault Terraform state
+  database_langflow_service_name = data.terraform_remote_state.vault_config.outputs.pki_database_langflow_service_name
+
   # Namespaces from the GKE management Terraform state, used to deploy secrets
   namespace_security = data.terraform_remote_state.gke_man.outputs.kubert_security_namespace
   namespace_sso = data.terraform_remote_state.gke_man_after.outputs.kubert_sso_namespace
   namespace_observability = data.terraform_remote_state.gke_man_after.outputs.kubert_observability_namespace
   namespace_assistant = data.terraform_remote_state.gke_man_after.outputs.kubert_assistant_namespace
+  namespace_langflow = data.terraform_remote_state.gke_man_after.outputs.kubert_langflow_namespace
 
   # Names for the dynamic secret generators
   vault_sso_generator_name = "vault-database-sso-pki"
+  vault_langflow_generator_name = "vault-database-langflow-pki"
   vault_keycloak_database_name = "vault-keycloak-database-role"
   vault_keycloak_metrics_database_name = "vault-keycloak-metrics-database-role"
 
@@ -109,6 +114,53 @@ resource "kubernetes_manifest" "vault_pki_external_secret" {
             "apiVersion" = "generators.external-secrets.io/v1alpha1"
             "kind" = "VaultDynamicSecret"
             "name" = local.vault_sso_generator_name
+          }
+        }
+      }]
+    }
+  }
+}
+
+# External secret for Langflow database credentials
+# Utilizes the dynamic secret generator to create and manage TLS certificates for secure database access for Langflow.
+resource "kubernetes_manifest" "vault_pki_external_secret_langflow_database" {
+  manifest = {
+    "apiVersion" = "external-secrets.io/v1beta1"
+    "kind" = "ExternalSecret"
+    "metadata" = {
+      "name" = local.vault_langflow_generator_name
+      "namespace" = local.namespace_langflow
+    }
+    "spec" = {
+      "refreshInterval" = "96h" # every 4 days
+      "target" = {
+        "name" = var.vault_database_langflow_tls_secret_name
+        "template" = {
+          "type" = "kubernetes.io/tls"
+          "metadata" = {
+            "annotations" = {
+              "replicator.v1.mittwald.de/replication-allowed" = "true"
+              "replicator.v1.mittwald.de/replicate-to" = "${local.namespace_security}"
+            }
+          }
+          "data" = {
+            "tls.crt" = "{{ .certificate }}"
+            "tls.key" = "{{ .private_key }}"
+            "ca.crt"  = <<EOF
+{{ $certArray := .ca_chain | fromJson}}
+{{- range $certArray }}
+{{ . }}
+{{- end }}
+            EOF
+          }
+        }
+      }
+      "dataFrom" = [{
+        "sourceRef" = {
+          "generatorRef" = {
+            "apiVersion" = "generators.external-secrets.io/v1alpha1"
+            "kind" = "VaultDynamicSecret"
+            "name" = local.vault_langflow_generator_name
           }
         }
       }]
