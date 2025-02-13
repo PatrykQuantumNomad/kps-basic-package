@@ -181,6 +181,16 @@ variable "pki_database_sso_service_name" {
   type        = string
 }
 
+variable "pki_database_langflow_cert_role" {
+  description = "Langflow databases backend role name for PKI intermediate cert."
+  type        = string
+}
+
+variable "pki_database_langflow_service_name" {
+  description = "Langflow database service name used for cert allow domain."
+  type        = string
+}
+
 variable "pki_intermediate_cert_signed_ttl_seconds" {
   description = "TTL for the signed intermediate certificate"
   type        = number

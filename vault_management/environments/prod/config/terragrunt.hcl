@@ -67,9 +67,6 @@ inputs = {
   # KV
   kv_2_path = "kv-v2"
 
-
-  # PKI
-
   ## Common cert attributes
   cert_ou           = "Kubert"
   cert_organization = "Translucent Computing Inc"
@@ -95,17 +92,24 @@ inputs = {
   ## SSO Database Certs
   pki_database_sso_cert_role    = "kubert-database-sso-cert-backend-role"
   pki_database_sso_service_name = "postgresql-sso"
-
-  # Database config
-  database_path = "database"
   database_sso_role_name = "database-sso-role"
   database_sso_keycloak_static_role = "database-sso-keycloak-static-role"
   database_sso_metrics_static_role  = "database-sso-metrics-static-role"
   database_sso_role_default_ttl = 172800 # 60*60*48 2 days
   database_sso_role_max_ttl     = 604800 # 60*60*24*7 7 days
-  password_policy = "kps-password-policy"
   database_sso_static_role_rotation_period = 86400 # 60*60*24 every 24h
 
+  ## Langflow Database
+  pki_database_langflow_cert_role    = "kubert-database-langflow-cert-backend-role"
+  pki_database_langflow_service_name = "postgresql-langflow"
+
+  # Database config
+  database_path = "database"
+
+  # Password Policy for Vault
+  password_policy = "kps-password-policy"
+
+  # Job Image
   kube_job_image = "northamerica-northeast2-docker.pkg.dev/tcinc-dev/tc-tekstack-kps-na-ne2-docker-images/kube-job:51eaa4d"
 
   # Slack
@@ -127,5 +131,5 @@ inputs = {
   google_oauth_client_id = "1058729452937-bnn602otkjd47aom1ej5otc5r7pqg5go.apps.googleusercontent.com"
   google_oauth_client_secret = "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"
 
-  configure_sso_database = true # Default to flas, change to true once the SSO database is deployed
+  configure_sso_database = true # Default to false, change to true once the SSO database is deployed
 }
