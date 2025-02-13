@@ -150,7 +150,7 @@ resource "vault_pki_secret_backend_role" "intermediate_database_sso_role" {
 }
 
 # Configure a new role for issuing Langflow database certificates under the existing intermediate CA
-resource "vault_pki_secret_backend_role" "intermediate_langflow_database_sso_role" {
+resource "vault_pki_secret_backend_role" "intermediate_database_langflow_role" {
   backend          = vault_mount.pki_intermediate_databases.path
   issuer_ref       = vault_pki_secret_backend_issuer.intermediate_database.issuer_ref
   name             = var.pki_database_langflow_cert_role
