@@ -14,6 +14,8 @@
 locals {
   # Fetch namespace for SSO from Terraform remote state
   namespace_sso = data.terraform_remote_state.gke_man_after.outputs.kubert_sso_namespace
+  # Fetch namespace for Langflow
+  namespace_langflow = data.terraform_remote_state.gke_man_after.outputs.kubert_langflow_namespace
 }
 
 # Create the root PKI backend on Vault for issuing root certificates
@@ -142,6 +144,40 @@ resource "vault_pki_secret_backend_role" "intermediate_database_sso_role" {
       format("%s.%s.svc.cluster.local", var.pki_database_sso_service_name,local.namespace_sso),
       format("*.%s-hl.%s.svc.cluster.local", var.pki_database_sso_service_name,local.namespace_sso),
       format("%s-hl.%s.svc.cluster.local", var.pki_database_sso_service_name,local.namespace_sso)
+  ]
+  server_flag                 = true
+  client_flag                 = true
+}
+
+# Configure a new role for issuing Langflow database certificates under the existing intermediate CA
+resource "vault_pki_secret_backend_role" "intermediate_langflow_database_sso_role" {
+  backend          = vault_mount.pki_intermediate_databases.path
+  issuer_ref       = vault_pki_secret_backend_issuer.intermediate_database.issuer_ref
+  name             = var.pki_database_langflow_cert_role
+  ou               = [var.cert_ou]
+  organization     = [var.cert_organization]
+  country          = [var.cert_country]
+  locality         = [var.cert_locality]
+  province         = [var.cert_province]
+  ttl              = var.pki_database_ttl_seconds
+  max_ttl          = var.pki_database_max_ttl_seconds
+  key_type         = var.pki_database_key_type
+  key_bits         = var.pki_database_key_bits
+  key_usage        = ["DigitalSignature", "KeyAgreement", "KeyEncipherment"]
+  allow_localhost             = true
+  allow_bare_domains          = true
+  allow_subdomains            = true
+  allow_glob_domains          = false
+  allow_any_name              = false
+  enforce_hostnames           = false
+  allow_ip_sans               = true
+  allow_wildcard_certificates = true
+  allowed_domains             = [
+      format("%s",var.pki_database_langflow_service_name), # Reusing the variable, ensure unique service name in variables.tf
+      format("*.%s.%s.svc.cluster.local", var.pki_database_langflow_service_name,local.namespace_langflow), # Use namespace_langflow
+      format("%s.%s.svc.cluster.local", var.pki_database_langflow_service_name,local.namespace_langflow), # Use namespace_langflow
+      format("*.%s-hl.%s.svc.cluster.local", var.pki_database_langflow_service_name,local.namespace_langflow), # Use namespace_langflow
+      format("%s-hl.%s.svc.cluster.local", var.pki_database_langflow_service_name,local.namespace_langflow) # Use namespace_langflow
   ]
   server_flag                 = true
   client_flag                 = true

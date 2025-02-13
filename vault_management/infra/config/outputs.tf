@@ -67,6 +67,16 @@ output "vault_pki_database_sso_issuer_role_path" {
   description = "PKI database SSO intermediate certificate issuer role REST path."
 }
 
+output "pki_database_langflow_service_name" {
+  value = var.pki_database_langflow_service_name
+  description = "Database Langflow service name"
+}
+
+output "vault_pki_database_langflow_issuer_role_path" {
+  value = "${vault_mount.pki_intermediate_databases.path}/issuer/${vault_pki_secret_backend_issuer.intermediate_database.issuer_ref}/issue/${vault_pki_secret_backend_role.intermediate_database_langflow_role.name}"
+  description = "PKI database Langflow intermediate certificate issuer role REST path."
+}
+
 output "vault_database_sso_keycloak_static_role_path" {
   value = var.configure_sso_database ? module.conditional_output[0].vault_database_sso_keycloak_static_role_path : null
   description = "Database Keycloak static role REST path."
