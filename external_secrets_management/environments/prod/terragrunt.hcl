@@ -70,6 +70,9 @@ inputs = {
   vault_database_sso_tls_secret_name = "database-sso-tls"
   vault_database_sso_tls_ttl = "2d"
 
+  vault_database_langflow_tls_secret_name = "database-langflow-tls"
+  vault_database_langflow_tls_ttl = "5d"
+
   vault_keycloak_database_secret_name = "keycloak-database-data"
   vault_keycloak_admin_secret_name    = "keycloak-admin-user"
   vault_keycloak_metrics_secret_name  = "keycloak-metrics-user"
