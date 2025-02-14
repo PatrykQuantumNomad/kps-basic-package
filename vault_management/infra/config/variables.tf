@@ -87,6 +87,15 @@ variable "data_vault_bootstrap_bucket_prefix" {
   type        = string
 }
 
+variable "data_postgresql_langflow_bucket" {
+  description = "TF state GCS bucket for Langflow PostgreSQL deployment."
+  type        = string
+}
+
+variable "data_postgresql_langflow_bucket_prefix" {
+  description = "Folder for the GCS bucket for Langflow PostgreSQL deployment."
+  type        = string
+}
 
 # Auth
 
@@ -296,6 +305,12 @@ variable "kv_lobechat_access_key" {
 
 variable "configure_sso_database" {
   description = "Flag to control the SSO database configuration."
+  type        = bool
+  default     = false
+}
+
+variable "configure_langflow_database" {
+  description = "Flag to control the Langflow database configuration."
   type        = bool
   default     = false
 }

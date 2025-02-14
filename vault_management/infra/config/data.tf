@@ -46,7 +46,7 @@ data "terraform_remote_state" "vault" {
   }
 }
 
-# Retrieve PostgreSQL from TF state
+# Retrieve SSO PostgreSQL from TF state
 data "terraform_remote_state" "postgresql" {
   count   = var.configure_sso_database ? 1 : 0
   backend = "gcs"
@@ -62,5 +62,16 @@ data "terraform_remote_state" "vault_bootstrap" {
   config = {
     bucket = var.data_vault_bootstrap_bucket
     prefix = var.data_vault_bootstrap_bucket_prefix
+  }
+}
+
+
+# Retrieve Langflow PostgreSQL from TF state
+data "terraform_remote_state" "postgresql_langflow" {
+  count   = var.configure_langflow_database ? 1 : 0
+  backend = "gcs"
+  config = {
+    bucket = var.data_postgresql_langflow_bucket
+    prefix = var.data_postgresql_langflow_bucket_prefix
   }
 }

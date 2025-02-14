@@ -52,13 +52,17 @@ inputs = {
   data_vault_bucket          = "tc-tekstack-kps-terraform-state-bucket"
   data_vault_bucket_prefix   = "gke/security/vault/${local.environment}"
 
-  # PostgreSQL TF state config
+  # SSO PostgreSQL TF state config
   data_postgresql_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_postgresql_bucket_prefix = "gke/security/postgresql/${local.environment}"
 
   # Vault bootstrap config TF state config
   data_vault_bootstrap_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_vault_bootstrap_bucket_prefix = "gke/security/vault/${local.environment}/bootstrap"
+
+  # Langflow PostgreSQL TF state config
+  data_postgresql_langflow_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_postgresql_langflow_bucket_prefix = "gke/langflow/postgresql/${local.environment}"
 
   # Kube Auth
   kube_vault_auth_role_name = "pods"
@@ -132,4 +136,5 @@ inputs = {
   google_oauth_client_secret = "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"
 
   configure_sso_database = true # Default to false, change to true once the SSO database is deployed
+  configure_langflow_database = true # Default to false, change to true once the Langflow database is deployed
 }
