@@ -65,6 +65,11 @@ output "vault_internal_ingress_url" {
 }
 
 output "vault_mount_path_database_sso_secret" {
-  value       = var.configure_sso_database ? module.conditional_output[0].vault_mount_path_database_sso_secret : null
+  value       = var.configure_sso_database ? module.conditional_output_sso[0].vault_mount_path_database_secret : null
   description = "Mount path for the database SSO secret."
+}
+
+output "vault_mount_path_database_langflow_secret" {
+  value       = var.configure_langflow_database ? module.conditional_output_langflow[0].vault_mount_path_database_secret : null
+  description = "Mount path for the database Langflow secret."
 }

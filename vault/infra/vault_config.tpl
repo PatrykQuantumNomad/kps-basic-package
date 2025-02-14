@@ -61,6 +61,11 @@ server:
       secret:
         secretName: "${database_sso_tls_secret_name}"
     %{ endif }
+    %{ if configure_langflow_database }
+    - name: "database-langflow"
+      secret:
+        secretName: "${database_langflow_tls_secret_name}"
+    %{ endif }
   volumeMounts:
     - name: "certs"
       readOnly: true
@@ -74,6 +79,11 @@ server:
     - name: "database-sso"
       readOnly: true
       mountPath: "${database_sso_volume_mount_path}"
+    %{ endif }
+    %{ if configure_langflow_database }
+    - name: "database-langflow"
+      readOnly: true
+      mountPath: "${database_langflow_volume_mount_path}"
     %{ endif }
   extraEnvironmentVars:
     VAULT_CACERT: "${vault_cert_path}/ca.crt"

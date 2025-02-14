@@ -282,3 +282,14 @@ variable "configure_sso_database" {
   type        = bool
   default     = false
 }
+
+variable "configure_langflow_database" {
+  description = "Flag to control the Langflow database configuration."
+  type        = bool
+  default     = false
+}
+
+variable "database_langflow_volume_mount_path" {
+  description = "Volume mount path for database Langflow secret."
+  type        = string
+}
