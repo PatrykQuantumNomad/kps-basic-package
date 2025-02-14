@@ -149,9 +149,11 @@ inputs = {
   }
 
   database_sso_volume_mount_path = "/vault/database_sso"
+  database_langflow_volume_mount_path = "/vault/database_langflow"
 
   prometheus_retention_time = "24h"
 
-  configure_sso_database = true # Default to flas, change to true once the SSO database is deployed
+  configure_sso_database = true # Default to false, change to true once the SSO database is deployed
   enable_metrics = true  # Default to false, change to true after observability tools are deployed
+  configure_langflow_database = true # Default to false, change to true once the Langflow database is deployed
 }
