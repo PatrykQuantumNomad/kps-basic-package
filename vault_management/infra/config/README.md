@@ -10,6 +10,7 @@
 | cert\_province | Specifies the ST (Province) values in the subject field of the resulting certificate. | `string` | n/a | yes |
 | cluster\_location | Cluster zone or region. | `string` | n/a | yes |
 | cluster\_name | Cluster name. | `string` | n/a | yes |
+| configure\_langflow\_database | Flag to control the Langflow database configuration. | `bool` | `false` | no |
 | configure\_sso\_database | Flag to control the SSO database configuration. | `bool` | `false` | no |
 | data\_gke\_man\_after\_bucket | TF state GCS bucket for GKE management after Vault deployment. | `string` | n/a | yes |
 | data\_gke\_man\_after\_bucket\_prefix | Folder for the GCS bucket for GKE management after Vault deployment. | `string` | n/a | yes |
@@ -17,10 +18,18 @@
 | data\_gke\_man\_bucket\_prefix | Folder for the GCS bucket for GKE management. | `string` | n/a | yes |
 | data\_postgresql\_bucket | TF state GCS bucket for PostgreSQL deployment. | `string` | n/a | yes |
 | data\_postgresql\_bucket\_prefix | Folder for the GCS bucket for PostgreSQL deployment. | `string` | n/a | yes |
+| data\_postgresql\_langflow\_bucket | TF state GCS bucket for Langflow PostgreSQL deployment. | `string` | n/a | yes |
+| data\_postgresql\_langflow\_bucket\_prefix | Folder for the GCS bucket for Langflow PostgreSQL deployment. | `string` | n/a | yes |
 | data\_vault\_bootstrap\_bucket | TF state GCS bucket for Vault bootstrap config. | `string` | n/a | yes |
 | data\_vault\_bootstrap\_bucket\_prefix | Folder for the GCS bucket for Vault bootstrap config. | `string` | n/a | yes |
 | data\_vault\_bucket | TF state GCS bucket for Vault deployment. | `string` | n/a | yes |
 | data\_vault\_bucket\_prefix | Folder for the GCS bucket for Vault deployment. | `string` | n/a | yes |
+| database\_langflow\_ide\_static\_role | Name of the Langflow IDE static role | `string` | n/a | yes |
+| database\_langflow\_metrics\_static\_role | Name of the Metrics static role for Langflow Database. | `string` | n/a | yes |
+| database\_langflow\_role\_default\_ttl | LangFlow PostgreSQL dynamic role time to live. | `number` | n/a | yes |
+| database\_langflow\_role\_max\_ttl | LangFlow PostgreSQL dynamic role max time to live. | `number` | n/a | yes |
+| database\_langflow\_role\_name | Vault Langflow database role name. | `string` | n/a | yes |
+| database\_langflow\_static\_role\_rotation\_period | LangFlow PostgreSQL keycloak static role rotation period. | `number` | n/a | yes |
 | database\_path | Vault database mount path. | `string` | n/a | yes |
 | database\_sso\_keycloak\_static\_role | Name of the Keycloak static role | `string` | n/a | yes |
 | database\_sso\_metrics\_static\_role | Name of the Metrics static role | `string` | n/a | yes |
@@ -48,6 +57,8 @@
 | password\_policy | Vault password policy. | `string` | n/a | yes |
 | pki\_database\_key\_bits | Specifies the number of bits to use. This must be changed to a valid value if the key\_type is ec, e.g., 224, 256, 384 or 521. | `string` | n/a | yes |
 | pki\_database\_key\_type | Specifies the desired key type; must be rsa, ed25519 or ec. | `string` | n/a | yes |
+| pki\_database\_langflow\_cert\_role | Langflow databases backend role name for PKI intermediate cert. | `string` | n/a | yes |
+| pki\_database\_langflow\_service\_name | Langflow database service name used for cert allow domain. | `string` | n/a | yes |
 | pki\_database\_max\_ttl\_seconds | Databases intermediate PKI max time to live in seconds. | `number` | n/a | yes |
 | pki\_database\_sso\_cert\_role | SSO databases backend role name for PKI intermediate cert. | `string` | n/a | yes |
 | pki\_database\_sso\_service\_name | SSO database service name used for cert allow domain. | `string` | n/a | yes |
@@ -77,11 +88,15 @@
 | kv\_path\_slack\_webhook\_critical | KV secret engine path for Slack webhook CRITICAL. |
 | kv\_path\_slack\_webhook\_info | KV secret engine path for Slack webhook INFO. |
 | kv\_path\_slack\_webhook\_warning | KV secret engine path for Slack webhook WARNING. |
+| pki\_database\_langflow\_service\_name | Database Langflow service name |
 | pki\_database\_sso\_service\_name | Database SSO service name |
+| vault\_database\_langflow\_ide\_static\_role\_path | Database Langflow IDE static role REST path. |
+| vault\_database\_langflow\_metrics\_static\_role\_path | Database Langflow Metrics static role REST path. |
 | vault\_database\_sso\_keycloak\_static\_role\_path | Database Keycloak static role REST path. |
 | vault\_database\_sso\_metrics\_static\_role\_path | Database Metrics static role REST path. |
 | vault\_kubernetes\_path | Vault Kubernetes auth mount path. |
 | vault\_kv\_2\_path | Vault Key/Value 2 path. |
+| vault\_pki\_database\_langflow\_issuer\_role\_path | PKI database Langflow intermediate certificate issuer role REST path. |
 | vault\_pki\_database\_sso\_issuer\_role\_path | PKI database SSO intermediate certificate issuer role REST path. |
 
 <!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->

@@ -52,13 +52,17 @@ inputs = {
   data_vault_bucket          = "tc-tekstack-kps-terraform-state-bucket"
   data_vault_bucket_prefix   = "gke/security/vault/${local.environment}"
 
-  # PostgreSQL TF state config
+  # SSO PostgreSQL TF state config
   data_postgresql_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_postgresql_bucket_prefix = "gke/security/postgresql/${local.environment}"
 
   # Vault bootstrap config TF state config
   data_vault_bootstrap_bucket        = "tc-tekstack-kps-terraform-state-bucket"
   data_vault_bootstrap_bucket_prefix = "gke/security/vault/${local.environment}/bootstrap"
+
+  # Langflow PostgreSQL TF state config
+  data_postgresql_langflow_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_postgresql_langflow_bucket_prefix = "gke/langflow/postgresql/${local.environment}"
 
   # Kube Auth
   kube_vault_auth_role_name = "pods"
@@ -89,6 +93,9 @@ inputs = {
   pki_database_ttl_seconds     = 2592000 # 60*60*24*30 30 days
   pki_database_max_ttl_seconds = 5184000 # 60*60*24*60 60 days
 
+  # Database config
+  database_path = "database"
+
   ## SSO Database Certs
   pki_database_sso_cert_role    = "kubert-database-sso-cert-backend-role"
   pki_database_sso_service_name = "postgresql-sso"
@@ -102,9 +109,12 @@ inputs = {
   ## Langflow Database
   pki_database_langflow_cert_role    = "kubert-database-langflow-cert-backend-role"
   pki_database_langflow_service_name = "postgresql-langflow"
-
-  # Database config
-  database_path = "database"
+  database_langflow_role_name = "database-langflow-role"
+  database_langflow_ide_static_role = "database-langflow-ide-static-role"
+  database_langflow_metrics_static_role  = "database-langflow-metrics-static-role"
+  database_langflow_role_default_ttl = 345600 # 60*60*24*5 5 days
+  database_langflow_role_max_ttl     = 604800 # 60*60*24*7 7 days
+  database_langflow_static_role_rotation_period = 172800 # 60*60*48 every 48h
 
   # Password Policy for Vault
   password_policy = "kps-password-policy"
@@ -132,4 +142,5 @@ inputs = {
   google_oauth_client_secret = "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"
 
   configure_sso_database = true # Default to false, change to true once the SSO database is deployed
+  configure_langflow_database = true # Default to false, change to true once the Langflow database is deployed
 }
