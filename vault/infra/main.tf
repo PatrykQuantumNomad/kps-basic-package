@@ -25,6 +25,7 @@ locals {
   values_config = templatefile("${path.module}/vault_config.tpl", {
     enable_metrics = var.enable_metrics
     configure_sso_database = var.configure_sso_database
+    configure_langflow_database = var.configure_langflow_database
     prometheus_retention_time = var.prometheus_retention_time
     vault_data_mount_path = var.vault_data_mount_path
     fullname_override = var.fullname_override
@@ -39,7 +40,9 @@ locals {
     sa_secret_name = local.sa_secret_name
     vault_init_script_config_name = local.vault_init_script_config_name
     database_sso_tls_secret_name = var.configure_sso_database ? try(data.terraform_remote_state.es_man[0].outputs.database_sso_tls_secret_name, null) : ""
+    database_langflow_tls_secret_name = var.configure_langflow_database ? try(data.terraform_remote_state.es_man[0].outputs.database_langflow_tls_secret_name, null) : ""
     database_sso_volume_mount_path = var.database_sso_volume_mount_path
+    database_langflow_volume_mount_path = var.database_langflow_volume_mount_path
     vault_init_script_file = local.vault_init_script_file
   })
 }
@@ -178,9 +181,16 @@ module "kubectl" {
 }
 
 
-module "conditional_output" {
+module "conditional_output_sso" {
   source                          = "./modules/conditional_output"
-  database_sso_volume_mount_path = var.database_sso_volume_mount_path
+  database_volume_mount_path = var.database_sso_volume_mount_path
 
   count = var.configure_sso_database ? 1 : 0
+}
+
+module "conditional_output_langflow" {
+  source                          = "./modules/conditional_output"
+  database_volume_mount_path = var.database_langflow_volume_mount_path
+
+  count = var.configure_langflow_database ? 1 : 0
 }
