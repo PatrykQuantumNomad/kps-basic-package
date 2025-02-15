@@ -242,6 +242,36 @@ variable "database_sso_static_role_rotation_period" {
   description = "PostgreSQL keycloak static role rotation period."
 }
 
+variable "database_langflow_role_name" {
+  description = "Vault Langflow database role name."
+  type        = string
+}
+
+variable "database_langflow_ide_static_role" {
+  description = "Name of the Langflow IDE static role"
+  type        = string
+}
+
+variable "database_langflow_metrics_static_role" {
+  description = "Name of the Metrics static role for Langflow Database."
+  type        = string
+}
+
+variable "database_langflow_role_default_ttl" {
+  type        = number
+  description = "LangFlow PostgreSQL dynamic role time to live."
+}
+
+variable "database_langflow_role_max_ttl" {
+  type        = number
+  description = "LangFlow PostgreSQL dynamic role max time to live."
+}
+
+variable "database_langflow_static_role_rotation_period" {
+  type        = number
+  description = "LangFlow PostgreSQL keycloak static role rotation period."
+}
+
 variable "password_policy" {
   description = "Vault password policy."
   type        = string

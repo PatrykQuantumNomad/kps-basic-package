@@ -96,10 +96,18 @@ resource "vault_kubernetes_auth_backend_role" "kube_role_config" {
   token_policies                   = ["${vault_policy.generic_pod_policy.name}"]
 }
 
-module "conditional_output" {
+module "conditional_output_sso" {
   source                          = "./modules/conditional_output"
 
-  vault_database_sso_keycloak_static_role_path_rest = "${vault_mount.database[0].path}/static-creds/${vault_database_secret_backend_static_role.postgresql_sso_keycloak[0].name}"
-  vault_database_sso_metrics_static_role_path_rest = "${vault_mount.database[0].path}/static-creds/${vault_database_secret_backend_static_role.postgresql_sso_metrics[0].name}"
+  vault_database_static_role_path_rest = "${vault_mount.database[0].path}/static-creds/${vault_database_secret_backend_static_role.postgresql_sso_keycloak[0].name}"
+  vault_database_metrics_static_role_path_rest = "${vault_mount.database[0].path}/static-creds/${vault_database_secret_backend_static_role.postgresql_sso_metrics[0].name}"
   count = var.configure_sso_database ? 1 : 0
+}
+
+module "conditional_output_langflow" {
+  source                          = "./modules/conditional_output"
+
+  vault_database_static_role_path_rest = "${vault_mount.database[0].path}/static-creds/${vault_database_secret_backend_static_role.postgresql_langflow_ide[0].name}"
+  vault_database_metrics_static_role_path_rest = "${vault_mount.database[0].path}/static-creds/${vault_database_secret_backend_static_role.postgresql_langflow_metrics[0].name}"
+  count = var.configure_langflow_database ? 1 : 0
 }
