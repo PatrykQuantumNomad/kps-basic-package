@@ -78,11 +78,11 @@ output "vault_pki_database_langflow_issuer_role_path" {
 }
 
 output "vault_database_sso_keycloak_static_role_path" {
-  value = var.configure_sso_database ? module.conditional_output[0].vault_database_static_role_path : null
+  value = var.configure_sso_database ? module.conditional_output_sso[0].vault_database_static_role_path : null
   description = "Database Keycloak static role REST path."
 }
 output "vault_database_sso_metrics_static_role_path" {
-  value = var.configure_sso_database ? module.conditional_output[0].vault_database_metrics_static_role_path : null
+  value = var.configure_sso_database ? module.conditional_output_sso[0].vault_database_metrics_static_role_path : null
   description = "Database Metrics static role REST path."
 }
 
@@ -92,10 +92,10 @@ output "kv_path_google_oauth" {
 }
 
 output "vault_database_langflow_ide_static_role_path" {
-  value = var.configure_langflow_database ? module.conditional_output[0].vault_database_static_role_path : null
+  value = var.configure_langflow_database ? module.conditional_output_langflow[0].vault_database_static_role_path : null
   description = "Database Langflow IDE static role REST path."
 }
 output "vault_database_langflow_metrics_static_role_path" {
-  value = var.configure_langflow_database ? module.conditional_output[0].vault_database_metrics_static_role_path : null
+  value = var.configure_langflow_database ? module.conditional_output_langflow[0].vault_database_metrics_static_role_path : null
   description = "Database Langflow Metrics static role REST path."
 }
