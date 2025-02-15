@@ -32,6 +32,8 @@
 | opencost\_secret\_name | Name of OpenCost secret | `string` | n/a | yes |
 | project\_id | Project ID. | `string` | n/a | yes |
 | serpapi\_api\_key | SerpAPI API key, use for REST Google searches. | `string` | n/a | yes |
+| vault\_database\_langflow\_tls\_secret\_name | Name of the secret where the Vault certificated is stored for Langflow database. | `string` | n/a | yes |
+| vault\_database\_langflow\_tls\_ttl | The time after which this certificate will no longer be valid for langflow database. | `string` | n/a | yes |
 | vault\_database\_sso\_tls\_secret\_name | Name of the secret where the Vault certificated is stored. | `string` | n/a | yes |
 | vault\_database\_sso\_tls\_ttl | The time after which this certificate will no longer be valid. | `string` | n/a | yes |
 | vault\_grafana\_admin\_secret\_name | The secret name of Kubernetes secret that contains Grafana admin user credentials. | `string` | n/a | yes |
@@ -45,6 +47,7 @@
 | Name | Description |
 |------|-------------|
 | alertmanager\_secret\_name | Alertmanager Oauth2 proxy secret name. |
+| database\_langflow\_tls\_secret\_name | Name of the secret that contains the TLS for Langflow PostgreSQL in Langflow namespace. |
 | database\_sso\_tls\_secret\_name | Name of the secret that contains the TLS for PostgreSQL in SSO namespace. |
 | grafana\_admin\_secret\_name | Name of the secret that contains Grafana user admin credentials. |
 | grafana\_admin\_secret\_password\_key | Secret key for Grafana admin password. |
