@@ -13,7 +13,8 @@
 locals {
   # SSO Database config
   database_sso_host = format("%s.%s.svc.cluster.local", var.pki_database_sso_service_name,local.namespace_sso)
-  database_sso_name =  try(data.terraform_remote_state.postgresql[0].outputs.database_name, null)
+  database_sso_name = try(data.terraform_remote_state.postgresql[0].outputs.database_name, null)
+  database_sso_port = try(data.terraform_remote_state.postgresql[0].outputs.database_port, null)
   database_sso_username = try(data.terraform_remote_state.postgresql[0].outputs.database_username, null)
   database_sso_temp_password = try(data.terraform_remote_state.postgresql[0].outputs.temp_password, null)
   database_sso_metrics_username = try(data.terraform_remote_state.postgresql[0].outputs.database_username_metrics, null)
@@ -21,7 +22,8 @@ locals {
 
   # Langflow Database config
   database_langflow_host = format("%s.%s.svc.cluster.local", var.pki_database_langflow_service_name,local.namespace_langflow)
-  database_langflow_name =  try(data.terraform_remote_state.postgresql_langflow[0].outputs.database_name, null)
+  database_langflow_name = try(data.terraform_remote_state.postgresql_langflow[0].outputs.database_name, null)
+  database_langflow_port = try(data.terraform_remote_state.postgresql_langflow[0].outputs.database_port, null)
   database_langflow_username = try(data.terraform_remote_state.postgresql_langflow[0].outputs.database_username, null)
   database_langflow_temp_password = try(data.terraform_remote_state.postgresql_langflow[0].outputs.temp_password, null)
   database_langflow_metrics_username = try(data.terraform_remote_state.postgresql_langflow[0].outputs.database_username_metrics, null)
@@ -45,7 +47,7 @@ resource "vault_database_secret_backend_connection" "postgres_sso" {
   allowed_roles = [var.database_sso_role_name, var.database_sso_keycloak_static_role, var.database_sso_metrics_static_role]
 
   postgresql {
-    connection_url = "postgres://{{username}}:{{password}}@${local.database_sso_host}:5432/${local.database_sso_name}?sslmode=verify-full&sslrootcert=${local.database_sso_secret_mount_path}/ca.crt&sslcert=${local.database_sso_secret_mount_path}/tls.crt&sslkey=${local.database_sso_secret_mount_path}/tls.key"
+    connection_url = "postgres://{{username}}:{{password}}@${local.database_sso_host}:${local.database_sso_port}/${local.database_sso_name}?sslmode=verify-full&sslrootcert=${local.database_sso_secret_mount_path}/ca.crt&sslcert=${local.database_sso_secret_mount_path}/tls.crt&sslkey=${local.database_sso_secret_mount_path}/tls.key"
     max_open_connections = 100
     max_idle_connections = 10
     max_connection_lifetime = 0
@@ -63,7 +65,7 @@ resource "vault_database_secret_backend_connection" "postgres_langflow" {
   allowed_roles = [var.database_langflow_role_name, var.database_langflow_ide_static_role, var.database_langflow_metrics_static_role]
 
   postgresql {
-    connection_url = "postgres://{{username}}:{{password}}@${local.database_langflow_host}:5432/${local.database_langflow_name}?sslmode=verify-full&sslrootcert=${local.database_langflow_secret_mount_path}/ca.crt&sslcert=${local.database_langflow_secret_mount_path}/tls.crt&sslkey=${local.database_langflow_secret_mount_path}/tls.key"
+    connection_url = "postgres://{{username}}:{{password}}@${local.database_langflow_host}:${local.database_langflow_port}/${local.database_langflow_name}?sslmode=verify-full&sslrootcert=${local.database_langflow_secret_mount_path}/ca.crt&sslcert=${local.database_langflow_secret_mount_path}/tls.crt&sslkey=${local.database_langflow_secret_mount_path}/tls.key"
     max_open_connections = 100
     max_idle_connections = 10
     max_connection_lifetime = 0
