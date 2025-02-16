@@ -91,8 +91,11 @@ inputs = {
 
   opencost_secret_name = "opencost-oauth"
 
-  configure_sso_database = true # Default to flas, change to true once the SSO database is deployed
+  configure_sso_database = true # Default to false, change to true once the SSO database is deployed
+  configure_langflow_database = true # Default to false, change to true once the SSO database is deployed
   configure_keycloak = true # Default to false, change to true after keycloak database is deployed
 
   ollama_secret_name = "ollama-oauth"
+
+  vault_langflow_ide_database_secret_name = "langflow-ide-database-data"
 }

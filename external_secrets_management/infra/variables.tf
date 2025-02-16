@@ -195,7 +195,18 @@ variable "configure_sso_database" {
   default     = false
 }
 
+variable "configure_langflow_database" {
+  description = "Flag to control the Langflow database configuration."
+  type        = bool
+  default     = false
+}
+
 variable "ollama_secret_name" {
   type        = string
   description = "Name of Ollama Keycloak Client secret"
+}
+
+variable "vault_langflow_ide_database_secret_name" {
+  description = "The name of the Langflow IDE database secret where Langflow database data is stored."
+  type        = string
 }
