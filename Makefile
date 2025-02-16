@@ -41,3 +41,12 @@ start_proxy: ## Start SSH Tunnel/Proxy
 .PHONY: stop_proxy
 stop_proxy: ## Stop SSH Tunnel/Proxy
 	@./scripts/stop_ssh_tunnel.sh
+
+# Check TLS certificates using check_certs.sh
+.PHONY: check_certs
+check_certs: ## Check TLS certificate expiry dates using check_certs.sh. Usage: make check_certs SECRET=<secret-name> [NAMESPACE=<namespace>]
+	@if [ -z "$(SECRET)" ]; then \
+		echo "Usage: make check_certs SECRET=<secret-name> [NAMESPACE=<namespace>]"; \
+		exit 1; \
+	fi
+	@./scripts/check_certs.sh $(SECRET) $(NAMESPACE)

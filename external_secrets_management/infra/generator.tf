@@ -86,7 +86,7 @@ resource "kubernetes_manifest" "vault_pki_generator_langflow_database" {
         "ip_sans" = "127.0.0.1"
         "format" = "pem"
         "private_key_format" = "pem"
-        "ttl" = var.vault_database_sso_tls_ttl
+        "ttl" = var.vault_database_langflow_tls_ttl
       }
       "provider" = {
         "server" = data.terraform_remote_state.vault.outputs.vault_url
