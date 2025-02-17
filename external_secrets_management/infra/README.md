@@ -7,6 +7,7 @@
 | cluster\_location | Cluster zone or region. | `string` | n/a | yes |
 | cluster\_name | Cluster name. | `string` | n/a | yes |
 | configure\_keycloak | Flag to control Keycloak resource creation | `bool` | `false` | no |
+| configure\_langflow\_database | Flag to control the Langflow database configuration. | `bool` | `false` | no |
 | configure\_sso\_database | Flag to control the SSO database configuration. | `bool` | `false` | no |
 | data\_database\_sso\_bucket | TF state GCS bucket for Database SSO deployment. | `string` | n/a | yes |
 | data\_database\_sso\_bucket\_prefix | Folder for the GCS bucket for Database SSO deployment. | `string` | n/a | yes |
@@ -18,6 +19,8 @@
 | data\_kc\_bucket\_prefix | Folder for the GCS bucket for Keycloak | `string` | n/a | yes |
 | data\_kc\_man\_bucket | TF state GCS bucket for Keycloak management | `string` | n/a | yes |
 | data\_kc\_man\_bucket\_prefix | Folder for the GCS bucket for Keycloak management | `string` | n/a | yes |
+| data\_postgresql\_langflow\_bucket | TF state GCS bucket for Langflow PostgreSQL deployment. | `string` | n/a | yes |
+| data\_postgresql\_langflow\_bucket\_prefix | Folder for the GCS bucket for Langflow PostgreSQL deployment. | `string` | n/a | yes |
 | data\_vault\_bucket | TF state GCS bucket for Vault deployment. | `string` | n/a | yes |
 | data\_vault\_bucket\_prefix | Folder for the GCS bucket for Vault deployment. | `string` | n/a | yes |
 | data\_vault\_config\_bucket | TF state GCS bucket for Vault configuration. | `string` | n/a | yes |
@@ -40,6 +43,8 @@
 | vault\_keycloak\_admin\_secret\_name | The secret name of Kubernetes secret that contains Keycloak admin user credentials. | `string` | n/a | yes |
 | vault\_keycloak\_database\_secret\_name | The name of the Kubernetes secret where Keycloak database data is stored. | `string` | n/a | yes |
 | vault\_keycloak\_metrics\_secret\_name | The name of the Kubernetes secret where Keycloak Metrics user data is stored. | `string` | n/a | yes |
+| vault\_langflow\_ide\_database\_secret\_name | The name of the Langflow IDE database secret where Langflow database data is stored. | `string` | n/a | yes |
+| vault\_langflow\_metrics\_secret\_name | The name of the Kubernetes secret where Langflow Metrics user data is stored. | `string` | n/a | yes |
 | vault\_lobechat\_secret\_name | The secret name of Kubernetes secret that contains Lobe chat credentials. | `string` | n/a | yes |
 
 ## Outputs
@@ -58,6 +63,10 @@
 | keycloak\_database\_secret\_name | Name of the secret that contains database data for Keycloak. |
 | keycloak\_metrics\_database\_secret\_keys | Secret key names for the database keycloak metrics secret. |
 | keycloak\_metrics\_secret\_name | Name of the secret that contains Keycloak Metrics user credentials. |
+| langflow\_database\_secret\_keys | Secret key names for the Langflow IDE database secret. |
+| langflow\_database\_secret\_name | Name of the secret that contains database data for Langflow IDE. |
+| langflow\_metrics\_database\_secret\_keys | Secret key names for the Langflow IDE database metrics secret. |
+| langflow\_metrics\_secret\_name | Name of the secret that contains Langflow Metrics database user credentials. |
 | lobechat\_secret\_name | Lobe chat credentials secret name. |
 | ollama\_secret\_name | Ollama Oauth2 proxy secret name. |
 | opencost\_secret\_name | OpenCost Oauth2 proxy secret name. |
