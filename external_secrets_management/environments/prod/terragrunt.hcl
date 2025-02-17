@@ -67,6 +67,10 @@ inputs = {
   data_kc_bucket = "tc-tekstack-kps-terraform-state-bucket"
   data_kc_bucket_prefix = "gke/security/keycloak/${local.environment}"
 
+  # Langflow PostgreSQL TF state config
+  data_postgresql_langflow_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_postgresql_langflow_bucket_prefix = "gke/langflow/postgresql/${local.environment}"
+
   vault_database_sso_tls_secret_name = "database-sso-tls"
   vault_database_sso_tls_ttl = "2d"
 
@@ -91,8 +95,12 @@ inputs = {
 
   opencost_secret_name = "opencost-oauth"
 
-  configure_sso_database = true # Default to flas, change to true once the SSO database is deployed
+  configure_sso_database = true # Default to false, change to true once the SSO database is deployed
+  configure_langflow_database = true # Default to false, change to true once the SSO database is deployed
   configure_keycloak = true # Default to false, change to true after keycloak database is deployed
 
   ollama_secret_name = "ollama-oauth"
+
+  vault_langflow_ide_database_secret_name = "langflow-ide-database-data"
+  vault_langflow_metrics_secret_name = "langflow-metrics-user"
 }

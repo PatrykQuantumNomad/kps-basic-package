@@ -101,6 +101,16 @@ variable "data_kc_bucket_prefix" {
   type        = string
 }
 
+variable "data_postgresql_langflow_bucket" {
+  description = "TF state GCS bucket for Langflow PostgreSQL deployment."
+  type        = string
+}
+
+variable "data_postgresql_langflow_bucket_prefix" {
+  description = "Folder for the GCS bucket for Langflow PostgreSQL deployment."
+  type        = string
+}
+
 # Secret properties
 
 variable "vault_database_sso_tls_secret_name" {
@@ -195,7 +205,23 @@ variable "configure_sso_database" {
   default     = false
 }
 
+variable "configure_langflow_database" {
+  description = "Flag to control the Langflow database configuration."
+  type        = bool
+  default     = false
+}
+
 variable "ollama_secret_name" {
   type        = string
   description = "Name of Ollama Keycloak Client secret"
+}
+
+variable "vault_langflow_ide_database_secret_name" {
+  description = "The name of the Langflow IDE database secret where Langflow database data is stored."
+  type        = string
+}
+
+variable "vault_langflow_metrics_secret_name" {
+  description = "The name of the Kubernetes secret where Langflow Metrics user data is stored."
+  type        = string
 }

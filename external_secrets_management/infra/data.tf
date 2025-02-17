@@ -82,3 +82,13 @@ data "terraform_remote_state" "kc" {
     prefix = var.data_kc_bucket_prefix
   }
 }
+
+# Retrieve Database Langflow config from TF state
+data "terraform_remote_state" "database_langflow" {
+  count   = var.configure_langflow_database ? 1 : 0
+  backend = "gcs"
+  config = {
+    bucket = var.data_postgresql_langflow_bucket
+    prefix = var.data_postgresql_langflow_bucket_prefix
+  }
+}

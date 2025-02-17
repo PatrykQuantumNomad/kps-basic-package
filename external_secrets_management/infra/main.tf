@@ -29,10 +29,16 @@ locals {
   vault_langflow_generator_name = "vault-database-langflow-pki"
   vault_keycloak_database_name = "vault-keycloak-database-role"
   vault_keycloak_metrics_database_name = "vault-keycloak-metrics-database-role"
+  vault_langflow_ide_database_name = "vault-langflow-ide-database-role"
+  vault_langflow_metrics_database_name = "vault-langflow-metrics-database-role"
 
   # Database service details, fetched from the database SSO Terraform state
   database_sso_name = try(data.terraform_remote_state.database_sso[0].outputs.database_name, null)
   database_sso_port = try(data.terraform_remote_state.database_sso[0].outputs.database_port, null)
+
+  # Database service details, fetched from the database Langflow Terraform state
+  database_langflow_name = try(data.terraform_remote_state.database_langflow[0].outputs.database_name, null)
+  database_langflow_port = try(data.terraform_remote_state.database_langflow[0].outputs.database_port, null)
 
   # The name of the SecretStore custom resource representing Vault
   vault_secret_store_name = "vault-backend"
@@ -47,6 +53,20 @@ locals {
   }
 
   database_sso_metrics_data_keys = {
+    user_key = "db-username"
+    password_key = "db-password"
+  }
+
+  # Key mappings for Langflow IDE database connection details in the generated Kubernetes secret
+  database_langflow_data_keys = {
+    host_key = "db-host"
+    port_key = "db-port"
+    database_key = "db-name"
+    user_key = "db-username"
+    password_key = "db-password"
+  }
+
+  database_langflow_metrics_data_keys = {
     user_key = "db-username"
     password_key = "db-password"
   }
@@ -589,6 +609,81 @@ resource "kubernetes_manifest" "ollama_oauth_secret" {
         "remoteRef" = {
           "key" = local.ollama_secret_path
           "property" = "${data.terraform_remote_state.kc_man[0].outputs.kc_client_client_secret_key}"
+        }
+      }]
+    }
+  }
+}
+
+# External secret for Langflow IDE database credentials
+resource "kubernetes_manifest" "langflow_database_external_secret" {
+  count   = var.configure_langflow_database ? 1 : 0
+  manifest = {
+    "apiVersion" = "external-secrets.io/v1beta1"
+    "kind" = "ExternalSecret"
+    "metadata" = {
+      "name" = local.vault_langflow_ide_database_name
+      "namespace" = local.namespace_sso
+    }
+    "spec" = {
+      "refreshInterval" = "8h" # every 8 hours
+      "target" = {
+        "name" = var.vault_langflow_ide_database_secret_name
+        "template" = {
+          "type" = "Opaque"
+          "metadata" = {}
+          "data" = {
+            "${local.database_langflow_data_keys.database_key}" = "${local.database_langflow_name}"
+            "${local.database_langflow_data_keys.user_key}" = "{{ .username }}"
+            "${local.database_langflow_data_keys.password_key}" = "{{ .password }}"
+            "${local.database_langflow_data_keys.host_key}" = format("%s.%s.svc.cluster.local", local.database_langflow_service_name,local.namespace_langflow)
+            "${local.database_langflow_data_keys.port_key}" = "${local.database_langflow_port}"
+          }
+        }
+      }
+      "dataFrom" = [{
+        "sourceRef" = {
+          "generatorRef" = {
+            "apiVersion" = "generators.external-secrets.io/v1alpha1"
+            "kind" = "VaultDynamicSecret"
+            "name" = local.vault_langflow_ide_database_name
+          }
+        }
+      }]
+    }
+  }
+}
+
+# External secret for Langflow database metrics credentials
+resource "kubernetes_manifest" "langflow_metrics_database_external_secret" {
+  count   = var.configure_langflow_database ? 1 : 0
+  manifest = {
+    "apiVersion" = "external-secrets.io/v1beta1"
+    "kind" = "ExternalSecret"
+    "metadata" = {
+      "name" = local.vault_langflow_metrics_database_name
+      "namespace" = local.namespace_langflow
+    }
+    "spec" = {
+      "refreshInterval" = "8h" # every 8 hours
+      "target" = {
+        "name" = var.vault_langflow_metrics_secret_name
+        "template" = {
+          "type" = "Opaque"
+          "metadata" = {}
+          "data" = {
+            "${local.database_langflow_metrics_data_keys.user_key}" = "{{ .username }}"
+            "${local.database_langflow_metrics_data_keys.password_key}" = "{{ .password }}"
+          }
+        }
+      }
+      "dataFrom" = [{
+        "sourceRef" = {
+          "generatorRef" = {
+            "apiVersion" = "generators.external-secrets.io/v1alpha1"
+            "kind" = "VaultDynamicSecret"
+            "name" = local.vault_langflow_metrics_database_name
+          }
         }
       }]
     }

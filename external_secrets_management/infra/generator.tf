@@ -200,3 +200,83 @@ resource "kubernetes_manifest" "vault_database_sso_static_role_generator_metrics
     }
   }
 }
+
+resource "kubernetes_manifest" "vault_database_langflow_static_role_generator" {
+  count   = var.configure_langflow_database ? 1 : 0
+  manifest = {
+    "apiVersion" = "generators.external-secrets.io/v1alpha1"
+    "kind" = "VaultDynamicSecret"
+    "metadata" = {
+      "name" = local.vault_langflow_ide_database_name
+      "namespace" = local.namespace_langflow
+    }
+    "spec" = {
+      "method" = "GET"
+      "path" = data.terraform_remote_state.vault_config.outputs.vault_database_langflow_ide_static_role_path
+      "provider" = {
+        "server" = data.terraform_remote_state.vault.outputs.vault_url
+        "caProvider" = {
+          "name" = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
+          "key"  = "ca.crt"
+          "type" = "Secret"
+        }
+        "tls" = {
+          "certSecretRef" = {
+            "name" = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
+            "key"  = "tls.crt"
+          }
+          "keySecretRef" = {
+            "name" = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
+            "key"  = "tls.key"
+          }
+        }
+        "auth" = {
+          "kubernetes" = {
+            "role" = data.terraform_remote_state.vault_config.outputs.generic_kubernetes_vault_auth_role_name
+            "mountPath" = data.terraform_remote_state.vault_config.outputs.vault_kubernetes_path
+          }
+        }
+      }
+    }
+  }
+}
+
+resource "kubernetes_manifest" "vault_database_langflow_static_role_generator_metrics" {
+  count   = var.configure_langflow_database ? 1 : 0
+  manifest = {
+    "apiVersion" = "generators.external-secrets.io/v1alpha1"
+    "kind" = "VaultDynamicSecret"
+    "metadata" = {
+      "name" = local.vault_langflow_metrics_database_name
+      "namespace" = local.namespace_langflow
+    }
+    "spec" = {
+      "method" = "GET"
+      "path" = data.terraform_remote_state.vault_config.outputs.vault_database_langflow_metrics_static_role_path
+      "provider" = {
+        "server" = data.terraform_remote_state.vault.outputs.vault_url
+        "caProvider" = {
+          "name" = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
+          "key"  = "ca.crt"
+          "type" = "Secret"
+        }
+        "tls" = {
+          "certSecretRef" = {
+            "name" = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
+            "key"  = "tls.crt"
+          }
+          "keySecretRef" = {
+            "name" = data.terraform_remote_state.vault.outputs.vault_client_tls_secret_name
+            "key"  = "tls.key"
+          }
+        }
+        "auth" = {
+          "kubernetes" = {
+            "role" = data.terraform_remote_state.vault_config.outputs.generic_kubernetes_vault_auth_role_name
+            "mountPath" = data.terraform_remote_state.vault_config.outputs.vault_kubernetes_path
+          }
+        }
+      }
+    }
+  }
+}
