@@ -88,7 +88,7 @@ data "terraform_remote_state" "database_langflow" {
   count   = var.configure_langflow_database ? 1 : 0
   backend = "gcs"
   config = {
-    bucket = var.data_database_langflow_bucket
-    prefix = var.data_database_langflow_bucket_prefix
+    bucket = var.data_postgresql_langflow_bucket
+    prefix = var.data_postgresql_langflow_bucket_prefix
   }
 }
