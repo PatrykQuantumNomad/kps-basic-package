@@ -101,6 +101,16 @@ variable "data_kc_bucket_prefix" {
   type        = string
 }
 
+variable "data_postgresql_langflow_bucket" {
+  description = "TF state GCS bucket for Langflow PostgreSQL deployment."
+  type        = string
+}
+
+variable "data_postgresql_langflow_bucket_prefix" {
+  description = "Folder for the GCS bucket for Langflow PostgreSQL deployment."
+  type        = string
+}
+
 # Secret properties
 
 variable "vault_database_sso_tls_secret_name" {

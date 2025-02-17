@@ -67,6 +67,10 @@ inputs = {
   data_kc_bucket = "tc-tekstack-kps-terraform-state-bucket"
   data_kc_bucket_prefix = "gke/security/keycloak/${local.environment}"
 
+  # Langflow PostgreSQL TF state config
+  data_postgresql_langflow_bucket        = "tc-tekstack-kps-terraform-state-bucket"
+  data_postgresql_langflow_bucket_prefix = "gke/langflow/postgresql/${local.environment}"
+
   vault_database_sso_tls_secret_name = "database-sso-tls"
   vault_database_sso_tls_ttl = "2d"
 
