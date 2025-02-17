@@ -78,3 +78,24 @@ output "ollama_secret_name" {
   value       = var.ollama_secret_name
   description = "Ollama Oauth2 proxy secret name."
 }
+
+
+output "langflow_database_secret_name" {
+  value = var.vault_langflow_ide_database_secret_name
+  description = "Name of the secret that contains database data for Langflow IDE."
+}
+
+output "langflow_metrics_secret_name" {
+  value = var.vault_langflow_metrics_secret_name
+  description = "Name of the secret that contains Langflow Metrics database user credentials."
+}
+
+output "langflow_database_secret_keys" {
+  value = local.database_langflow_data_keys
+  description = "Secret key names for the Langflow IDE database secret."
+}
+
+output "langflow_metrics_database_secret_keys" {
+  value       = local.database_langflow_metrics_data_keys
+  description = "Secret key names for the Langflow IDE database metrics secret."
+}

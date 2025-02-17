@@ -30,6 +30,7 @@ locals {
   vault_keycloak_database_name = "vault-keycloak-database-role"
   vault_keycloak_metrics_database_name = "vault-keycloak-metrics-database-role"
   vault_langflow_ide_database_name = "vault-langflow-ide-database-role"
+  vault_langflow_metrics_database_name = "vault-langflow-metrics-database-role"
 
   # Database service details, fetched from the database SSO Terraform state
   database_sso_name = try(data.terraform_remote_state.database_sso[0].outputs.database_name, null)
@@ -61,6 +62,11 @@ locals {
     host_key = "db-host"
     port_key = "db-port"
     database_key = "db-name"
+    user_key = "db-username"
+    password_key = "db-password"
+  }
+
+  database_langflow_metrics_data_keys = {
     user_key = "db-username"
     password_key = "db-password"
   }
@@ -610,7 +616,7 @@ resource "kubernetes_manifest" "ollama_oauth_secret" {
 }
 
 # External secret for Langflow IDE database credentials
-resource "kubernetes_manifest" "keycloak_database_external_secret" {
+resource "kubernetes_manifest" "langflow_database_external_secret" {
   count   = var.configure_langflow_database ? 1 : 0
   manifest = {
     "apiVersion" = "external-secrets.io/v1beta1"
@@ -620,7 +626,7 @@ resource "kubernetes_manifest" "keycloak_database_external_secret" {
       "namespace" = local.namespace_sso
     }
     "spec" = {
-      "refreshInterval" = "20m" # every 20 minutes
+      "refreshInterval" = "8h" # every 8 hours
       "target" = {
         "name" = var.vault_langflow_ide_database_secret_name
         "template" = {
@@ -641,6 +647,42 @@ resource "kubernetes_manifest" "keycloak_database_external_secret" {
             "apiVersion" = "generators.external-secrets.io/v1alpha1"
             "kind" = "VaultDynamicSecret"
             "name" = local.vault_langflow_ide_database_name
+          }
+        }
+      }]
+    }
+  }
+}
+
+# External secret for Langflow database metrics credentials
+resource "kubernetes_manifest" "langflow_metrics_database_external_secret" {
+  count   = var.configure_langflow_database ? 1 : 0
+  manifest = {
+    "apiVersion" = "external-secrets.io/v1beta1"
+    "kind" = "ExternalSecret"
+    "metadata" = {
+      "name" = local.vault_langflow_metrics_database_name
+      "namespace" = local.namespace_langflow
+    }
+    "spec" = {
+      "refreshInterval" = "8h" # every 8 hours
+      "target" = {
+        "name" = var.vault_langflow_metrics_secret_name
+        "template" = {
+          "type" = "Opaque"
+          "metadata" = {}
+          "data" = {
+            "${local.database_langflow_metrics_data_keys.user_key}" = "{{ .username }}"
+            "${local.database_langflow_metrics_data_keys.password_key}" = "{{ .password }}"
+          }
+        }
+      }
+      "dataFrom" = [{
+        "sourceRef" = {
+          "generatorRef" = {
+            "apiVersion" = "generators.external-secrets.io/v1alpha1"
+            "kind" = "VaultDynamicSecret"
+            "name" = local.vault_langflow_metrics_database_name
           }
         }
       }]

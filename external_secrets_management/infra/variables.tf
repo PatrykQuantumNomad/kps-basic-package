@@ -210,3 +210,8 @@ variable "vault_langflow_ide_database_secret_name" {
   description = "The name of the Langflow IDE database secret where Langflow database data is stored."
   type        = string
 }
+
+variable "vault_langflow_metrics_secret_name" {
+  description = "The name of the Kubernetes secret where Langflow Metrics user data is stored."
+  type        = string
+}
