@@ -623,7 +623,7 @@ resource "kubernetes_manifest" "langflow_database_external_secret" {
     "kind" = "ExternalSecret"
     "metadata" = {
       "name" = local.vault_langflow_ide_database_name
-      "namespace" = local.namespace_sso
+      "namespace" = local.namespace_langflow
     }
     "spec" = {
       "refreshInterval" = "8h" # every 8 hours
