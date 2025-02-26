@@ -440,6 +440,64 @@ resource "kubernetes_manifest" "keycloak_metrics_database_external_secret" {
 #   }
 # }
 
+# Generate a secure random string for Langflow secret key
+# This creates a random password that will be used as the application's secret key
+resource "random_password" "langflow_secret_key" {
+  length           = 43        # Produces ~32 bytes of randomness when base64 encoded
+  special          = true
+  override_special = "-_"      # Only use URL-safe special characters
+  min_lower        = 1
+  min_upper        = 1
+  min_numeric      = 1
+  min_special      = 1
+}
+
+# Langflow Global variables external secrets
+resource "kubernetes_manifest" "langflow_secret" {
+  manifest = {
+    "apiVersion" = "external-secrets.io/v1beta1"
+    "kind" = "ExternalSecret"
+    "metadata" = {
+      "name" = "lobechat"
+      "namespace" = local.namespace_langflow
+    }
+    "spec" = {
+      "refreshInterval" = "0"
+      "secretStoreRef" = {
+        "name" = local.vault_secret_store_name
+        "kind" = "SecretStore"
+      }
+      "target" = {
+        "name" = var.vault_langflow_secret_name
+        "template" = {
+          "type" = "Opaque"
+          "metadata" = {}
+          "data" = {
+            "LANGFLOW_SECRET_KEY" = random_password.langflow_secret_key.result
+            "OPENAI_API_KEY" = "{{ .openai_api_key }}"
+            "ANTHROPIC_API_KEY" = "{{ .anthropic_api_key }}"
+            "SERPAPI_API_KEY" = var.serpapi_api_key
+          }
+        }
+      }
+      "data" = [{
+        "secretKey" = "openai_api_key"
+        "remoteRef" = {
+          "key" = local.kv_lobechat_openai_api_key
+          "property" = "api_key"
+        }
+      },
+      {
+        "secretKey" = "anthropic_api_key"
+        "remoteRef" = {
+          "key" = local.kv_lobechat_anthropic_api_key
+          "property" = "api_key"
+        }
+      }]
+    }
+  }
+}
+
 resource "random_id" "lobechat_random_base64" {
   byte_length = 24
 }
