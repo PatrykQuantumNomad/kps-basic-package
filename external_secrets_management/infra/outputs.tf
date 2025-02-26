@@ -99,3 +99,8 @@ output "langflow_metrics_database_secret_keys" {
   value       = local.database_langflow_metrics_data_keys
   description = "Secret key names for the Langflow IDE database metrics secret."
 }
+
+output "langflow_global_variables_secret_name" {
+  value = var.vault_langflow_secret_name
+  description = "Name of the secret that contains global variables for Langflow IDE."
+}

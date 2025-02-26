@@ -103,4 +103,5 @@ inputs = {
 
   vault_langflow_ide_database_secret_name = "langflow-ide-database-data"
   vault_langflow_metrics_secret_name = "langflow-metrics-user"
+  vault_langflow_secret_name = "langflow-global-variables"
 }
