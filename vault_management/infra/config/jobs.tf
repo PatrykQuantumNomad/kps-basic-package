@@ -11,6 +11,7 @@
 locals {
   kv_keycloak_admin_name = "keycloak-admin-cred"
   kv_grafana_admin_name = "grafana-admin-password"
+  kv_langflow_admin_name = "langflow-ide-admin-password"
 
   kv_slack_api = {
     slack_api_info      = var.kv_slack_api_info,
@@ -174,4 +175,22 @@ module "vault_job_database_langflow_rotate_root" {
         vault_database_mount_path = vault_mount.database[0].path
         database_connection_name  = vault_database_secret_backend_connection.postgres_langflow[0].name
       }
+}
+
+
+# Execute a job to create and store password for Langflow IDE Admin user
+module "vault_job_kv_langflow_ide_admin_password" {
+  source = "../../../../../../../modules/vault_job"
+  name_prefix = "langflow-ide-admin-cred"
+  kube_job_image = var.kube_job_image
+  namespace = local.namespace
+  vault_url = data.terraform_remote_state.vault.outputs.vault_url
+  vault_kubernetes_auth_role = vault_kubernetes_auth_backend_role.kube_role_config.role_name
+  vault_tls_secret_name = local.vault_tls_secret_name
+  script_path = "${path.module}/scripts/create_password_kv.tftpl"
+  script_args = {
+        vault_kv_mount_path            = vault_mount.kv_v2.path
+        password_policy_name           = local.password_policy
+      }
+  job_args_additional = [local.kv_langflow_admin_name]
 }

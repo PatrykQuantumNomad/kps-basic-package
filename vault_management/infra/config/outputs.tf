@@ -29,6 +29,11 @@ output "kv_grafana_admin_cred" {
   description = "Name of the Grafana Admin credentials in KV secret engine."
 }
 
+output "kv_langflow_admin_cred" {
+  value = local.kv_langflow_admin_name
+  description = "Name of the Langflow Admin credentials in KV secret engine."
+}
+
 output "kv_path_slack_webhook_info" {
   value = var.kv_slack_api_info
   description = "KV secret engine path for Slack webhook INFO."
