@@ -75,6 +75,10 @@ locals {
   kv_keycloak_admin_cred = data.terraform_remote_state.vault_config.outputs.kv_keycloak_admin_cred
   # Grafana admin credentials key, retrieved from the Vault Terraform state
   kv_grafana_admin_cred = data.terraform_remote_state.vault_config.outputs.kv_grafana_admin_cred
+
+  # KV vault path to langflow superuser credentials
+  kv_langflow_superuser_cred = data.terraform_remote_state.vault_config.outputs.kv_langflow_admin_cred
+
   # KV vault path to lobechat openai api key
   kv_lobechat_openai_api_key = data.terraform_remote_state.vault_config.outputs.kv_path_lobechat_openai_key
   # KV vault path to lobechat anthropic api key
@@ -477,6 +481,8 @@ resource "kubernetes_manifest" "langflow_secret" {
             "OPENAI_API_KEY" = "{{ .openai_api_key }}"
             "ANTHROPIC_API_KEY" = "{{ .anthropic_api_key }}"
             "SERPAPI_API_KEY" = var.serpapi_api_key
+            "LANGFLOW_SUPERUSER" = "kubert"
+            "LANGFLOW_SUPERUSER_PASSWORD" = "{{ .superuser_password }}"
           }
         }
       }
@@ -492,6 +498,12 @@ resource "kubernetes_manifest" "langflow_secret" {
         "remoteRef" = {
           "key" = local.kv_lobechat_anthropic_api_key
           "property" = "api_key"
+        }
+      },{
+        "secretKey" = "superuser_password"
+        "remoteRef" = {
+          "key" = local.kv_langflow_superuser_cred
+          "property" = "password"
         }
       }]
     }
