@@ -165,4 +165,18 @@ inputs = {
   client_ol_redirect_url      = "https://ollama.kubert.tekstackapps.com/oauth2/callback"
   client_ol_role_admin        = "Admin"
   client_ol_vault_client_path = "client/keycloak/ollama"
+
+  # LangFlow Client
+  client_lg_client_id         = "langflow"
+  client_lg_name              = "LangFLow Login"
+  client_lg_description       = "Login config for LangFlow for for Kubert cluster."
+  client_lg_redirect_urls     = ["https://agentic.kubert.tekstackapps.com/keycloak/callback", "http://localhost:3000/keycloak/callback"]
+  client_lg_vault_client_path = "client/keycloak/langflow"
+  langflow_superuser_role     = "kubert-langflow-admin"
+
+  # LangFlow Admin users
+  langflow_admin_users = [
+    "patryk@translucentcomputing.com",
+  ]
+
 }
