@@ -381,3 +381,39 @@ variable "client_ol_vault_client_path" {
   type        = string
   description = "KV secret path to Ollama client in Vault."
 }
+
+# LangFlow variables
+variable "client_lg_client_id" {
+  type        = string
+  description = "The Client ID for LangFlow, referenced in the URI during authentication and in issued tokens."
+}
+
+variable "client_lg_name" {
+  type        = string
+  description = "The display name of LangFlow client in the GUI."
+}
+
+variable "client_lg_description" {
+  type        = string
+  description = "The description of LangFlow client in the GUI."
+}
+
+variable "client_lg_redirect_urls" {
+  type        = list(string)
+  description = "LangFlow Redirect URLs"
+}
+
+variable "client_lg_vault_client_path" {
+  type        = string
+  description = "KV secret path to LangFlow client in Vault."
+}
+
+variable "langflow_superuser_role" {
+  type        = string
+  description = "LangFlow superuser role name"
+}
+
+variable "langflow_admin_users" {
+  type        = list(string)
+  description = "List of admin user emails who will have the LangFlow admin role"
+}
