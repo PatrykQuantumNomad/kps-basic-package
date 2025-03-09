@@ -168,3 +168,20 @@ output "client_ollama_role_admin" {
   value       = var.client_ol_role_admin
   description = "Ollama Client Admin role"
 }
+
+# LangFlow Keycloak Client Outputs
+
+output "client_langflow_vault_kv_path" {
+  value       = var.client_lg_vault_client_path
+  description = "LangFlow Vault KV path to credentials"
+}
+
+output "client_langflow_client_id" {
+  value       = var.client_lg_client_id
+  description = "LangFlow Client ID"
+}
+
+output "client_langflow_role_admin" {
+  value       = var.langflow_superuser_role
+  description = "LangFlow Superuser Role"
+}
