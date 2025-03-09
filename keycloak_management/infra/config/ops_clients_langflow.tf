@@ -47,6 +47,17 @@ resource "keycloak_openid_client_optional_scopes" "client_optional_scopes_lg" {
   ]
 }
 
+# Create an audience mapper to ensure LangFlow is included in the Access Token's `aud` claim
+resource "keycloak_openid_audience_protocol_mapper" "aud_mapper_lg" {
+  realm_id  = keycloak_realm.realm_ops.id
+  client_id = keycloak_openid_client.openid_client_lg.id
+
+  name                     = "add-langflow-aud"
+  included_client_audience = keycloak_openid_client.openid_client_lg.client_id
+  add_to_access_token      = true
+  add_to_id_token          = true
+}
+
 resource "keycloak_role" "kubert_langflow_superuser" {
   realm_id  = keycloak_realm.realm_ops.id
   client_id = keycloak_openid_client.openid_client_lg.id
