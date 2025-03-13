@@ -185,3 +185,21 @@ output "client_langflow_role_admin" {
   value       = var.langflow_superuser_role
   description = "LangFlow Superuser Role"
 }
+
+# LangFlow Test User Outputs
+output "langflow_test_admin_user_password" {
+  value = var.langflow_admin_user_password
+  description = "LangFlow test admin user password"
+}
+output "langflow_test_regular_user_password" {
+  value = var.langflow_regular_user_password
+  description = "LangFlow test regular user password"
+}
+output "langflow_test_admin_user_username" {
+  value = var.langflow_admin_users_username
+  description = "LangFlow admin user username"
+}
+output "langflow_test_regular_user_username" {
+  value = var.langflow_regular_users_username
+  description = "LangFlow regular user username"
+}
