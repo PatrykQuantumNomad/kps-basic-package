@@ -417,3 +417,23 @@ variable "langflow_admin_users" {
   type        = list(string)
   description = "List of admin user emails who will have the LangFlow admin role"
 }
+
+variable "langflow_regular_user_password" {
+  description = "LangFlow regular user password"
+  type        = string
+}
+
+variable "langflow_admin_user_password" {
+  description = "LangFlow admin user password"
+  type        = string
+}
+
+variable "langflow_regular_users_username" {
+  description = "LangFlow regular user username"
+  type        = string
+}
+
+variable "langflow_admin_users_username" {
+  description = "LangFlow admin user username"
+  type        = string
+}

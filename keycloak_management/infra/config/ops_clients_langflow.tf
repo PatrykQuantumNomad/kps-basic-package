@@ -94,3 +94,36 @@ resource "keycloak_user_roles" "langflow_admin_user_roles" {
     keycloak_role.kubert_langflow_superuser.id
   ]
 }
+
+
+# Create test users
+resource "keycloak_user" "regular_lg" {
+  realm_id = keycloak_realm.realm_ops.id
+  username = var.langflow_regular_users_username
+  enabled  = true
+
+  initial_password {
+    value     = var.langflow_regular_user_password
+    temporary = false
+  }
+}
+
+resource "keycloak_user" "admin_lg" {
+  realm_id = keycloak_realm.realm_ops.id
+  username = var.langflow_admin_users_username
+  enabled  = true
+
+  initial_password {
+    value     = var.langflow_admin_user_password
+    temporary = false
+  }
+}
+
+resource "keycloak_user_roles" "admin_roles_lg" {
+  realm_id = keycloak_realm.realm_ops.id
+  user_id  = keycloak_user.admin_lg.id
+
+  role_ids = [
+    keycloak_role.kubert_langflow_superuser.id
+  ]
+}

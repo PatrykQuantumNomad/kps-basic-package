@@ -179,4 +179,9 @@ inputs = {
     "patryk@translucentcomputing.com",
   ]
 
+  langflow_regular_user_password = "MYOqM6y0uv3c"
+  langflow_admin_user_password   = "RCiw6S6P5777"
+
+  langflow_regular_users_username = "bob"
+  langflow_admin_users_username   = "bob-admin"
 }
