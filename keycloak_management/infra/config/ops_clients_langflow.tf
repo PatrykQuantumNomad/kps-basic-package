@@ -124,6 +124,7 @@ resource "keycloak_user_roles" "admin_roles_lg" {
   user_id  = keycloak_user.admin_lg.id
 
   role_ids = [
-    keycloak_role.kubert_langflow_superuser.id
+    keycloak_role.kubert_langflow_superuser.id,
+    data.keycloak_role.realm_ops_offline.id
   ]
 }
