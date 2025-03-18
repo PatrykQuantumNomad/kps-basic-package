@@ -230,3 +230,8 @@ variable "vault_langflow_secret_name" {
   description = "Name of the secret that contains global variables for Langflow IDE."
   type        = string
 }
+
+variable "langflow_keycloak_client_secret_name" {
+  description = "The name of the Kubernetes secret that contains Langflow Keycloak client secret."
+  type        = string
+}

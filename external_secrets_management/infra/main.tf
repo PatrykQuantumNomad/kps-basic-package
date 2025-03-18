@@ -759,3 +759,47 @@ resource "kubernetes_manifest" "langflow_metrics_database_external_secret" {
     }
   }
 }
+
+# External secret for LangFlow Keycloak Client credentials
+resource "kubernetes_manifest" "langflow_kc_secret" {
+  count   = var.configure_keycloak ? 1 : 0
+  manifest = {
+    "apiVersion" = "external-secrets.io/v1beta1"
+    "kind" = "ExternalSecret"
+    "metadata" = {
+      "name" = "langflow-keycloak-client"
+      "namespace" = local.namespace_langflow
+    }
+    "spec" = {
+      "refreshInterval" = "0"
+      "secretStoreRef" = {
+        "name" = local.vault_secret_store_name
+        "kind" = "SecretStore"
+      }
+      "target" = {
+        "name" = var.langflow_keycloak_client_secret_name
+        "template" = {
+          "type" = "Opaque"
+          "metadata" = {}
+          "data" = {
+            "client-id"     = "{{ .client_id }}",
+            "client-secret" = "{{ .client_secret }}",
+          }
+        }
+      }
+      "data" = [{
+        "secretKey" = "client_id"
+        "remoteRef" = {
+          "key" = local.alertmanager_secret_path
+          "property" = "${data.terraform_remote_state.kc_man[0].outputs.kc_client_client_id_key}"
+        }
+      },{
+        "secretKey" = "client_secret"
+        "remoteRef" = {
+          "key" = local.alertmanager_secret_path
+          "property" = "${data.terraform_remote_state.kc_man[0].outputs.kc_client_client_secret_key}"
+        }
+      }]
+    }
+  }
+}
