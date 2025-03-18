@@ -104,3 +104,7 @@ output "langflow_global_variables_secret_name" {
   value = var.vault_langflow_secret_name
   description = "Name of the secret that contains global variables for Langflow IDE."
 }
+output "langflow_keycloak_client_secret_name" {
+  value = var.langflow_keycloak_client_secret_name
+  description = "The name of the Kubernetes secret that contains Langflow Keycloak client secret."
+}
