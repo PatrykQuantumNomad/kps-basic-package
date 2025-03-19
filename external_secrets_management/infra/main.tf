@@ -88,6 +88,8 @@ locals {
 
   # KV vault path to alertmanager client credentials
   alertmanager_secret_path = try(data.terraform_remote_state.kc_man[0].outputs.client_alertmanager_vault_kv_path,null)
+  # KV vault path to langflow client credentials
+  langflow_secret_path = try(data.terraform_remote_state.kc_man[0].outputs.client_langflow_vault_kv_path,null)
   # KV vault path to opencost client credentials
   opencost_secret_path = try(data.terraform_remote_state.kc_man[0].outputs.client_opencost_vault_kv_path,null)
   # KV vault path to lobechat client credentials
@@ -790,13 +792,13 @@ resource "kubernetes_manifest" "langflow_kc_secret" {
       "data" = [{
         "secretKey" = "client_id"
         "remoteRef" = {
-          "key" = local.alertmanager_secret_path
+          "key" = local.langflow_secret_path
           "property" = "${data.terraform_remote_state.kc_man[0].outputs.kc_client_client_id_key}"
         }
       },{
         "secretKey" = "client_secret"
         "remoteRef" = {
-          "key" = local.alertmanager_secret_path
+          "key" = local.langflow_secret_path
           "property" = "${data.terraform_remote_state.kc_man[0].outputs.kc_client_client_secret_key}"
         }
       }]
