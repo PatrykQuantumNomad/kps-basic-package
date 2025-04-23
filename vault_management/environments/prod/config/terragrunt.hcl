@@ -81,11 +81,11 @@ inputs = {
   ## root Cert
   pki_key_type        = "ec"
   pki_key_bits        = 256
-  pki_ttl_seconds     = 25920000 # 60*60*24*365 300 days
-  pki_max_ttl_seconds = 31536000 # 60*60*24*365 365 days
+  pki_ttl_seconds     = 56160000 # 60*60*24*650 650 days
+  pki_max_ttl_seconds = 62208000 # 60*60*24*720 720 days
 
   ## Intermediate certificate
-  pki_intermediate_cert_signed_ttl_seconds = 25920000 # 60*60*24*365 300 days
+  pki_intermediate_cert_signed_ttl_seconds = 56160000 # 60*60*24*650 650 days
 
   ## database intermediate Cert
   pki_database_key_type        = "ec"
