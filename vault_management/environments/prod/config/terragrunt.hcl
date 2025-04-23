@@ -90,8 +90,8 @@ inputs = {
   ## database intermediate Cert
   pki_database_key_type        = "ec"
   pki_database_key_bits        = "256"
-  pki_database_ttl_seconds     = 2592000 # 60*60*24*30 30 days
-  pki_database_max_ttl_seconds = 5184000 # 60*60*24*60 60 days
+  pki_database_ttl_seconds     = 7776000 # 60*60*24*30 90 days
+  pki_database_max_ttl_seconds = 13824000 # 60*60*24*160 160 days
 
   # Database config
   database_path = "database"
