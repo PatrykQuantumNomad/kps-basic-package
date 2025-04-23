@@ -18,13 +18,6 @@ locals {
   namespace_langflow = data.terraform_remote_state.gke_man_after.outputs.kubert_langflow_namespace
 }
 
-# Create a null resource to use as a trigger for recreation
-resource "null_resource" "pki_recreation_trigger" {
-  triggers = {
-    recreation_id = var.pki_recreation_id
-  }
-}
-
 # Create the root PKI backend on Vault for issuing root certificates
 resource "vault_mount" "pki" {
   type                      = "pki"
@@ -60,13 +53,6 @@ resource "vault_pki_secret_backend_root_cert" "root_cert" {
   locality              = var.cert_locality
   province              = var.cert_province
   issuer_name           = "kubert-root-issuer" # Issuer name for identification
-
-  # Add lifecycle block to force recreation when trigger changes
-  lifecycle {
-    replace_triggered_by = [
-      null_resource.pki_recreation_trigger.id
-    ]
-  }
 }
 
 # Configuration of URLs for the root CA
@@ -92,13 +78,6 @@ resource "vault_pki_secret_backend_intermediate_cert_request" "cert_request_data
   country              = var.cert_country
   locality             = var.cert_locality
   province             = var.cert_province
-
-  # Add lifecycle block to force recreation when trigger changes
-  lifecycle {
-    replace_triggered_by = [
-      null_resource.pki_recreation_trigger.id
-    ]
-  }
 }
 
 # Sign the intermediate certificate with the root CA
@@ -114,26 +93,12 @@ resource "vault_pki_secret_backend_root_sign_intermediate" "sign_database" {
   country              = var.cert_country
   locality             = var.cert_locality
   province             = var.cert_province
-
-  # Add lifecycle block to force recreation when trigger changes
-  lifecycle {
-    replace_triggered_by = [
-      null_resource.pki_recreation_trigger.id
-    ]
-  }
 }
 
 # Submit the signed intermediate CA certificate back to the intermediate backend
 resource "vault_pki_secret_backend_intermediate_set_signed" "intermediate_database" {
   backend     = vault_mount.pki_intermediate_databases.path
   certificate = vault_pki_secret_backend_root_sign_intermediate.sign_database.certificate_bundle
-
-  # Add lifecycle block to force recreation when trigger changes
-  lifecycle {
-    replace_triggered_by = [
-      null_resource.pki_recreation_trigger.id
-    ]
-  }
 }
 
 # Configure URLs for the intermediate PKI backend
@@ -148,13 +113,6 @@ resource "vault_pki_secret_backend_issuer" "intermediate_database" {
   backend     = vault_mount.pki_intermediate_databases.path
   issuer_ref  = vault_pki_secret_backend_intermediate_set_signed.intermediate_database.imported_issuers[0]
   issuer_name = "kubert-intermediate-database-issuer"
-
-  # Add lifecycle block to force recreation when trigger changes
-  lifecycle {
-    replace_triggered_by = [
-      null_resource.pki_recreation_trigger.id
-    ]
-  }
 }
 
 # Configure a role for issuing database SSO certificates

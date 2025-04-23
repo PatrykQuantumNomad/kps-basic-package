@@ -357,9 +357,3 @@ variable "google_oauth_client_path" {
   description = "Google Oauth KV path"
   type        = string
 }
-
-variable "pki_recreation_id" {
-  description = "Change this value to force recreation of PKI certificates"
-  type        = string
-  default     = "recreation-2025-04-23"  # Update this value when you want to recreate certificates
-}
