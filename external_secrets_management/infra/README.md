@@ -31,6 +31,7 @@
 | grafana\_admin\_secret\_user\_value | Grafana admin username. | `string` | n/a | yes |
 | headlamp\_secret\_name | Name of Headlamp secret | `string` | n/a | yes |
 | impersonate\_account | The service account that TF used for Google provider. | `string` | n/a | yes |
+| langflow\_keycloak\_client\_secret\_name | The name of the Kubernetes secret that contains Langflow Keycloak client secret. | `string` | n/a | yes |
 | ollama\_secret\_name | Name of Ollama Keycloak Client secret | `string` | n/a | yes |
 | opencost\_secret\_name | Name of OpenCost secret | `string` | n/a | yes |
 | project\_id | Project ID. | `string` | n/a | yes |
@@ -45,6 +46,7 @@
 | vault\_keycloak\_metrics\_secret\_name | The name of the Kubernetes secret where Keycloak Metrics user data is stored. | `string` | n/a | yes |
 | vault\_langflow\_ide\_database\_secret\_name | The name of the Langflow IDE database secret where Langflow database data is stored. | `string` | n/a | yes |
 | vault\_langflow\_metrics\_secret\_name | The name of the Kubernetes secret where Langflow Metrics user data is stored. | `string` | n/a | yes |
+| vault\_langflow\_secret\_name | Name of the secret that contains global variables for Langflow IDE. | `string` | n/a | yes |
 | vault\_lobechat\_secret\_name | The secret name of Kubernetes secret that contains Lobe chat credentials. | `string` | n/a | yes |
 
 ## Outputs
@@ -65,6 +67,8 @@
 | keycloak\_metrics\_secret\_name | Name of the secret that contains Keycloak Metrics user credentials. |
 | langflow\_database\_secret\_keys | Secret key names for the Langflow IDE database secret. |
 | langflow\_database\_secret\_name | Name of the secret that contains database data for Langflow IDE. |
+| langflow\_global\_variables\_secret\_name | Name of the secret that contains global variables for Langflow IDE. |
+| langflow\_keycloak\_client\_secret\_name | The name of the Kubernetes secret that contains Langflow Keycloak client secret. |
 | langflow\_metrics\_database\_secret\_keys | Secret key names for the Langflow IDE database metrics secret. |
 | langflow\_metrics\_secret\_name | Name of the secret that contains Langflow Metrics database user credentials. |
 | lobechat\_secret\_name | Lobe chat credentials secret name. |

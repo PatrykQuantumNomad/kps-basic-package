@@ -31,6 +31,11 @@
 | client\_lc\_name | The display name of Lobechat client in the GUI. | `string` | n/a | yes |
 | client\_lc\_redirect\_urls | Lobechat Redirect URLs | `list(string)` | n/a | yes |
 | client\_lc\_vault\_client\_path | KV secret path to Lobechat client in Vault. | `string` | n/a | yes |
+| client\_lg\_client\_id | The Client ID for LangFlow, referenced in the URI during authentication and in issued tokens. | `string` | n/a | yes |
+| client\_lg\_description | The description of LangFlow client in the GUI. | `string` | n/a | yes |
+| client\_lg\_name | The display name of LangFlow client in the GUI. | `string` | n/a | yes |
+| client\_lg\_redirect\_urls | LangFlow Redirect URLs | `list(string)` | n/a | yes |
+| client\_lg\_vault\_client\_path | KV secret path to LangFlow client in Vault. | `string` | n/a | yes |
 | client\_oc\_client\_id | The Client ID for OpenCost client, referenced in the URI during authentication and in issued tokens. | `string` | n/a | yes |
 | client\_oc\_description | The description of OpenCost client in the GUI. | `string` | n/a | yes |
 | client\_oc\_name | The display name of OpenCost client in the GUI. | `string` | n/a | yes |
@@ -58,6 +63,12 @@
 | group\_ops\_name | Name of Ops group | `string` | n/a | yes |
 | hosted\_domain | Domain that Google will only list accounts for. | `string` | n/a | yes |
 | impersonate\_account | The service account that TF used for Google provider. | `string` | n/a | yes |
+| langflow\_admin\_user\_password | LangFlow admin user password | `string` | n/a | yes |
+| langflow\_admin\_users | List of admin user emails who will have the LangFlow admin role | `list(string)` | n/a | yes |
+| langflow\_admin\_users\_username | LangFlow admin user username | `string` | n/a | yes |
+| langflow\_regular\_user\_password | LangFlow regular user password | `string` | n/a | yes |
+| langflow\_regular\_users\_username | LangFlow regular user username | `string` | n/a | yes |
+| langflow\_superuser\_role | LangFlow superuser role name | `string` | n/a | yes |
 | lobe\_chat\_admin\_user\_password | Password for Lobe chat assistant admin user. | `string` | n/a | yes |
 | lobe\_chat\_admin\_users | List of admin user emails who will have the kubert-assistant-admin role | `list(string)` | n/a | yes |
 | lobe\_chat\_roles | Keycloak role names for Lobe chat | <pre>object({<br>    kubert_assistant_opencost      = string<br>    kubert_assistant_popeye        = string<br>    kubert_assistant_helm_view     = string<br>    kubert_assistant_kubectl_view  = string<br>    kubert_assistant_helm_admin    = string<br>    kubert_assistant_kubectl_admin = string<br>    kubert_assistant_admin         = string<br>    kubert_assistant_view          = string<br>    kubert_assistant_sql_server_view = string<br>    kubert_assistant_sql_server_admin  = string<br>  })</pre> | n/a | yes |
@@ -88,6 +99,9 @@
 | client\_grafana\_role\_viewer | Grafana Viewer role name |
 | client\_grafana\_token\_role\_claim\_name | Grafana JSON JWT field for roles. |
 | client\_grafana\_vault\_kv\_path | Grafana Vault KV path to credentials |
+| client\_langflow\_client\_id | LangFlow Client ID |
+| client\_langflow\_role\_admin | LangFlow Superuser Role |
+| client\_langflow\_vault\_kv\_path | LangFlow Vault KV path to credentials |
 | client\_lobechat\_client\_id | Lobechat Client ID |
 | client\_lobechat\_vault\_kv\_path | Lobechat Vault KV path to credentials |
 | client\_ollama\_client\_id | Ollama Client ID |
@@ -109,6 +123,10 @@
 | kubert\_assistant\_sql\_server\_admin\_role | Name of the Lobe Chat kubert assistant SQL Server admin role |
 | kubert\_assistant\_sql\_server\_view\_role | Name of the Lobe Chat kubert assistant SQL Server view role |
 | kubert\_assistant\_view\_role | Name of the Lobe Chat kubert-assistant-view role |
+| langflow\_test\_admin\_user\_password | LangFlow test admin user password |
+| langflow\_test\_admin\_user\_username | LangFlow admin user username |
+| langflow\_test\_regular\_user\_password | LangFlow test regular user password |
+| langflow\_test\_regular\_user\_username | LangFlow regular user username |
 | trusted\_domain | Keycloak domain trusted for Google provider. |
 
 <!-- END OF PRE-COMMIT-TERRAFORM DOCS HOOK -->
