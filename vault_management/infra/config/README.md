@@ -67,6 +67,7 @@
 | pki\_key\_bits | Specifies the number of bits to use. This must be changed to a valid value if the key\_type is ec, e.g., 224, 256, 384 or 521. | `string` | n/a | yes |
 | pki\_key\_type | Specifies the desired key type; must be rsa, ed25519 or ec. | `string` | n/a | yes |
 | pki\_max\_ttl\_seconds | Root PKI max time to live in seconds. | `number` | n/a | yes |
+| pki\_recreation\_id | Change this value to force recreation of PKI certificates | `string` | `"recreation-2025-04-23"` | no |
 | pki\_ttl\_seconds | Root PKI time to live in seconds. | `number` | n/a | yes |
 | project\_id | Project ID. | `string` | n/a | yes |
 | region | Project default region. | `string` | n/a | yes |
@@ -81,6 +82,7 @@
 | generic\_kubernetes\_vault\_auth\_role\_name | Name of Vault Kubernetes Auth role. |
 | kv\_grafana\_admin\_cred | Name of the Grafana Admin credentials in KV secret engine. |
 | kv\_keycloak\_admin\_cred | Name of the Keycloak Admin credentials in KV secret engine. |
+| kv\_langflow\_admin\_cred | Name of the Langflow Admin credentials in KV secret engine. |
 | kv\_lobechat\_admin\_cred | Name of the Lobe chat access key in KV secret engine. |
 | kv\_lobechat\_anthropic\_api\_key | KV secret engine path for Lobe chat Anthropic API Key. |
 | kv\_path\_google\_oauth | KV secret engine path for Google Oauth credentials. |
